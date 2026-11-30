@@ -20,4 +20,12 @@ jobs:
       - name: Validate Python-only source and atlas
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Compile Python modules
-        run: python -m compileall -q desktop tests
+        run: python -m compileall -q desktop tests scripts
+      - name: Export all 80 data-driven chart images
+        run: python scripts/export_data_renderings.py build/data-renderings
+      - name: Upload generated chart images and fixture datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartChart-80-data-renderings
+          path: build/data-renderings/
+          if-no-files-found: error

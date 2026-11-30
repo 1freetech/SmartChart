@@ -55,6 +55,16 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 The Linux CI build also exercises Tkinter using Xvfb; every OS packages a Python executable. Run interactively on target operating systems before treating installer/GUI behavior as fully validated.
 
+## Data-rendered example images
+
+Generate all 80 chart images from representative synthetic datasets (not the embedded reference artwork):
+
+```sh
+python scripts/export_data_renderings.py build/data-renderings
+```
+
+The output contains 80 data-generated SVG images, 80 matching CSV datasets and a manifest. The [Python-only test workflow](https://github.com/1freetech/SmartChart/actions/workflows/test.yml) publishes the same set as the `SmartChart-80-data-renderings` artifact on successful runs. These fixture charts demonstrate rendering, not measured real-world findings.
+
 ## Editorial standards
 
 For publication, verify the underlying data and units, put normal bar charts on zero baselines, distinguish observations from forecasts, and avoid interpreting correlation as causation. Atlas SVG thumbnails illustrate chart shapes; they are **not observed data**.
