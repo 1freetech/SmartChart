@@ -638,5 +638,165 @@
     "image": "80-network.svg",
     "data": "80-network.csv",
     "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 81,
+    "id": "roc",
+    "name": "ROC curve",
+    "image": "81-roc.svg",
+    "data": "81-roc.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 82,
+    "id": "precisionrecall",
+    "name": "Precision-recall curve",
+    "image": "82-precisionrecall.svg",
+    "data": "82-precisionrecall.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 83,
+    "id": "confusion",
+    "name": "Confusion matrix",
+    "image": "83-confusion.svg",
+    "data": "83-confusion.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 84,
+    "id": "calibration",
+    "name": "Calibration curve",
+    "image": "84-calibration.svg",
+    "data": "84-calibration.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 85,
+    "id": "shap",
+    "name": "SHAP beeswarm plot",
+    "image": "85-shap.svg",
+    "data": "85-shap.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 86,
+    "id": "silhouette",
+    "name": "Silhouette plot",
+    "image": "86-silhouette.svg",
+    "data": "86-silhouette.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 87,
+    "id": "kaplanmeier",
+    "name": "Kaplan\u2013Meier survival curve",
+    "image": "87-kaplanmeier.svg",
+    "data": "87-kaplanmeier.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 88,
+    "id": "weibull",
+    "name": "Weibull probability plot",
+    "image": "88-weibull.svg",
+    "data": "88-weibull.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 89,
+    "id": "hazard",
+    "name": "Hazard rate curve",
+    "image": "89-hazard.svg",
+    "data": "89-hazard.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 90,
+    "id": "blandaltman",
+    "name": "Bland\u2013Altman plot",
+    "image": "90-blandaltman.svg",
+    "data": "90-blandaltman.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 91,
+    "id": "cusum",
+    "name": "CUSUM chart",
+    "image": "91-cusum.svg",
+    "data": "91-cusum.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 92,
+    "id": "ewma",
+    "name": "EWMA control chart",
+    "image": "92-ewma.svg",
+    "data": "92-ewma.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 93,
+    "id": "eye",
+    "name": "Eye diagram",
+    "image": "93-eye.svg",
+    "data": "93-eye.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 94,
+    "id": "constellation",
+    "name": "Constellation diagram",
+    "image": "94-constellation.svg",
+    "data": "94-constellation.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 95,
+    "id": "psychrometric",
+    "name": "Psychrometric chart",
+    "image": "95-psychrometric.svg",
+    "data": "95-psychrometric.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 96,
+    "id": "moody",
+    "name": "Moody diagram",
+    "image": "96-moody.svg",
+    "data": "96-moody.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 97,
+    "id": "pressureenthalpy",
+    "name": "Pressure\u2013enthalpy diagram",
+    "image": "97-pressureenthalpy.svg",
+    "data": "97-pressureenthalpy.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 98,
+    "id": "lorenz",
+    "name": "Lorenz curve",
+    "image": "98-lorenz.svg",
+    "data": "98-lorenz.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 99,
+    "id": "efficientfrontier",
+    "name": "Efficient frontier",
+    "image": "99-efficientfrontier.svg",
+    "data": "99-efficientfrontier.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 100,
+    "id": "dendrogram",
+    "name": "Dendrogram",
+    "image": "100-dendrogram.svg",
+    "data": "100-dendrogram.csv",
+    "source": "synthetic regression fixture; not measured data"
   }
 ]
