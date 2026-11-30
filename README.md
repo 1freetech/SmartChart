@@ -63,7 +63,7 @@ Generate all 80 chart images from representative synthetic datasets (not the emb
 python scripts/export_data_renderings.py build/data-renderings
 ```
 
-The output contains 80 data-generated SVG images, 80 matching CSV datasets and a manifest. The [Python-only test workflow](https://github.com/1freetech/SmartChart/actions/workflows/test.yml) publishes the same set as the `SmartChart-80-data-renderings` artifact on successful runs. These fixture charts demonstrate rendering, not measured real-world findings.
+The output contains 80 data-generated SVG images, 80 matching CSV datasets and a manifest. The initial complete generated atlas is archived in [`atlas/data-rendered/`](atlas/data-rendered/) in numerical order, independently of the original embedded reference artwork. The [Python-only test workflow](https://github.com/1freetech/SmartChart/actions/workflows/test.yml) publishes the same set as the `SmartChart-80-data-renderings` artifact on successful runs. These fixture charts demonstrate rendering, not measured real-world findings.
 
 ## Editorial standards
 
