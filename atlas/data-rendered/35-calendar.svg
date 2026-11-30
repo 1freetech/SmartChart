@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Calendar heatmap — Value</text>
+<rect x="78.0" y="262.0" width="16" height="30" fill="#2563eb"/>
+<rect x="78.0" y="52.0" width="16" height="30" fill="#2563eb"/>
+<rect x="78.0" y="87.0" width="16" height="30" fill="#e97316"/>
+<rect x="78.0" y="122.0" width="16" height="30" fill="#16a34a"/>
+<rect x="78.0" y="157.0" width="16" height="30" fill="#b91c1c"/>
+<rect x="78.0" y="192.0" width="16" height="30" fill="#b91c1c"/>
+<rect x="78.0" y="227.0" width="16" height="30" fill="#9333ea"/>
+<rect x="97.0" y="262.0" width="16" height="30" fill="#0891b2"/>
+<rect x="97.0" y="52.0" width="16" height="30" fill="#f59e0b"/>
+<rect x="97.0" y="87.0" width="16" height="30" fill="#64748b"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Date</text>
+</svg>

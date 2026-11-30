@@ -1,0 +1,4 @@
+frequency,gain_db,phase_deg
+1,10,-5
+10,4,-45
+100,-8,-120

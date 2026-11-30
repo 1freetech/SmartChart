@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Bump chart — Value</text>
+<line x1="117.8" y1="410.75" x2="197.4" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="197.4" y1="410.75" x2="277.0" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.0" y1="410.75" x2="356.6" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="356.6" y1="410.75" x2="436.2" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="436.2" y1="410.75" x2="515.8" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="515.8" y1="410.75" x2="595.4" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="595.4" y1="410.75" x2="675.0" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="675.0" y1="410.75" x2="754.6" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<line x1="754.6" y1="410.75" x2="834.2" y2="410.75" stroke="#2563eb" stroke-width="2"/>
+<circle cx="117.8" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="197.4" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="277.0" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="356.6" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="436.2" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="515.8" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="595.4" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="675.0" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="754.6" cy="410.75" r="4" fill="#2563eb"/>
+<circle cx="834.2" cy="410.75" r="4" fill="#2563eb"/>
+<line x1="117.8" y1="308.25" x2="197.4" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="197.4" y1="205.75" x2="277.0" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="277.0" y1="205.75" x2="356.6" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="356.6" y1="205.75" x2="436.2" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="436.2" y1="205.75" x2="515.8" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="515.8" y1="205.75" x2="595.4" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="595.4" y1="205.75" x2="675.0" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="675.0" y1="205.75" x2="754.6" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<line x1="754.6" y1="205.75" x2="834.2" y2="205.75" stroke="#e97316" stroke-width="2"/>
+<circle cx="117.8" cy="308.25" r="4" fill="#e97316"/>
+<circle cx="197.4" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="277.0" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="356.6" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="436.2" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="515.8" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="595.4" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="675.0" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="754.6" cy="205.75" r="4" fill="#e97316"/>
+<circle cx="834.2" cy="205.75" r="4" fill="#e97316"/>
+<line x1="117.8" y1="103.25" x2="197.4" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="197.4" y1="103.25" x2="277.0" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="277.0" y1="103.25" x2="356.6" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="356.6" y1="103.25" x2="436.2" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="436.2" y1="103.25" x2="515.8" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="515.8" y1="103.25" x2="595.4" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="595.4" y1="103.25" x2="675.0" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="675.0" y1="103.25" x2="754.6" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<line x1="754.6" y1="103.25" x2="834.2" y2="103.25" stroke="#16a34a" stroke-width="2"/>
+<circle cx="117.8" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="197.4" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="277.0" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="356.6" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="436.2" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="515.8" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="595.4" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="675.0" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="754.6" cy="103.25" r="4" fill="#16a34a"/>
+<circle cx="834.2" cy="103.25" r="4" fill="#16a34a"/>
+<line x1="117.8" y1="205.75" x2="197.4" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="197.4" y1="308.25" x2="277.0" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="277.0" y1="308.25" x2="356.6" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="356.6" y1="308.25" x2="436.2" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="436.2" y1="308.25" x2="515.8" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="515.8" y1="308.25" x2="595.4" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="595.4" y1="308.25" x2="675.0" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="675.0" y1="308.25" x2="754.6" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<line x1="754.6" y1="308.25" x2="834.2" y2="308.25" stroke="#b91c1c" stroke-width="2"/>
+<circle cx="117.8" cy="205.75" r="4" fill="#b91c1c"/>
+<circle cx="197.4" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="277.0" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="356.6" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="436.2" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="515.8" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="595.4" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="675.0" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="754.6" cy="308.25" r="4" fill="#b91c1c"/>
+<circle cx="834.2" cy="308.25" r="4" fill="#b91c1c"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

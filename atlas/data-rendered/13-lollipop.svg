@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Lollipop — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">2.75</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">5.5</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">8.25</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">11</text>
+<line x1="117.8" y1="462.0" x2="117.8" y2="387.45454545454544" stroke="#2563eb" stroke-width="2"/>
+<circle cx="117.8" cy="387.45454545454544" r="5" fill="#2563eb"/>
+<line x1="197.4" y1="462.0" x2="197.4" y2="312.9090909090909" stroke="#2563eb" stroke-width="2"/>
+<circle cx="197.4" cy="312.9090909090909" r="5" fill="#2563eb"/>
+<line x1="277.0" y1="462.0" x2="277.0" y2="350.1818181818182" stroke="#2563eb" stroke-width="2"/>
+<circle cx="277.0" cy="350.1818181818182" r="5" fill="#2563eb"/>
+<line x1="356.6" y1="462.0" x2="356.6" y2="275.6363636363636" stroke="#2563eb" stroke-width="2"/>
+<circle cx="356.6" cy="275.6363636363636" r="5" fill="#2563eb"/>
+<line x1="436.2" y1="462.0" x2="436.2" y2="238.36363636363637" stroke="#2563eb" stroke-width="2"/>
+<circle cx="436.2" cy="238.36363636363637" r="5" fill="#2563eb"/>
+<line x1="515.8" y1="462.0" x2="515.8" y2="201.09090909090912" stroke="#2563eb" stroke-width="2"/>
+<circle cx="515.8" cy="201.09090909090912" r="5" fill="#2563eb"/>
+<line x1="595.4" y1="462.0" x2="595.4" y2="163.8181818181818" stroke="#2563eb" stroke-width="2"/>
+<circle cx="595.4" cy="163.8181818181818" r="5" fill="#2563eb"/>
+<line x1="675.0" y1="462.0" x2="675.0" y2="126.5454545454545" stroke="#2563eb" stroke-width="2"/>
+<circle cx="675.0" cy="126.5454545454545" r="5" fill="#2563eb"/>
+<line x1="754.6" y1="462.0" x2="754.6" y2="89.27272727272731" stroke="#2563eb" stroke-width="2"/>
+<circle cx="754.6" cy="89.27272727272731" r="5" fill="#2563eb"/>
+<line x1="834.2" y1="462.0" x2="834.2" y2="52.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="834.2" cy="52.0" r="5" fill="#2563eb"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

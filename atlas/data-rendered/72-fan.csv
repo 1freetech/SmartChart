@@ -1,0 +1,4 @@
+time,median,lower50,upper50,lower90,upper90
+1,5,4,6,3,7
+2,6,4,8,2,10
+3,8,5,11,1,15

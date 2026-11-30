@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Grouped bars — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">4.5</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">9</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">13.5</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">18</text>
+<rect x="79.99" y="416.44444444444446" width="15.92" height="45.55555555555554" fill="#2563eb"/>
+<rect x="99.89" y="393.6666666666667" width="15.92" height="68.33333333333331" fill="#e97316"/>
+<rect x="119.78999999999999" y="348.1111111111111" width="15.92" height="113.88888888888891" fill="#16a34a"/>
+<rect x="139.69" y="370.8888888888889" width="15.92" height="91.11111111111109" fill="#b91c1c"/>
+<rect x="159.59" y="370.8888888888889" width="15.92" height="91.11111111111109" fill="#2563eb"/>
+<rect x="179.49" y="325.33333333333337" width="15.92" height="136.66666666666663" fill="#e97316"/>
+<rect x="199.39" y="279.7777777777778" width="15.92" height="182.22222222222217" fill="#16a34a"/>
+<rect x="219.29" y="348.1111111111111" width="15.92" height="113.88888888888891" fill="#b91c1c"/>
+<rect x="239.19" y="393.6666666666667" width="15.92" height="68.33333333333331" fill="#2563eb"/>
+<rect x="259.09" y="348.1111111111111" width="15.92" height="113.88888888888891" fill="#e97316"/>
+<rect x="278.99" y="325.33333333333337" width="15.92" height="136.66666666666663" fill="#16a34a"/>
+<rect x="298.89" y="370.8888888888889" width="15.92" height="91.11111111111109" fill="#b91c1c"/>
+<rect x="318.78999999999996" y="348.1111111111111" width="15.92" height="113.88888888888891" fill="#2563eb"/>
+<rect x="338.68999999999994" y="257.0" width="15.92" height="205.0" fill="#e97316"/>
+<rect x="358.59" y="234.2222222222222" width="15.92" height="227.7777777777778" fill="#16a34a"/>
+<rect x="378.48999999999995" y="325.33333333333337" width="15.92" height="136.66666666666663" fill="#b91c1c"/>
+<rect x="398.39" y="325.33333333333337" width="15.92" height="136.66666666666663" fill="#2563eb"/>
+<rect x="418.28999999999996" y="211.44444444444443" width="15.92" height="250.55555555555557" fill="#e97316"/>
+<rect x="438.19" y="188.66666666666669" width="15.92" height="273.3333333333333" fill="#16a34a"/>
+<rect x="458.09" y="279.7777777777778" width="15.92" height="182.22222222222217" fill="#b91c1c"/>
+<rect x="477.99" y="302.55555555555554" width="15.92" height="159.44444444444446" fill="#2563eb"/>
+<rect x="497.89" y="188.66666666666669" width="15.92" height="273.3333333333333" fill="#e97316"/>
+<rect x="517.79" y="143.1111111111111" width="15.92" height="318.8888888888889" fill="#16a34a"/>
+<rect x="537.69" y="257.0" width="15.92" height="205.0" fill="#b91c1c"/>
+<rect x="557.5899999999999" y="279.7777777777778" width="15.92" height="182.22222222222217" fill="#2563eb"/>
+<rect x="577.4899999999999" y="165.8888888888889" width="15.92" height="296.1111111111111" fill="#e97316"/>
+<rect x="597.3899999999999" y="120.33333333333331" width="15.92" height="341.6666666666667" fill="#16a34a"/>
+<rect x="617.29" y="211.44444444444443" width="15.92" height="250.55555555555557" fill="#b91c1c"/>
+<rect x="637.1899999999999" y="257.0" width="15.92" height="205.0" fill="#2563eb"/>
+<rect x="657.0899999999999" y="143.1111111111111" width="15.92" height="318.8888888888889" fill="#e97316"/>
+<rect x="676.9899999999999" y="97.5555555555556" width="15.92" height="364.4444444444444" fill="#16a34a"/>
+<rect x="696.8899999999999" y="188.66666666666669" width="15.92" height="273.3333333333333" fill="#b91c1c"/>
+<rect x="716.79" y="234.2222222222222" width="15.92" height="227.7777777777778" fill="#2563eb"/>
+<rect x="736.6899999999999" y="120.33333333333331" width="15.92" height="341.6666666666667" fill="#e97316"/>
+<rect x="756.5899999999999" y="74.77777777777777" width="15.92" height="387.22222222222223" fill="#16a34a"/>
+<rect x="776.49" y="165.8888888888889" width="15.92" height="296.1111111111111" fill="#b91c1c"/>
+<rect x="796.39" y="211.44444444444443" width="15.92" height="250.55555555555557" fill="#2563eb"/>
+<rect x="816.29" y="97.5555555555556" width="15.92" height="364.4444444444444" fill="#e97316"/>
+<rect x="836.1899999999999" y="52.0" width="15.92" height="410.0" fill="#16a34a"/>
+<rect x="856.0899999999999" y="143.1111111111111" width="15.92" height="318.8888888888889" fill="#b91c1c"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>
