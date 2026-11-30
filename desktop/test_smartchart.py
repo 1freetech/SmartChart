@@ -67,14 +67,14 @@ class SmartChartTests(unittest.TestCase):
                 "spec=importlib.util.spec_from_file_location('single_smartchart', %r); "
                 "module=importlib.util.module_from_spec(spec); "
                 "spec.loader.exec_module(module); "
-                "print(len(module.load_catalog()), len(module.load_examples()))"
+                "print(len(module.load_catalog()), len(module.load_examples()), len(module.KINDS))"
             ) % str(isolated_script)
             environment = dict(os.environ)
             environment.pop("PYTHONPATH", None)
             result = subprocess.run([sys.executable, "-c", snippet],
                                     cwd=directory, env=environment,
                                     capture_output=True, text=True, check=True)
-            self.assertEqual(result.stdout.strip(), "80 80")
+            self.assertEqual(result.stdout.strip(), "80 80 80")
 
 
 

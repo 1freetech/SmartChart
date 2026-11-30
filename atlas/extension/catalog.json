@@ -1,5 +1,5 @@
 {
-  "scope": "40 additional reference templates, not integrated desktop renderers",
+  "scope": "40 additional chart types with data-driven Python renderers; examples are synthetic",
   "charts": [
     {
       "number": 41,
@@ -9,8 +9,9 @@
       "use": "ASIC temperature distributions.",
       "caution": "Use consistent bandwidth.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/41-ridgeline.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/41-ridgeline.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 42,
@@ -20,8 +21,9 @@
       "use": "Network latency diagnostics.",
       "caution": "Do not infer independence.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/42-qq.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/42-qq.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 43,
@@ -31,8 +33,9 @@
       "use": "Outage-duration models.",
       "caution": "Tail differences may be obscured.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/43-pp.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/43-pp.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 44,
@@ -42,8 +45,9 @@
       "use": "Latency percentiles.",
       "caution": "Report sample size.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/44-ecdf.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/44-ecdf.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 45,
@@ -53,8 +57,9 @@
       "use": "Benchmark effects by device.",
       "caution": "Declare interval type.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/45-forest.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/45-forest.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 46,
@@ -64,8 +69,9 @@
       "use": "Repeated power measurements.",
       "caution": "Distinguish SD from confidence intervals.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/46-errorbar.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/46-errorbar.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 47,
@@ -75,8 +81,9 @@
       "use": "Power regression diagnostics.",
       "caution": "Patterns suggest model misspecification.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/47-residual.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/47-residual.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 48,
@@ -86,8 +93,9 @@
       "use": "Periodic power demand.",
       "caution": "Account for nonstationarity.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/48-acf.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/48-acf.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 49,
@@ -97,8 +105,9 @@
       "use": "Telemetry models.",
       "caution": "Report sampling uncertainty.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/49-pacf.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/49-pacf.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 50,
@@ -108,8 +117,9 @@
       "use": "Detecting serial dependence.",
       "caution": "Specify the lag.",
       "family": "Statistics",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/50-lag.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/50-lag.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 51,
@@ -119,8 +129,9 @@
       "use": "Power supply feedback.",
       "caution": "Specify frequency units.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/51-bode.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/51-bode.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 52,
@@ -130,8 +141,9 @@
       "use": "Control-system stability.",
       "caution": "Interpret encirclements with open-loop poles.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/52-nyquist.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/52-nyquist.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 53,
@@ -141,8 +153,9 @@
       "use": "RF matching.",
       "caution": "Declare reference impedance.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/53-smith.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/53-smith.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 54,
@@ -152,8 +165,9 @@
       "use": "Controller margin analysis.",
       "caution": "Distinguish from Nyquist coordinates.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/54-nichols.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/54-nichols.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 55,
@@ -163,8 +177,9 @@
       "use": "Regulator stability.",
       "caution": "Declare gain range and feedback convention.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/55-rootlocus.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/55-rootlocus.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 56,
@@ -174,8 +189,9 @@
       "use": "Fan vibration.",
       "caution": "Specify window and overlap.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/56-spectrogram.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/56-spectrogram.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 57,
@@ -185,8 +201,9 @@
       "use": "Switching noise.",
       "caution": "State units and estimator.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/57-psd.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/57-psd.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 58,
@@ -196,8 +213,9 @@
       "use": "Rack airflow.",
       "caution": "Explain arrow scale.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/58-quiver.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/58-quiver.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 59,
@@ -207,8 +225,9 @@
       "use": "Liquid cooling.",
       "caution": "Not necessarily particle paths in unsteady flow.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/59-streamline.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/59-streamline.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 60,
@@ -218,8 +237,9 @@
       "use": "Heat-sink temperature.",
       "caution": "Label levels and interpolation.",
       "family": "Engineering",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/60-contour.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/60-contour.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 61,
@@ -229,8 +249,9 @@
       "use": "Throughput, temperature and power.",
       "caution": "Projection can hide points.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/61-scatter3d.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/61-scatter3d.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 62,
@@ -240,8 +261,9 @@
       "use": "Voltage-frequency optimization.",
       "caution": "Distinguish measured and interpolated regions.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/62-surface3d.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/62-surface3d.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 63,
@@ -251,8 +273,9 @@
       "use": "Heat-sink geometry.",
       "caution": "Declare mesh resolution.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/63-mesh3d.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/63-mesh3d.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 64,
@@ -262,8 +285,9 @@
       "use": "Thermal thresholds.",
       "caution": "Specify threshold and interpolation.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/64-isosurface.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/64-isosurface.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 65,
@@ -273,8 +297,9 @@
       "use": "Three-source energy mix.",
       "caution": "Normalize only meaningful totals.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/65-ternary.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/65-ternary.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 66,
@@ -284,8 +309,9 @@
       "use": "Mining hardware comparisons.",
       "caution": "Declare normalization and axis order.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/66-parallel.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/66-parallel.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 67,
@@ -295,8 +321,9 @@
       "use": "Telemetry correlations.",
       "caution": "Correlation is not causation.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/67-scattermatrix.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/67-scattermatrix.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 68,
@@ -306,8 +333,9 @@
       "use": "Pump operating envelopes.",
       "caution": "Label both parameter families.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/68-carpet.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/68-carpet.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 69,
@@ -317,8 +345,9 @@
       "use": "Antenna radiation.",
       "caution": "Declare angular origin and radial units.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/69-polar.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/69-polar.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 70,
@@ -328,8 +357,9 @@
       "use": "Data-center budgets.",
       "caution": "Child totals must reconcile.",
       "family": "Multidimensional",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/70-icicle.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/70-icicle.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 71,
@@ -339,8 +369,9 @@
       "use": "Bitcoin trading ranges.",
       "caution": "Declare venue and interval.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/71-ohlc.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/71-ohlc.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 72,
@@ -350,8 +381,9 @@
       "use": "Efficiency projections.",
       "caution": "Scenarios are not probabilities without calibration.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/72-fan.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/72-fan.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 73,
@@ -361,8 +393,9 @@
       "use": "Power telemetry.",
       "caution": "Use consistent band size.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/73-horizon.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/73-horizon.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 74,
@@ -372,8 +405,9 @@
       "use": "Energy composition.",
       "caution": "Baseline complicates absolute comparisons.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/74-streamgraph.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/74-streamgraph.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 75,
@@ -383,8 +417,9 @@
       "use": "Bitcoin risk.",
       "caution": "Use consistent sampling.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/75-drawdown.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/75-drawdown.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 76,
@@ -394,8 +429,9 @@
       "use": "Exchange liquidity.",
       "caution": "Orders may be cancelled.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/76-orderbook.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/76-orderbook.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 77,
@@ -405,8 +441,9 @@
       "use": "Grid and facility sizing.",
       "caution": "Chronology is lost.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/77-loadduration.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/77-loadduration.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 78,
@@ -416,8 +453,9 @@
       "use": "ASIC manufacturing economics.",
       "caution": "Cumulative output is not calendar time.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/78-learning.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/78-learning.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 79,
@@ -427,8 +465,9 @@
       "use": "Miner cost versus energy intensity.",
       "caution": "Declare optimization direction.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/79-paretofrontier.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/79-paretofrontier.svg",
+      "rendererStatus": "data-driven"
     },
     {
       "number": 80,
@@ -438,8 +477,9 @@
       "use": "Switch and server topology.",
       "caution": "Layout distance need not be physical.",
       "family": "Finance and infrastructure",
-      "autoRenderable": false,
-      "illustration": "atlas/extension/examples/80-network.svg"
+      "autoRenderable": true,
+      "illustration": "atlas/extension/examples/80-network.svg",
+      "rendererStatus": "data-driven"
     }
   ]
 }

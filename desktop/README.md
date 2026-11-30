@@ -4,11 +4,11 @@ Run `python desktop/smartchart.py` from the repository root with Python 3.12+ an
 
 ## Chart support and limitations
 
-The atlas contains **80 named example chart methods**. `desktop/atlas_renderers.py` provides Python shape renderers for the original 40 methods. The six original base methods (Bar, Line, Area, Scatter, Histogram and Donut) remain available. Other methods use the Python atlas engine, with input-dependent semantic guards: a renderer's presence does **not** mean that arbitrary input data can be meaningfully displayed in that format. The application analyzes the dataset and ranks compatible choices; unsupported or semantically invalid combinations should fail with a visible error rather than silently inventing values.
+The atlas contains **80 named data-driven chart methods**. The original 40-format engine is preserved, and the advanced engine for methods 41–80 is implemented directly in `smartchart.py`. All 80 use the same shape protocol for native Tkinter preview and SVG export. Required fields and valid semantics vary; a renderer's presence does not imply that arbitrary input is appropriate.
 
-The `desktop/test_atlas_renderers.py` regression suite exercises representative inputs for all 40 methods and checks that exported SVG is well-formed. This is automated fixture coverage, **not** a claim of full visual or numerical certification for every chart method. Interactive manipulation is limited to the application's Tkinter controls and chart selection; SVG export is a static vector file, not an interactive chart.
+The original and advanced regression suites exercise representative datasets and validate SVG structure. Fixture coverage is not certification of every numerical or visual interpretation.
 
-All 80 definitions and original SVG examples are embedded in `desktop/smartchart.py` for standalone use. Select any chart in the Atlas tab and export its example SVG without external files. Charts 41–80 are reference-only, not yet data-driven. Both JSON authoring catalogs and all original SVGs remain in this repository; `python scripts/sync_catalog.py --check` verifies synchronization. The original 40-chart rendering engine is also embedded.
+All 80 definitions, synthetic SVG examples and rendering engines are available in the standalone Python source. Select any entry in the Atlas tab for required fields or export its original example SVG. See [advanced input schemas](../docs/advanced-chart-inputs.md) for supported input contracts and computational boundaries. Both authoring catalogs and SVG illustrations remain in the same repository.
 
 ## Browser frontend and parity
 

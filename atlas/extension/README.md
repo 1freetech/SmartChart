@@ -1,6 +1,6 @@
 # SmartChart reference expansion (41–80)
 
-40 additional schematic examples for reference and editorial use. The original desktop catalog retains 40 functional renderers; the additional examples are not data-driven renderers yet. All visualizations are synthetic schematic illustrations, not calibrated observations.
+40 additional synthetic reference illustrations and corresponding data-driven Python renderers in `desktop/smartchart.py`. See [input schemas](../../docs/advanced-chart-inputs.md) for the exact input contracts and computational limitations. All visualizations are synthetic schematic illustrations, not calibrated observations.
 
 ## 41. Ridgeline plot
 

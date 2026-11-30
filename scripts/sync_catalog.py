@@ -21,7 +21,7 @@ def source_assets():
     base = json.loads((ROOT / "atlas/catalog.json").read_text(encoding="utf-8"))
     extension = json.loads((ROOT / "atlas/extension/catalog.json").read_text(encoding="utf-8"))
     extra = [dict(c, bestFor=c["definition"], editorialExample=c["use"],
-                  rendererStatus="reference-only") for c in extension["charts"]]
+                  rendererStatus="data-driven") for c in extension["charts"]]
     charts = base["charts"] + extra
     if len(base["charts"]) != 40 or len(extra) != 40 or len({c["id"] for c in charts}) != 80:
         raise ValueError("Expected 40 original and 40 extension chart IDs")
