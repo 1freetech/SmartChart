@@ -1,4 +1,4 @@
-"""Export 80 data-driven SVG images and fixture CSV files for visual QA.
+"""Export 100 data-driven SVG images and fixture CSV files for visual QA.
 
 The bundled synthetic datasets are test fixtures, not real observations.
 Run from any directory: python scripts/export_data_renderings.py [output-folder]
@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "desktop"))
-from smartchart import KINDS, EXTENDED_FIELDS, load_catalog, build_shapes, svg_document
+from smartchart import KINDS, EXTENDED_FIELDS, MORE_FIELDS, more_fixture, load_catalog, build_shapes, svg_document
 from test_atlas_renderers import fixture as original_fixture
 from test_advanced_renderers import fixture as advanced_fixture
 
@@ -27,7 +27,11 @@ def main():
     for i, record in enumerate(load_catalog(), 1):
         key = record["id"]
         name = KINDS[key]
-        if key in EXTENDED_FIELDS:
+        if key in MORE_FIELDS:
+            rows = more_fixture(key)
+            names = list(rows[0])
+            x, y = names[0], names[-1]
+        elif key in EXTENDED_FIELDS:
             rows = advanced_fixture(key)
             names = list(rows[0])
             x, y = names[0], names[-1]
@@ -46,10 +50,10 @@ def main():
         manifest.append({"number": i, "id": key, "name": name,
                          "image": stem + ".svg", "data": stem + ".csv",
                          "source": "synthetic regression fixture; not measured data"})
-    if len(manifest) != 80 or len({r["id"] for r in manifest}) != 80:
-        raise ValueError("Expected exactly 80 unique chart renderings")
+    if len(manifest) != 100 or len({r["id"] for r in manifest}) != 100:
+        raise ValueError("Expected exactly 100 unique chart renderings")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print("Exported 80 data-driven SVG images and 80 matching fixture datasets.")
+    print("Exported 100 data-driven SVG images and 100 matching fixture datasets.")
 
 
 if __name__ == "__main__":

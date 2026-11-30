@@ -49,8 +49,8 @@ def fixture(key):
 
 class AdvancedChartTests(unittest.TestCase):
     def test_all_eighty_registered(self):
-        self.assertEqual(len(KINDS),80)
-        self.assertEqual(len(set(KINDS.values())),80)
+        self.assertEqual(len(KINDS),100)
+        self.assertEqual(len(set(KINDS.values())),100)
         self.assertEqual(len(EXTENDED_FIELDS),40)
 
     def test_advanced_data_to_svg(self):

@@ -6,7 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from smartchart import build_shapes, svg_document, parse_data, chart_advice, KINDS, EXTENDED_FIELDS
+from smartchart import build_shapes, svg_document, parse_data, chart_advice, KINDS, EXTENDED_FIELDS, MORE_FIELDS
 
 BASIC=[
  {"Label":"A","Value":2,"Second":3,"Third":5,"Fourth":4},
@@ -53,10 +53,10 @@ def fixture(kind):
 
 class AtlasRegressionTests(unittest.TestCase):
     def test_all_forty_have_unique_id_and_output(self):
-        self.assertEqual(len(KINDS),80)
-        self.assertEqual(len(set(KINDS.values())),80)
+        self.assertEqual(len(KINDS),100)
+        self.assertEqual(len(set(KINDS.values())),100)
         for key, kind in KINDS.items():
-            if key in EXTENDED_FIELDS:
+            if key in EXTENDED_FIELDS or key in MORE_FIELDS:
                 continue
             with self.subTest(chart=kind):
                 rows,x,y=fixture(kind)

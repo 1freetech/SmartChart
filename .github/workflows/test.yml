@@ -23,26 +23,29 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Compile Python modules
         run: python -m compileall -q desktop tests scripts
-      - name: Export all 80 data-driven chart images
+      - name: Export all 100 data-driven chart images
         run: python scripts/export_data_renderings.py build/data-renderings
       - name: Upload generated chart images and fixture datasets
         uses: actions/upload-artifact@v4
         with:
-          name: SmartChart-80-data-renderings
+          name: SmartChart-100-data-renderings
           path: build/data-renderings/
           if-no-files-found: error
-      - name: Archive the first complete data-rendered atlas in the repository
+      - name: Archive new data-rendered atlas entries in the repository
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          if test -f atlas/data-rendered/manifest.json; then
-            echo "Permanent atlas already present; preserving existing snapshot."
+          if test -f atlas/data-rendered/manifest.json && python -c 'import json; assert len(json.load(open("atlas/data-rendered/manifest.json")))==100'; then
+            echo "100-chart permanent atlas already present; preserving existing snapshot."
             exit 0
           fi
           mkdir -p atlas/data-rendered
-          cp build/data-renderings/*.svg build/data-renderings/*.csv build/data-renderings/manifest.json atlas/data-rendered/
-          python -c 'import json,pathlib; p=pathlib.Path("atlas/data-rendered"); m=json.loads((p/"manifest.json").read_text()); assert len(m)==80 and all((p/r["image"]).is_file() and (p/r["data"]).is_file() for r in m)'
+          for f in build/data-renderings/*.svg build/data-renderings/*.csv; do
+            test -e "atlas/data-rendered/$(basename "$f")" || cp "$f" atlas/data-rendered/
+          done
+          cp build/data-renderings/manifest.json atlas/data-rendered/
+          python -c 'import json,pathlib; p=pathlib.Path("atlas/data-rendered"); m=json.loads((p/"manifest.json").read_text()); assert len(m)==100 and all((p/r["image"]).is_file() and (p/r["data"]).is_file() for r in m)'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add atlas/data-rendered/
-          git commit -m "Archive 80 data-rendered SmartChart images and source fixtures"
+          git commit -m "Archive 100 data-rendered SmartChart images and source fixtures"
           git push origin HEAD:main

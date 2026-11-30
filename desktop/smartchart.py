@@ -1,7 +1,7 @@
 """SmartChart Python desktop studio — Tkinter/standard library, no cloud service.
 
 Chart previews use the same shape definitions as exported SVG files. The
-All 80 chart formats have data-driven renderers and embedded synthetic examples.
+100 chart formats have data-driven renderers and self-contained synthetic examples.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def load_catalog():
 def load_examples():
     """Return the original synthetic SVG artwork keyed by all 80 chart IDs."""
     examples = json.loads(EMBEDDED_EXAMPLES_JSON)
-    if set(examples) != {entry["id"] for entry in load_catalog()}:
+    if set(examples) != {entry["id"] for entry in json.loads(EMBEDDED_CATALOG_JSON)["charts"]}:
         raise ValueError("Embedded SVG examples do not match the chart atlas.")
     return examples
 
@@ -801,6 +801,406 @@ def build_shapes(rows, x_name, y_name, kind, width=WIDTH, height=HEIGHT):
     return render(rows, x_name, y_name, kind, numeric, shape, width, height)
 
 
+# SmartChart 81–100: additional offline data renderers and synthetic fixtures.
+# Named schemas are case-insensitive. All geometry goes through shared Tk/SVG primitives.
+MORE_SPECS = (
+("roc","ROC curve","Machine learning","label score","Binary classifier discrimination; grouped score thresholds","Both classes required; AUC is not calibration."),
+("precisionrecall","Precision-recall curve","Machine learning","label score","Precision versus recall at grouped score thresholds","Prevalence influences precision."),
+("confusion","Confusion matrix","Machine learning","actual predicted","Counts for actual versus predicted classes","Use consistent labels and report class imbalance."),
+("calibration","Calibration curve","Machine learning","label score","Observed positive fraction versus average predicted probability","Equal-width bins; sparse bins may be unstable."),
+("shap","SHAP beeswarm plot","Machine learning","feature shap_value feature_value","Signed supplied SHAP contributions and relative feature values","Does not compute SHAP; compare feature values within each feature."),
+("silhouette","Silhouette plot","Machine learning","cluster silhouette","Supplied sample silhouette coefficients grouped by cluster","Coefficients range from -1 to 1; no clustering is performed."),
+("kaplanmeier","Kaplan–Meier survival curve","Reliability","time event","Product-limit survival estimator with right censoring","Assumes noninformative censoring; no confidence intervals."),
+("weibull","Weibull probability plot","Reliability","failure_time","Complete uncensored failure times on Weibull probability coordinates","Do not use uncensored median ranks for censored data."),
+("hazard","Hazard rate curve","Reliability","time events exposure","Interval event count divided by exposure time","Supply consistent exposure units; not instantaneous hazard."),
+("blandaltman","Bland–Altman plot","Metrology","method_a method_b","Paired mean versus difference and approximate limits of agreement","Limits use sample SD; repeated or heteroscedastic data need alternatives."),
+("cusum","CUSUM chart","Process control","sample value target sigma","Two-sided standardized tabular CUSUM","Reference k=0.5, decision interval h=5; baseline parameters supplied."),
+("ewma","EWMA control chart","Process control","sample value target sigma","Exponentially weighted moving average and time-varying 3-sigma limits","Lambda=0.2; independent baseline assumptions."),
+("eye","Eye diagram","Communications","trace phase amplitude","Overlay supplied waveforms aligned in unit intervals","Phase in [0,2] UI; no clock recovery or compliance mask."),
+("constellation","Constellation diagram","Communications","i q","In-phase and quadrature samples","No reference symbols or EVM inference unless separately supplied."),
+("psychrometric","Psychrometric chart","Thermal engineering","temperature_c rh_percent pressure_kpa","Humidity ratio versus dry-bulb temperature with RH curves","Approximate saturation correlation for 0–60 C; fixed pressure."),
+("moody","Moody diagram","Fluid engineering","reynolds relative_roughness","Darcy friction factor from laminar or Colebrook turbulent flow","Transition region 2300–4000 omitted; steady fully developed pipe flow."),
+("pressureenthalpy","Pressure–enthalpy diagram","Thermal engineering","path enthalpy_kjkg pressure_kpa","Supplied refrigerant state trajectories on logarithmic pressure axes","No equation-of-state solver; saturation paths must be supplied."),
+("lorenz","Lorenz curve","Economics","amount","Cumulative share of sorted nonnegative amounts and Gini coefficient","Equal-weight observations; addresses need not represent people."),
+("efficientfrontier","Efficient frontier","Finance","risk expected_return","Nondominated supplied portfolio risk-return candidates","Discrete candidate envelope, not an optimizer or investment forecast."),
+("dendrogram","Dendrogram","Machine learning","label x y","Average-linkage Euclidean clustering of supplied 2D observations","Distance depends on feature units; standardize before use if needed."),
+)
+MORE_FIELDS = {k:tuple(fields.split()) for k,_,_,fields,_,_ in MORE_SPECS}
+_MORE_NAMES = {k:name for k,name,*_ in MORE_SPECS}
+_MORE_IDS = {name:k for k,name in _MORE_NAMES.items()}
+
+
+def more_fixture(key):
+    """Deterministic synthetic datasets, not observations or measured results."""
+    def r(fields, values): return [dict(zip(fields.split(), row)) for row in values]
+    if key in ("roc","precisionrecall","calibration"):
+        return r("label score",[(0,.05),(0,.18),(1,.28),(0,.35),(1,.55),(0,.62),(1,.75),(1,.9),(1,.95),(0,.28)])
+    if key=="confusion": return r("actual predicted",[("A","A"),("A","B"),("A","A"),("B","B"),("B","C"),("C","C"),("C","A"),("C","C")])
+    if key=="shap": return r("feature shap_value feature_value",[(f, (i-4)*m/5, i) for f,m in (("Temperature",.8),("Voltage",.45),("Frequency",1.3)) for i in range(9)])
+    if key=="silhouette": return r("cluster silhouette",[(c,v) for c,vs in (("A",[-.1,.3,.6,.7]),("B",[.2,.4,.8]),("C",[.1,.4,.5,.9])) for v in vs])
+    if key=="kaplanmeier": return r("time event",[(1,1),(2,0),(3,1),(3,1),(4,0),(5,1),(7,0),(9,1)])
+    if key=="weibull": return r("failure_time",[(v,) for v in (100,150,230,310,420,550,690,920)])
+    if key=="hazard": return r("time events exposure",[(1,2,500),(2,1,470),(3,3,430),(4,4,400),(5,6,350)])
+    if key in ("cusum","ewma"): return r("sample value target sigma",[(i+1,v,10,1) for i,v in enumerate([10,9.7,10.5,10.1,11,11.4,11.6,11.8,12.1,11.9])])
+    if key=="blandaltman": return r("method_a method_b",[(1,1.1),(2,1.8),(3,3.3),(4,4.1),(5,4.8),(6,6.4)])
+    if key=="eye":
+        return r("trace phase amplitude",[(str(j),i/20,math.tanh(10*(i/20-.45-j*.025)) if j%2==0 else -math.tanh(10*(i/20-.45-j*.025)) if i<20 else -math.tanh(10*(i/20-1.45-j*.025)) for j in range(6) for i in range(41)])
+    if key=="constellation": return r("i q",[(a+.08*math.sin(j),b+.08*math.cos(j)) for a,b in ((-1,-1),(-1,1),(1,-1),(1,1)) for j in range(12)])
+    if key=="psychrometric": return r("temperature_c rh_percent pressure_kpa",[(15,70,101.325),(22,50,101.325),(30,40,101.325),(35,30,101.325)])
+    if key=="moody": return r("reynolds relative_roughness",[(10**(3+i/8),rr) for rr in (0,.0001,.001,.01,.04) for i in range(33) if 10**(3+i/8)<=2300 or 10**(3+i/8)>=4000])
+    if key=="pressureenthalpy": return r("path enthalpy_kjkg pressure_kpa",[("cycle",210,250),("cycle",410,250),("cycle",450,1200),("cycle",210,1200),("cycle",210,250)])
+    if key=="lorenz": return r("amount",[(v,) for v in (1,2,3,4,6,9,15,25,40)])
+    if key=="efficientfrontier": return r("risk expected_return",[(.05,.025),(.1,.06),(.15,.08),(.2,.09),(.3,.10),(.13,.04),(.22,.07),(.35,.085)])
+    if key=="dendrogram": return r("label x y",[("A",0,0),("B",.1,.2),("C",3,3),("D",3.1,3),("E",6,1),("F",6.2,1.1)])
+    raise ValueError("Unknown fixture: "+key)
+
+
+def _more_binary(rows):
+    def val(r,k):
+        v=numeric(r.get(k))
+        if v is None: raise ValueError("Missing numeric "+k)
+        return v
+    labels=[val(r,"label") for r in rows]; scores=[val(r,"score") for r in rows]
+    if any(v not in (0,1) for v in labels) or not 0<sum(labels)<len(labels):
+        raise ValueError("Both binary classes required")
+    return labels,scores
+
+
+def _more_roc_pr(labels,scores):
+    pairs=sorted(zip(scores,labels),reverse=True);pos=sum(labels);neg=len(labels)-pos
+    tp=fp=0;roc=[(0.,0.)];pr=[(0.,1.)];i=0
+    while i<len(pairs):
+        score=pairs[i][0]
+        while i<len(pairs) and pairs[i][0]==score:
+            tp+=pairs[i][1];fp+=1-pairs[i][1];i+=1
+        roc.append((fp/neg,tp/pos));pr.append((tp/pos,tp/(tp+fp)))
+    auc=sum((b[0]-a[0])*(a[1]+b[1])/2 for a,b in zip(roc,roc[1:]))
+    ap=sum((b[0]-a[0])*b[1] for a,b in zip(pr,pr[1:]))
+    return roc,pr,auc,ap
+
+
+def _more_survival(times,events):
+    if any(t<0 for t in times) or any(e not in (0,1) for e in events):
+        raise ValueError("Nonnegative times and event=0/1 required")
+    at_risk=len(times);survival=1.;points=[(0.,1.)];censored=[]
+    for t in sorted(set(times)):
+        es=[e for tt,e in zip(times,events) if tt==t];deaths=sum(es)
+        points.append((t,survival))
+        survival*=1-deaths/at_risk
+        points.append((t,survival))
+        if any(e==0 for e in es):censored.append((t,survival))
+        at_risk-=len(es)
+    return points,censored
+
+
+def _more_lorenz(values):
+    if not values or any(v<0 for v in values) or sum(values)<=0:
+        raise ValueError("Nonnegative amounts with positive total required")
+    ordered=sorted(values);total=sum(ordered);s=0.;points=[(0.,0.)]
+    for i,v in enumerate(ordered,1):
+        s+=v;points.append((i/len(ordered),s/total))
+    gini=1-sum((b[0]-a[0])*(a[1]+b[1]) for a,b in zip(points,points[1:]))
+    return points,gini
+
+
+def _more_darcy(re,rr):
+    if not re>0 or not 0<=rr<=.1:raise ValueError("Positive Reynolds number and roughness in [0,0.1] required")
+    if re<=2300:return 64/re
+    if re<4000:raise ValueError("Transitional flow has no unique correlation")
+    q=7.
+    for _ in range(60):
+        q=-2*math.log10(rr/3.7+2.51*q/re)
+    return 1/q**2
+
+
+def _more_humidity(t,rh,p):
+    if not 0<=t<=60 or not 0<=rh<=100 or p<=0:
+        raise ValueError("Require 0–60 C, 0–100% RH and positive kPa")
+    # Buck saturation vapor pressure above liquid water, approximate kPa.
+    sat=.61121*math.exp((18.678-t/234.5)*t/(257.14+t))
+    vapor=sat*rh/100
+    if vapor>=p:raise ValueError("Vapor pressure exceeds total pressure")
+    return 1000*.621945*vapor/(p-vapor)
+
+
+def render_more(rows,key,width=WIDTH,height=HEIGHT):
+    """Render supplied data or calculated statistics, not an illustration lookup."""
+    if not rows or len(rows)>5000:raise ValueError("Require 1–5000 rows")
+    rows=[{str(k).strip().lower():v for k,v in row.items()} for row in rows]
+    if any(not set(MORE_FIELDS[key])<=set(row) for row in rows):
+        raise ValueError("Required columns: "+", ".join(MORE_FIELDS[key]))
+    if len(rows)<2 and key not in ("confusion","psychrometric","moody","constellation","lorenz"):
+        raise ValueError("At least two rows required")
+    def n(r,k):
+        v=numeric(r.get(k))
+        if v is None:raise ValueError("Complete numeric field required: "+k)
+        return v
+    def vals(k):return [n(r,k) for r in rows]
+    def groups(k):
+        d={}
+        for r in rows:
+            v=str(r[k]).strip()
+            if not v:raise ValueError("Nonempty group required: "+k)
+            d.setdefault(v,[]).append(r)
+        return d
+    def same(v):
+        if any(not math.isclose(x,v[0],rel_tol=1e-10,abs_tol=1e-12) for x in v):raise ValueError("One constant baseline required")
+        return v[0]
+    a=[];green="#39ff14";orange="#ff941f";blue="#438bff";grey="#aaaaaa";white="#e6e6e6";red="#ff4545"
+    colors=(green,orange,blue,red,"#be8aff",white)
+    def put(t,**kw):a.append(shape(t,**kw))
+    def line(x,y,xx,yy,c=green,w=2):put("line",x1=x,y1=y,x2=xx,y2=yy,fill=c,width=w)
+    def dot(x,y,c=green,r=3):put("circle",cx=x,cy=y,r=r,fill=c)
+    def rect(x,y,w,h,c):put("rect",x=x,y=y,w=max(0,w),h=max(0,h),fill=c)
+    def txt(x,y,t,c=white,size=11,anchor="middle"):put("text",x=x,y=y,text=str(t)[:110],fill=c,size=size,anchor=anchor)
+    def path(pts,c=green,w=2):
+        for p,q in zip(pts,pts[1:]):line(*p,*q,c,w)
+    def scale(v,lo,hi,domain=None):
+        low,high=domain if domain is not None else (min(v),max(v))
+        if low==high:
+            d=max(.5,abs(low)*.05);low-=d;high+=d
+        return lambda x:lo+(x-low)*(hi-lo)/(high-low),(low,high)
+    L,T,R,B=100.,62.,width-55.,height-75.
+    rect(0,0,width,height,"#080808");txt(width/2,22,_MORE_NAMES[key],size=17)
+    txt(width-10,height-13,"bitcoinversus.tech",green,10,"end")
+    def axes(xs,ys,xlab,ylab,xd=None,yd=None):
+        X,dx=scale(xs,L,R,xd);Y,dy=scale(ys,B,T,yd)
+        for i in range(5):
+            x=dx[0]+(dx[1]-dx[0])*i/4;y=dy[0]+(dy[1]-dy[0])*i/4
+            line(X(x),T,X(x),B,"#252525",1);line(L,Y(y),R,Y(y),"#252525",1)
+            txt(X(x),B+15,"%.4g"%x,size=9);txt(L-7,Y(y),"%.4g"%y,size=9,anchor="end")
+        line(L,T,L,B,grey,1);line(L,B,R,B,grey,1)
+        txt((L+R)/2,B+33,xlab);txt(L,T-16,ylab,anchor="start")
+        return X,Y
+    def curve(X,Y,pts,c=green,w=2):path([(X(x),Y(y)) for x,y in pts],c,w)
+    def points(X,Y,pts,c=green):
+        for x,y in pts:dot(X(x),Y(y),c)
+    def hline(Y,v,c=grey):line(L,Y(v),R,Y(v),c,1)
+    def note(t):txt(R,T-16,t,anchor="end",size=10)
+    if key in ("roc","precisionrecall","calibration"):
+        labels,scores=_more_binary(rows)
+        if key=="calibration":
+            if any(not 0<=x<=1 for x in scores):raise ValueError("Probabilities must lie in [0,1]")
+            bins=[[] for _ in range(10)]
+            for y,p in zip(labels,scores):bins[min(9,int(p*10))].append((y,p))
+            pts=[(sum(p for y,p in b)/len(b),sum(y for y,p in b)/len(b)) for b in bins if b]
+            X,Y=axes([0,1],[0,1],"Mean predicted probability","Observed positive fraction",(0,1),(0,1))
+            curve(X,Y,[(0,0),(1,1)],grey,1);curve(X,Y,pts);points(X,Y,pts)
+            note("10 equal-width bins; n="+str(len(rows)))
+        else:
+            roc,pr,auc,ap=_more_roc_pr(labels,scores)
+            X,Y=axes([0,1],[0,1],"False-positive rate" if key=="roc" else "Recall","True-positive rate" if key=="roc" else "Precision",(0,1),(0,1))
+            if key=="roc":curve(X,Y,[(0,0),(1,1)],grey,1);curve(X,Y,roc);note("AUC %.4f"%auc)
+            else:hline(Y,sum(labels)/len(labels));curve(X,Y,pr);note("Average precision %.4f"%ap)
+    elif key=="confusion":
+        labels=sorted(set(str(r[k]).strip() for r in rows for k in ("actual","predicted")))
+        if not all(labels) or len(labels)>20:raise ValueError("Require 1–20 nonempty classes")
+        m=len(labels);counts={(x,y):0 for x in labels for y in labels}
+        for r in rows:counts[str(r["actual"]).strip(),str(r["predicted"]).strip()]+=1
+        w=(R-L)/m;h=(B-T)/m;maxc=max(counts.values())
+        for i,x in enumerate(labels):
+            txt(L-8,T+(i+.5)*h,x,anchor="end");txt(L+(i+.5)*w,B+16,x)
+            for j,y in enumerate(labels):
+                c=counts[x,y];f=c/maxc
+                rect(L+j*w+1,T+i*h+1,w-2,h-2,"#%02x%02x%02x"%(int(12+45*f),int(26+229*f),int(18+2*f)))
+                txt(L+(j+.5)*w,T+(i+.5)*h,c,"#080808" if f>.65 else white,13)
+        txt((L+R)/2,B+36,"Predicted");txt(L,T-15,"Actual",anchor="start")
+        note("Accuracy %.1f%%"%(100*sum(counts[x,x] for x in labels)/len(rows)))
+    elif key=="shap":
+        g=groups("feature")
+        if len(g)>20:raise ValueError("Use at most 20 features")
+        ordered=sorted(g,key=lambda f:-sum(abs(n(r,"shap_value")) for r in g[f])/len(g[f]))
+        sv=vals("shap_value");span=max(abs(x) for x in sv) or 1
+        X,Y=axes(sv,[0,len(g)],"SHAP contribution","Feature",(-span,span),(0,len(g)))
+        line(X(0),T,X(0),B,grey,1)
+        for j,f in enumerate(ordered):
+            rs=sorted(g[f],key=lambda r:n(r,"shap_value"));fv=[n(r,"feature_value") for r in rs]
+            lo,hi=min(fv),max(fv);band=(B-T)/len(g);cy=T+(j+.5)*band
+            txt(L-8,cy,f,anchor="end")
+            occupied=[]
+            for r in rs:
+                x=X(n(r,"shap_value"));fval=n(r,"feature_value");frac=(fval-lo)/(hi-lo) if hi>lo else .5
+                c="#%02x%02x%02x"%(int(55+200*frac),int(120-50*frac),int(255-180*frac))
+                offsets=[0]+[d*k*6 for k in range(1,max(2,int(band/12))) for d in (1,-1)]
+                off=next((o for o in offsets if all((x-px)**2+(cy+o-py)**2>=36 for px,py in occupied)),0)
+                occupied.append((x,cy+off));dot(x,cy+off,c,3)
+        note("Blue: lower feature value; red: higher (per feature)")
+    elif key=="silhouette":
+        g=groups("cluster");v=vals("silhouette")
+        if any(not -1<=x<=1 for x in v):raise ValueError("Silhouette outside [-1,1]")
+        X,Y=axes(v,[0,len(rows)+len(g)],"Silhouette coefficient","Samples",(-1,1),(0,len(rows)+len(g)))
+        line(X(0),T,X(0),B,grey,1);line(X(sum(v)/len(v)),T,X(sum(v)/len(v)),orange,1)
+        index=0
+        for j,(c,rs) in enumerate(g.items()):
+            start=index
+            for x in sorted(n(r,"silhouette") for r in rs):
+                rect(min(X(0),X(x)),Y(index+1),abs(X(x)-X(0)),max(1,Y(index)-Y(index+1)-1),colors[j%len(colors)]);index+=1
+            txt(L-8,Y((start+index)/2),c,anchor="end");index+=1
+        note("Mean %.3f"%(sum(v)/len(v)))
+    elif key=="kaplanmeier":
+        times,ev=vals("time"),vals("event");pts,cens=_more_survival(times,ev)
+        X,Y=axes(times+[0],[0,1],"Time (input units)","Estimated survival", (0,max(times) or 1),(0,1))
+        curve(X,Y,pts)
+        for x,y in cens:line(X(x),Y(y)-5,X(x),Y(y)+5,orange,2)
+        note("Orange ticks: right censoring")
+    elif key=="weibull":
+        times=sorted(vals("failure_time"))
+        if any(t<=0 for t in times) or len(set(times))<2:raise ValueError("Positive, nonconstant uncensored failure times required")
+        p=[(i-.3)/(len(times)+.4) for i in range(1,len(times)+1)]
+        xs=[math.log(t) for t in times];ys=[math.log(-math.log1p(-v)) for v in p]
+        X,Y=axes(xs,ys,"ln(failure time)","ln(-ln(1-F))");points(X,Y,list(zip(xs,ys)))
+        mx=sum(xs)/len(xs);my=sum(ys)/len(ys)
+        slope=sum((x-mx)*(y-my) for x,y in zip(xs,ys))/sum((x-mx)**2 for x in xs);b=my-slope*mx
+        curve(X,Y,[(min(xs),slope*min(xs)+b),(max(xs),slope*max(xs)+b)],orange)
+        note("Median-rank fit; shape %.3g; uncensored"%slope)
+    elif key=="hazard":
+        ts,es,ex=vals("time"),vals("events"),vals("exposure")
+        if any(e<0 or e!=int(e) for e in es) or any(x<=0 for x in ex):raise ValueError("Nonnegative integer events and positive exposure required")
+        if len(set(ts))!=len(ts):raise ValueError("Unique interval times required")
+        pts=sorted((t,e/x) for t,e,x in zip(ts,es,ex))
+        X,Y=axes(ts,[0]+[y for x,y in pts],"Interval time","Events / exposure");curve(X,Y,pts);points(X,Y,pts)
+    elif key=="blandaltman":
+        aa,bb=vals("method_a"),vals("method_b")
+        means=[(a+b)/2 for a,b in zip(aa,bb)];ds=[a-b for a,b in zip(aa,bb)]
+        mu=sum(ds)/len(ds);sd=math.sqrt(sum((x-mu)**2 for x in ds)/(len(ds)-1));lo,hi=mu-1.96*sd,mu+1.96*sd
+        X,Y=axes(means,ds+[lo,hi],"Paired mean","A minus B");points(X,Y,list(zip(means,ds)))
+        hline(Y,mu,orange);hline(Y,lo,grey);hline(Y,hi,grey);note("Bias %.3g; limits %.3g, %.3g"%(mu,lo,hi))
+    elif key in ("cusum","ewma"):
+        ts,vs=vals("sample"),vals("value");target=same(vals("target"));sigma=same(vals("sigma"))
+        if sigma<=0 or any(b<=a for a,b in zip(ts,ts[1:])):raise ValueError("Positive sigma and strictly increasing samples required")
+        if key=="cusum":
+            cp=cm=0.;plus=[];minus=[]
+            for v in vs:
+                z=(v-target)/sigma;cp=max(0.,cp+z-.5);cm=min(0.,cm+z+.5);plus.append(cp);minus.append(cm)
+            X,Y=axes(ts,plus+minus+[-5,5],"Sample","Standardized cumulative deviation")
+            curve(X,Y,list(zip(ts,plus)));curve(X,Y,list(zip(ts,minus)),blue);hline(Y,5,red);hline(Y,-5,red);hline(Y,0,grey)
+            note("k=0.5; decision limits ±5")
+        else:
+            lam=.2;z=target;zs=[];lo=[];hi=[]
+            for i,v in enumerate(vs,1):
+                z=lam*v+(1-lam)*z;zs.append(z);d=3*sigma*math.sqrt(lam/(2-lam)*(1-(1-lam)**(2*i)));lo.append(target-d);hi.append(target+d)
+            X,Y=axes(ts,zs+lo+hi,"Sample","EWMA");curve(X,Y,list(zip(ts,zs)));curve(X,Y,list(zip(ts,lo)),red);curve(X,Y,list(zip(ts,hi)),red);hline(Y,target,grey)
+            note("Lambda=0.2; time-varying 3-sigma limits")
+    elif key=="eye":
+        phase,amp=vals("phase"),vals("amplitude")
+        if any(not 0<=x<=2 for x in phase):raise ValueError("Phase must lie in 0–2 UI")
+        X,Y=axes(phase,amp,"Phase (unit intervals)","Amplitude",(0,2))
+        for i,rs in enumerate(groups("trace").values()):
+            pts=sorted((n(r,"phase"),n(r,"amplitude")) for r in rs)
+            if len(pts)<2 or len({p[0] for p in pts})!=len(pts):raise ValueError("Each trace needs unique phase samples")
+            curve(X,Y,pts,colors[i%len(colors)],1)
+        note("Aligned traces; no compliance mask")
+    elif key=="constellation":
+        xs,ys=vals("i"),vals("q");span=max(abs(v) for v in xs+ys) or 1
+        # Equal physical scale in x and y.
+        R=L+min(R-L,B-T);X,Y=axes(xs,ys,"In-phase (I)","Quadrature (Q)",(-span,span),(-span,span))
+        line(X(0),T,X(0),B,grey,1);hline(Y,0,grey);points(X,Y,list(zip(xs,ys)))
+    elif key=="psychrometric":
+        ts,rhs,p=vals("temperature_c"),vals("rh_percent"),same(vals("pressure_kpa"))
+        humidity=[_more_humidity(t,rh,p) for t,rh in zip(ts,rhs)]
+        lo=max(0,math.floor(min(ts)/5)*5-5);hi=min(60,math.ceil(max(ts)/5)*5+5)
+        if hi<=lo:hi=min(60,lo+5)
+        grid=[lo+(hi-lo)*i/100 for i in range(101)]
+        curves=[[(t,_more_humidity(t,rh,p)) for t in grid] for rh in (20,40,60,80,100)]
+        X,Y=axes(grid,[0]+[w for _,w in curves[-1]],"Dry-bulb temperature (C)","Humidity ratio (g/kg dry air)",(lo,hi))
+        for rh,pts in zip((20,40,60,80,100),curves):
+            curve(X,Y,pts,green if rh==100 else "#458852",1);x,y=pts[-1];txt(X(x)-5,Y(y)-9,str(rh)+"%",anchor="end",size=9)
+        points(X,Y,list(zip(ts,humidity)),orange);note("Pressure %.3g kPa; RH curves"%p)
+    elif key=="moody":
+        rs,rough=vals("reynolds"),vals("relative_roughness")
+        values=[_more_darcy(re,rr) for re,rr in zip(rs,rough)]
+        xs=[math.log10(x) for x in rs];ys=[math.log10(y) for y in values]
+        X,Y=axes(xs,ys,"log10 Reynolds number","log10 Darcy friction factor")
+        g=groups("relative_roughness")
+        for i,(rr,records) in enumerate(g.items()):
+            pts=sorted((n(r,"reynolds"),_more_darcy(n(r,"reynolds"),n(r,"relative_roughness"))) for r in records)
+            c=colors[i%len(colors)]
+            for subset in ([p for p in pts if p[0]<=2300],[p for p in pts if p[0]>=4000]):
+                xy=[(math.log10(x),math.log10(y)) for x,y in subset];curve(X,Y,xy,c);points(X,Y,xy,c)
+            txt(R-4,T+14*i,"e/D="+rr,c,9,"end")
+        note("Laminar / Colebrook; transition omitted")
+    elif key=="pressureenthalpy":
+        xs=vals("enthalpy_kjkg");ps=vals("pressure_kpa")
+        if any(p<=0 for p in ps):raise ValueError("Positive pressure required")
+        X,Y=axes(xs,[math.log10(p) for p in ps],"Specific enthalpy (kJ/kg)","log10 pressure (kPa)")
+        for i,(label,rs) in enumerate(groups("path").items()):
+            pts=[(n(r,"enthalpy_kjkg"),math.log10(n(r,"pressure_kpa"))) for r in rs];c=colors[i%len(colors)]
+            curve(X,Y,pts,c);points(X,Y,pts,c);txt(R-5,T+14*i,label,c,9,"end")
+    elif key=="lorenz":
+        pts,gini=_more_lorenz(vals("amount"));X,Y=axes([0,1],[0,1],"Cumulative share of observations","Cumulative share of amount",(0,1),(0,1))
+        curve(X,Y,[(0,0),(1,1)],grey,1);curve(X,Y,pts);note("Gini coefficient %.4f"%gini)
+    elif key=="efficientfrontier":
+        risk,ret=vals("risk"),vals("expected_return")
+        if any(x<0 for x in risk):raise ValueError("Nonnegative risk required")
+        pts=list(zip(risk,ret));X,Y=axes(risk,ret,"Risk (input units)","Expected return (input units)");points(X,Y,pts,grey)
+        best=-math.inf;front=[]
+        for x,y in sorted(set(pts),key=lambda p:(p[0],-p[1])):
+            if y>best:front.append((x,y));best=y
+        curve(X,Y,front);points(X,Y,front,green);note("Nondominated supplied portfolios; no optimization")
+    elif key=="dendrogram":
+        xs,ys=vals("x"),vals("y");labels=[str(r["label"]).strip() for r in rows]
+        if len(rows)>80 or len(set(labels))!=len(labels) or not all(labels):raise ValueError("2–80 uniquely labelled observations required")
+        active={i:[i] for i in range(len(rows))};merges={};nextid=len(rows)
+        dist={(i,j):math.hypot(xs[i]-xs[j],ys[i]-ys[j]) for i in active for j in active}
+        while len(active)>1:
+            keys=sorted(active)
+            a1,a2=min(((i,j) for k,i in enumerate(keys) for j in keys[k+1:]),key=lambda ij:sum(dist[p,q] for p in active[ij[0]] for q in active[ij[1]])/(len(active[ij[0]])*len(active[ij[1]])))
+            h=sum(dist[p,q] for p in active[a1] for q in active[a2])/(len(active[a1])*len(active[a2]))
+            merges[nextid]=(a1,a2,h);active[nextid]=active.pop(a1)+active.pop(a2);nextid+=1
+        root=next(iter(active))
+        def leaves(i):
+            if i<len(labels):return [i]
+            u,v,_=merges[i];return leaves(u)+leaves(v)
+        order=leaves(root);maxh=merges[root][2] or 1
+        X,Y=axes(list(range(len(labels))),[0,maxh],"Leaf order","Average-linkage Euclidean distance",yd=(0,maxh))
+        pos={i:(X(j),Y(0)) for j,i in enumerate(order)}
+        for j,i in enumerate(order):txt(X(j),B+29,labels[i],size=9)
+        for i,(u,v,h) in merges.items():
+            ux,uy=pos[u];vx,vy=pos[v];y=Y(h)
+            line(ux,uy,ux,y);line(vx,vy,vx,y);line(ux,y,vx,y);pos[i]=((ux+vx)/2,y)
+        note("Average linkage; raw feature units")
+    else:raise ValueError("Unknown advanced chart "+key)
+    return a
+
+
+# Extend without modifying the original 80-chart engines or historical artwork.
+_ORIGINAL_CATALOG_LOADER=load_catalog
+_ORIGINAL_EXAMPLE_LOADER=load_examples
+_PRE100_RENDER=build_shapes
+_PRE100_ADVICE=chart_advice
+KINDS={**KINDS,**_MORE_NAMES}
+SUPPORTED=tuple(KINDS.values())
+MORE_CATALOG=[
+    {"number":i,"id":k,"name":name,"family":family,"bestFor":purpose,
+     "caution":caution,"definition":purpose,"rendererStatus":"data-driven","autoRenderable":True,
+     "illustration":"atlas/data-rendered/%02d-%s.svg"%(i,k),"inputFields":list(MORE_FIELDS[k])}
+    for i,(k,name,family,fields,purpose,caution) in enumerate(MORE_SPECS,81)
+]
+def load_catalog():
+    return _ORIGINAL_CATALOG_LOADER()+[dict(c) for c in MORE_CATALOG]
+def load_examples():
+    examples=_ORIGINAL_EXAMPLE_LOADER()
+    examples.update({key:svg_document(render_more(more_fixture(key),key)) for key in MORE_FIELDS})
+    return examples
+def example_svg(chart_id):
+    if chart_id in MORE_FIELDS:return svg_document(render_more(more_fixture(chart_id),chart_id))
+    try:return _ORIGINAL_EXAMPLE_LOADER()[chart_id]
+    except KeyError as exc:raise ValueError("Unknown example: "+str(chart_id)) from exc
+def build_shapes(rows,x_name,y_name,kind,width=WIDTH,height=HEIGHT):
+    if kind in _MORE_IDS:return render_more(rows,_MORE_IDS[kind],width,height)
+    return _PRE100_RENDER(rows,x_name,y_name,kind,width,height)
+def chart_advice(names,rows):
+    ranked=list(_PRE100_ADVICE(names,rows))
+    fields={str(n).strip().lower() for n in names}
+    for key,required in MORE_FIELDS.items():
+        if not set(required)<=fields:continue
+        try:render_more(rows,key)
+        except (ValueError,ArithmeticError):continue
+        score=98 if len(required)>=2 else 71
+        ranked.append((_MORE_NAMES[key],score,"Compatible schema: "+", ".join(required)))
+    return sorted(ranked,key=lambda z:(-z[1],z[0]))[:3]
+
+
 class SmartChartApp(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -823,7 +1223,7 @@ class SmartChartApp(tk.Tk):
         studio = ttk.Frame(tabs, padding=6)
         atlas = ttk.Frame(tabs, padding=6)
         tabs.add(studio, text="Chart studio")
-        tabs.add(atlas, text="80-chart atlas")
+        tabs.add(atlas, text="100-chart atlas")
         ttk.Button(atlas, text="Export selected example SVG", command=self.export_example).pack(side="bottom", pady=6)
         control = ttk.Frame(studio)
         control.pack(fill="x", pady=5)
@@ -872,6 +1272,8 @@ class SmartChartApp(tk.Tk):
                     "", book.get("paragraph", ""),
                     "", "Method references:"]
         sections.extend(f"• {s.get('title')}: {s.get('url')}" for s in book.get("sources", []))
+        if record["id"] in MORE_FIELDS:
+            sections.extend(["", "Required input columns: " + ", ".join(MORE_FIELDS[record["id"]])])
         if record["id"] in EXTENDED_FIELDS:
             sections.extend(["", "Required input columns: " + (", ".join(EXTENDED_FIELDS[record["id"]]) or "3–8 complete numeric columns")])
         sections.extend(["", "Python renderer: " +
@@ -912,8 +1314,8 @@ class SmartChartApp(tk.Tk):
         try:
             names, rows = parse_data(self.raw.get("1.0", "end"))
             nums = numeric_columns(names, rows)
-            if not nums and not {"source", "target"} <= {n.lower() for n in names}:
-                raise ValueError("At least one predominantly numeric column or network source/target is required.")
+            if not nums and not any(required <= {n.strip().lower() for n in names} for required in ({"source", "target"}, {"actual", "predicted"})):
+                raise ValueError("At least one numeric column, network source/target, or confusion actual/predicted is required.")
             self.names, self.rows = names, rows
             self.x_combo["values"] = names
             self.y_combo["values"] = nums or names
@@ -926,7 +1328,7 @@ class SmartChartApp(tk.Tk):
             self.advice.delete("1.0", "end")
             self.advice.insert("end", "Top three compatible desktop chart types:\n\n" +
                                "\n".join(f"{n} ({score}): {why}" for n, score, why in ranking) +
-                               "\n\nAll 80 data-driven chart formats are evaluated; all 80 synthetic examples are in the atlas tab.")
+                               "\n\nAll 100 data-driven chart formats are evaluated; all 100 synthetic examples are in the atlas tab.")
             self.advice.config(state="disabled")
             self.status.set(f"{len(rows)} rows, {len(names)} columns — data processed locally.")
             self.draw()

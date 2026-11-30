@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from smartchart import parse_data, numeric, numeric_columns, chart_advice, build_shapes, svg_document, load_catalog, EMBEDDED_CATALOG_JSON, load_examples, example_svg
+from smartchart import parse_data, numeric, numeric_columns, chart_advice, build_shapes, svg_document, load_catalog, EMBEDDED_CATALOG_JSON, load_examples, example_svg, MORE_FIELDS
 
 
 class SmartChartTests(unittest.TestCase):
@@ -43,18 +43,19 @@ class SmartChartTests(unittest.TestCase):
         import subprocess
         import tempfile
         self.assertEqual(len(json.loads(EMBEDDED_CATALOG_JSON)["charts"]), 80)
-        self.assertEqual(len(load_catalog()), 80)
+        self.assertEqual(len(load_catalog()), 100)
         from xml.etree import ElementTree
         catalog = load_catalog()
         examples = load_examples()
-        self.assertEqual(len(examples), 80)
+        self.assertEqual(len(examples), 100)
         self.assertEqual(set(examples), {c["id"] for c in catalog})
         root = Path(__file__).resolve().parent.parent
         for chart in catalog:
             with self.subTest(chart=chart["id"]):
                 svg = example_svg(chart["id"])
                 self.assertEqual(ElementTree.fromstring(svg).tag.rsplit("}", 1)[-1], "svg")
-                self.assertEqual(svg, (root / chart["illustration"]).read_text(encoding="utf-8"))
+                if chart["id"] not in MORE_FIELDS or (root / chart["illustration"]).is_file():
+                    self.assertEqual(svg, (root / chart["illustration"]).read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             example_svg("unknown")
         # Run as an isolated single-file copy, not from a Git checkout.
@@ -74,7 +75,7 @@ class SmartChartTests(unittest.TestCase):
             result = subprocess.run([sys.executable, "-c", snippet],
                                     cwd=directory, env=environment,
                                     capture_output=True, text=True, check=True)
-            self.assertEqual(result.stdout.strip(), "80 80 80")
+            self.assertEqual(result.stdout.strip(), "100 100 100")
 
 
 

@@ -31,7 +31,7 @@ def main():
         app.draw()
         app.update()
         assert any(name == "arc" for name, _ in app.shapes), "Donut not rendered"
-        assert len(app.atlas_list.get(0, "end")) == 80, "Chart atlas not loaded"
+        assert len(app.atlas_list.get(0, "end")) == 100, "Chart atlas not loaded"
         print("SmartChart GUI smoke: CSV, TSV, JSON, scatter, donut, SVG and atlas passed.")
     finally:
         app.destroy()

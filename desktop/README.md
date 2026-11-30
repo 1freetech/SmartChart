@@ -4,11 +4,11 @@ Run `python desktop/smartchart.py` from the repository root with Python 3.12+ an
 
 ## Chart support and limitations
 
-The atlas contains **80 named data-driven chart methods**. The original 40-format engine is preserved, and the advanced engine for methods 41–80 is implemented directly in `smartchart.py`. All 80 use the same shape protocol for native Tkinter preview and SVG export. Required fields and valid semantics vary; a renderer's presence does not imply that arbitrary input is appropriate.
+The atlas contains **100 named data-driven chart methods**. The original 40-format engine is preserved, and the advanced engine for methods 41–100 is implemented directly in `smartchart.py`. All 100 use the same shape protocol for native Tkinter preview and SVG export. Required fields and valid semantics vary; a renderer's presence does not imply that arbitrary input is appropriate.
 
 The original and advanced regression suites exercise representative datasets and validate SVG structure. Fixture coverage is not certification of every numerical or visual interpretation.
 
-All 80 definitions, synthetic SVG examples and rendering engines are available in the standalone Python source. Select any entry in the Atlas tab for required fields or export its original example SVG. See [advanced input schemas](../docs/advanced-chart-inputs.md) for supported input contracts and computational boundaries. Both authoring catalogs and SVG illustrations remain in the same repository.
+All 100 definitions, synthetic examples and rendering engines are available in the standalone Python source. Select any entry in the Atlas tab for required fields or export its original example SVG. See [advanced input schemas](../docs/advanced-chart-inputs.md) for supported input contracts and computational boundaries. Both original authoring catalogs and SVG illustrations remain in the same repository. The new 20 definitions and synthetic fixtures are source-native in smartchart.py; their example images are generated on demand. See [charts 81–100](../docs/more-chart-inputs.md).
 
 ## Browser frontend and parity
 
