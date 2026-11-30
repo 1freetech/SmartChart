@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from smartchart import parse_data, numeric, numeric_columns, chart_advice, build_shapes, svg_document, load_catalog, EMBEDDED_CATALOG_JSON
+from smartchart import parse_data, numeric, numeric_columns, chart_advice, build_shapes, svg_document, load_catalog, EMBEDDED_CATALOG_JSON, load_examples, example_svg
 
 
 class SmartChartTests(unittest.TestCase):
@@ -42,8 +42,21 @@ class SmartChartTests(unittest.TestCase):
         import shutil
         import subprocess
         import tempfile
-        self.assertEqual(len(json.loads(EMBEDDED_CATALOG_JSON)["charts"]), 40)
-        self.assertEqual(len(load_catalog()), 40)
+        self.assertEqual(len(json.loads(EMBEDDED_CATALOG_JSON)["charts"]), 80)
+        self.assertEqual(len(load_catalog()), 80)
+        from xml.etree import ElementTree
+        catalog = load_catalog()
+        examples = load_examples()
+        self.assertEqual(len(examples), 80)
+        self.assertEqual(set(examples), {c["id"] for c in catalog})
+        root = Path(__file__).resolve().parent.parent
+        for chart in catalog:
+            with self.subTest(chart=chart["id"]):
+                svg = example_svg(chart["id"])
+                self.assertEqual(ElementTree.fromstring(svg).tag.rsplit("}", 1)[-1], "svg")
+                self.assertEqual(svg, (root / chart["illustration"]).read_text(encoding="utf-8"))
+        with self.assertRaises(ValueError):
+            example_svg("unknown")
         # Run as an isolated single-file copy, not from a Git checkout.
         source = Path(__file__).with_name("smartchart.py")
         with tempfile.TemporaryDirectory() as directory:
@@ -54,14 +67,14 @@ class SmartChartTests(unittest.TestCase):
                 "spec=importlib.util.spec_from_file_location('single_smartchart', %r); "
                 "module=importlib.util.module_from_spec(spec); "
                 "spec.loader.exec_module(module); "
-                "print(len(module.load_catalog()))"
+                "print(len(module.load_catalog()), len(module.load_examples()))"
             ) % str(isolated_script)
             environment = dict(os.environ)
             environment.pop("PYTHONPATH", None)
             result = subprocess.run([sys.executable, "-c", snippet],
                                     cwd=directory, env=environment,
                                     capture_output=True, text=True, check=True)
-            self.assertEqual(result.stdout.strip(), "40")
+            self.assertEqual(result.stdout.strip(), "80 80")
 
 
 

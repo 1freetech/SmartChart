@@ -2,13 +2,20 @@
 
 SmartChart is an offline **Python 3.12+ / Tkinter** desktop application. The application and automated tests are written in Python; **no Node.js, JavaScript, HTML browser frontend, CSS, or web server is required**. JSON chart metadata and SVG illustrations are retained as data/assets, not executable application code.
 
-## Fixed: standalone script and chart atlas
+## Single-file 80-chart example atlas
 
-The full 40-chart catalog is embedded in `desktop/smartchart.py` as an offline fallback. A **single copied Python file now starts even when `atlas/catalog.json` is absent**. When the complete repository is available, its JSON catalog is used as the authoritative source; the embedded catalog is kept in sync using `python scripts/sync_catalog.py`. No network request or JavaScript is involved.
+The canonical executable source is [`desktop/smartchart.py`](desktop/smartchart.py). It embeds **all 80 chart definitions and all 80 original synthetic SVG examples (01–80)** directly in Python source, along with the original 40-format data-driven renderer fallback. Copy the single Python file to a clean directory and run it with Python 3.12+ and Tkinter; the example atlas and example SVG export do not require JSON files, SVG files, a network connection, or another repository.
+
+- Charts 01–40: 40 data-driven chart formats plus their embedded reference SVGs.
+- Charts 41–80: 40 embedded reference SVGs and descriptions; not yet data-driven renderers.
+- The Atlas tab lists all 80. Select an entry and choose **Export selected example SVG** to save its original artwork offline.
+- The original JSON catalogs and SVG files are preserved as authoring assets in the same repository; regenerate the embedded source with `python scripts/sync_catalog.py` and verify with `python scripts/sync_catalog.py --check`.
+
+The chart recommender currently ranks compatible data-driven formats among the 40 implemented renderers. Editorial chart selection should consider the entire 80-example atlas.
 
 ## Run from source
 
-Download/clone the **entire repository** (including `atlas/`). Python must include Tkinter.
+Download `desktop/smartchart.py` alone, or clone the repository for development and tests. Python must include Tkinter.
 
 ```sh
 python desktop/smartchart.py
@@ -21,24 +28,26 @@ For packaged Windows, macOS, and Linux executables, use the latest successful [P
 - Load or paste CSV, TSV, and JSON tables (local only); inspect columns and values.
 - Recommend compatible charts, select axes, and preview all 40 atlas chart formats where required fields and valid semantics are supplied. Base renderers are Bar, Line, Area, Scatter, Histogram and Donut; the atlas engine covers specialized formats.
 - Export the current dataset as UTF-8 CSV and rendered charts as SVG.
-- Browse the **40 original chart types**, source links, methodological cautions and synthetic SVG examples through Python's atlas tab; chart studio previews use imported data and export matching SVG.
+- Browse all **80 chart types**, methodological cautions, available source links and synthetic SVG examples through Python's atlas tab. Export any embedded example; data-driven chart studio previews and matching SVG exports remain available for the original 40.
 - Keep reported measurements distinct from synthetic examples; name units, data sources, and time periods.
 
 **Scope/portability:** The chart studio now offers 40 formats and evaluates all 40 as recommendation candidates. Some specialized types need strict schemas: OHLC for candlesticks, normalized 0–100 measures for radar, task/start/end for Gantt, source/target/weight for Sankey, verified latitude/longitude for symbols and GeoJSON Polygon or MultiPolygon geometry for choropleths. The algorithm provides heuristics, not domain validation; verify units, aggregations, dates and map joins before publishing. The standalone script bundles an offline fallback engine, while the complete repository also contains its maintainable source in `desktop/atlas_renderers.py`.
 
 ## Repository layout
 
-- `desktop/smartchart.py`: Python application, parsing, advice, SVG rendering, desktop interface (including embedded standalone fallback).\n- `desktop/atlas_renderers.py`: maintainable full-atlas layout engine and forty-format suitability heuristics.
+- `desktop/smartchart.py`: Python application, 80 embedded definitions and SVG examples, 40 data-driven renderers via embedded fallback, parsing, advice, and desktop interface.
+- `desktop/atlas_renderers.py`: maintainable full-atlas layout engine and forty-format suitability heuristics.
 - `desktop/gui_smoke.py`, `desktop/test_smartchart.py`, `desktop/test_atlas_renderers.py`: Python GUI, model and per-chart regression checks.
 - `tests/test_catalog.py`: Python atlas integrity and Python-only source audit.
-- `atlas/catalog.json`: 40 chart definitions and historical notes.
-- `atlas/examples/`: 40 synthetic SVG illustrations; `atlas/2026/`: editorial chart asset.
+- `atlas/catalog.json` and `atlas/extension/catalog.json`: authoring metadata for charts 01–40 and 41–80.
+- `atlas/examples/` and `atlas/extension/examples/`: 80 synthetic SVG authoring illustrations; `atlas/2026/`: editorial chart assets.
 - `docs/`: 40-chart textbook, selection methodology, and migration notes.
 - `.github/workflows/`: Python tests, headless GUI smoke checks and PyInstaller packaging.
 
 ## Test
 
 ```sh
+python scripts/sync_catalog.py --check
 python -m unittest discover -s desktop -p "test_*.py" -v
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
