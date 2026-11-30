@@ -844,7 +844,13 @@ def more_fixture(key):
     if key in ("cusum","ewma"): return r("sample value target sigma",[(i+1,v,10,1) for i,v in enumerate([10,9.7,10.5,10.1,11,11.4,11.6,11.8,12.1,11.9])])
     if key=="blandaltman": return r("method_a method_b",[(1,1.1),(2,1.8),(3,3.3),(4,4.1),(5,4.8),(6,6.4)])
     if key=="eye":
-        return r("trace phase amplitude",[(str(j),i/20,math.tanh(10*(i/20-.45-j*.025)) if j%2==0 else -math.tanh(10*(i/20-.45-j*.025)) if i<20 else -math.tanh(10*(i/20-1.45-j*.025)) for j in range(6) for i in range(41)])
+        traces=[]
+        for j,(before,after) in enumerate(((1,1),(-1,-1),(-1,1),(1,-1),(-1,1),(1,-1))):
+            for i in range(81):
+                phase=i/40
+                amplitude=(before+after)/2+(after-before)/2*math.tanh(14*(phase-1-(j-2.5)*.018))
+                traces.append((str(j),phase,amplitude+.02*math.sin(i*.8+j)))
+        return r("trace phase amplitude",traces)
     if key=="constellation": return r("i q",[(a+.08*math.sin(j),b+.08*math.cos(j)) for a,b in ((-1,-1),(-1,1),(1,-1),(1,1)) for j in range(12)])
     if key=="psychrometric": return r("temperature_c rh_percent pressure_kpa",[(15,70,101.325),(22,50,101.325),(30,40,101.325),(35,30,101.325)])
     if key=="moody": return r("reynolds relative_roughness",[(10**(3+i/8),rr) for rr in (0,.0001,.001,.01,.04) for i in range(33) if 10**(3+i/8)<=2300 or 10**(3+i/8)>=4000])
