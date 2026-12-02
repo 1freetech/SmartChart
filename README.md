@@ -84,3 +84,8 @@ User-authorized standing preference: apply the BitcoinVersus.Tech black-backgrou
 - Choose the best applicable chart from all 100 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
 - Use wide landscape proportions when appropriate, responsive legibility and inspect the exported chart and actual published view; distinguish static images from interactive charts. Do not claim visibility or playback from saved markup.
 - Applies prospectively; do not bulk restyle existing articles or historical figures without instruction.
+
+
+## Editorial governance — December 1, 2026
+
+[Master Recursive Learning & Content Engineer v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). BitcoinVersus editorial chart selection follows v12.0: use the entire current executable catalog, verified data and meaningful comparisons, accurate units, approved styling and actual rendering evidence. This reference does not change SmartChart software or claim its tests were run.
