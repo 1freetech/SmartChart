@@ -1,0 +1,22 @@
+{
+  "catalogEntriesReviewed": 100,
+  "previousCharts": [
+    14,
+    16
+  ],
+  "newChart": 26,
+  "alternatives": [
+    60,
+    18,
+    1
+  ],
+  "selection": "Heatmap directly represents two ordered input parameters and a calculated response; contour requires interpolation, tornado reduces one input at a time, line requires multiple series. All 100 catalog names checked; no geographic, time, distribution, signal, classification or observed correlation data.",
+  "source": "https://www.youtube.com/watch?v=dtbcrnlZ8v0",
+  "formula": "1/((1-f)+f/s)",
+  "status": "All modeled, not measurements",
+  "values": {
+    "keynote": 33.55704697986577,
+    "at95": 14.492753623188396
+  },
+  "rendering": "SVG markup and values constructed; visual browser verification pending"
+}
