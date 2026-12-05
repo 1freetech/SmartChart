@@ -1,0 +1,12 @@
+chart,metric,value,unit,status,source
+14,neurophos_active_area,25,mm2,company_reported,https://www.youtube.com/watch?v=dtbcrnlZ8v0
+14,conventional_equivalent_area,2000000,mm2,company_estimate,https://www.youtube.com/watch?v=dtbcrnlZ8v0
+14,area_ratio,80000,ratio,calculated,2000000/25
+16,baseline_energy,100,normalized_units,model_assumption,keynote
+16,matrix_arithmetic_share,0.99,fraction,company_claim,keynote
+16,arithmetic_efficiency_multiplier,50,ratio,company_target,keynote
+16,arithmetic_savings,97.02,normalized_units,calculated,99-99/50
+16,remaining_energy,2.98,normalized_units,calculated,1+99/50
+16,efficiency_multiplier,33.5570469799,ratio,calculated,100/2.98
+16,sensitivity_80_percent,4.6296296296,ratio,calculated,1/(0.2+0.8/50)
+16,sensitivity_90_percent,8.4745762712,ratio,calculated,1/(0.1+0.9/50)
