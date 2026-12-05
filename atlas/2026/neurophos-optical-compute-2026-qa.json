@@ -1,0 +1,42 @@
+{
+  "post": 40724,
+  "source": "https://www.youtube.com/watch?v=dtbcrnlZ8v0",
+  "catalog": "atlas/data-rendered/manifest.json",
+  "catalogEntriesReviewed": 100,
+  "selection": {
+    "area": {
+      "selected": 14,
+      "alternatives": [
+        9,
+        13
+      ],
+      "reason": "paired categorical endpoints span nearly five orders of magnitude; logarithmic axis explicitly labeled; neither endpoint represents a measured time series"
+    },
+    "energy": {
+      "selected": 16,
+      "alternatives": [
+        11,
+        18
+      ],
+      "reason": "reconciled signed arithmetic reduction from normalized baseline to remainder; no unsupported measured distributions"
+    }
+  },
+  "rejections": "No measured time series, distributions, ranked histories, geographic locations, probabilities, observed correlations, instrument waveforms or fitted models are available. No dated roadmap needed for these two claims. Sankey would imply measured flows; radar would mix unlike units.",
+  "validation": {
+    "area": 80000,
+    "remaining": 2.980000000000001,
+    "efficiency": 33.557046979865774,
+    "assumptions": "Company claims, illustrative normalized model; not measured production performance",
+    "rendering": "SVG geometry and labels checked programmatically; browser/mobile visual checks pending",
+    "palette": [
+      "#39FF14",
+      "#FF941F",
+      "#E6E6E6"
+    ]
+  },
+  "files": [
+    "atlas/2026/neurophos-optical-compute-2026-area-dumbbell-14.svg",
+    "atlas/2026/neurophos-optical-compute-2026-energy-waterfall-16.svg",
+    "atlas/2026/neurophos-optical-compute-2026-data.csv"
+  ]
+}
