@@ -1,0 +1,26 @@
+{
+  "wordpress_id": 41919,
+  "media_id": 41921,
+  "format": 12,
+  "source": "https://www.binance.com/en/research/projects/Bitcoins-Resilience-and-the-Post-Quantum-Opportunity",
+  "unit": "percentage of issued BTC supply",
+  "snapshot": "Glassnode November estimate, cited December 4 2026",
+  "labels": [
+    "Exchange-related reuse",
+    "Other reuse",
+    "Other exposed keys",
+    "Not classified as exposed on-chain at rest"
+  ],
+  "values": [
+    11.6,
+    14.2,
+    9.6,
+    64.6
+  ],
+  "derived": [
+    "25.8-11.6",
+    "35.4-25.8",
+    "100-35.4"
+  ],
+  "note": "Network-wide, not Binance holdings; no exposure at rest is not proof of quantum resistance."
+}
