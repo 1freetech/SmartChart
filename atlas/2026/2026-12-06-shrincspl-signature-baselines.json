@@ -1,0 +1,20 @@
+{
+  "wordpress_id": 41954,
+  "media_id": 41956,
+  "format": 9,
+  "source": "https://blog.blockstream.com/shrincspl-us-challenge",
+  "unit": "bytes",
+  "labels": [
+    "Schnorr",
+    "SHRINCS stateful minimum",
+    "SHRINCS stateless",
+    "SLH-DSA-128s"
+  ],
+  "values": [
+    64,
+    548,
+    5777,
+    7856
+  ],
+  "notes": "Launch baselines, not current leaderboard or complete transaction bytes."
+}
