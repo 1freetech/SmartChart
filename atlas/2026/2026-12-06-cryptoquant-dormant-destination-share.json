@@ -1,0 +1,13 @@
+{
+  "wordpress_id": 41934,
+  "media_id": 41935,
+  "format": 12,
+  "source": "https://x.com/ki_young_ju/status/2129450559799202099",
+  "reported_total_btc": 38955,
+  "reported_exchange_share_percent": 2,
+  "derived_nonexchange_share_percent": 98,
+  "derived_exchange_btc": 779.1,
+  "derived_other_btc": 38175.9,
+  "reported_15_plus_mining_btc": 11485,
+  "notes": "Rounded share, approximate BTC; 15+ mining cohort may overlap, no additive calculation; motives not established."
+}
