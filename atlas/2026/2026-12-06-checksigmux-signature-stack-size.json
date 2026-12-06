@@ -1,0 +1,24 @@
+{
+  "wordpress_id": 41779,
+  "media_id": 41782,
+  "format": 9,
+  "units": "bytes",
+  "labels": [
+    "Schnorr",
+    "Existing stack element limit",
+    "SHRINCS stateful minimum",
+    "SHRINCS stateless"
+  ],
+  "values": [
+    64,
+    520,
+    548,
+    5777
+  ],
+  "sources": [
+    "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128",
+    "https://github.com/pqc-workgroup/CHECKSIGMUX",
+    "https://github.com/SHRINCS/shrincs-bip/issues/110",
+    "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8"
+  ]
+}
