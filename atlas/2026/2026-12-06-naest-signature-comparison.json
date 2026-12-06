@@ -1,0 +1,28 @@
+{
+  "wordpress_id": 41668,
+  "source": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1",
+  "chart1": {
+    "id": 41670,
+    "bytes": [
+      5170,
+      5777,
+      7210,
+      8570
+    ],
+    "estimated": [
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "chart2": {
+    "id": 41671,
+    "faest_ms": 0.3,
+    "shrincs_ms": [
+      27,
+      122
+    ],
+    "naest": "not benchmarked"
+  }
+}
