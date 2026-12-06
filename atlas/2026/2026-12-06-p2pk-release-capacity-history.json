@@ -1,0 +1,50 @@
+{
+  "wordpress_id": 41966,
+  "source": "https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199",
+  "charts": [
+    {
+      "media_id": 41972,
+      "format": 9,
+      "balance_btc": 1709519,
+      "blocks_per_day": 144,
+      "days_per_year": 365,
+      "rates_btc_per_block": [
+        1,
+        6.5
+      ],
+      "duration_years": [
+        32.52509512937595,
+        5.0038607891347615
+      ]
+    },
+    {
+      "media_id": 41973,
+      "format": 9,
+      "periods": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026 through Dec 2",
+        "Dec 3–5 2026"
+      ],
+      "btc": [
+        8029,
+        4500,
+        6795,
+        11824,
+        1448,
+        1851,
+        11725,
+        2378,
+        3801,
+        6500
+      ],
+      "note": "Unequal intervals; not annualized."
+    }
+  ]
+}
