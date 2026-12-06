@@ -1,0 +1,14 @@
+{
+  "wordpress_id": 41795,
+  "media_id": 41799,
+  "format": "conceptual layered diagram; network graph #80",
+  "source": "https://github.com/gosuda/bitcoin-rs",
+  "layers": [
+    "Runtime / node composition",
+    "External interfaces",
+    "Domain state",
+    "Storage boundary",
+    "Consensus validation"
+  ],
+  "note": "Ordering, not runtime call trace or performance benchmark"
+}
