@@ -1,0 +1,23 @@
+{
+  "wordpress_id": 41860,
+  "media_id": 41862,
+  "format": 9,
+  "axis": "logarithmic",
+  "unit": "address count",
+  "source": "https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255",
+  "block": 978760,
+  "labels": [
+    "Previously spent on BTC",
+    "Key elsewhere on BTC",
+    "Key shown on BCH only"
+  ],
+  "values": [
+    8920776,
+    37749,
+    103821
+  ],
+  "total_classified": 9062346,
+  "examined": 51965403,
+  "associated_btc_bch_only": 129973,
+  "note": "Initial disclosure, not later four-address revision; BCH history through May 2024, author-reported"
+}
