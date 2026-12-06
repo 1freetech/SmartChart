@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-06",
+  "article": "https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/",
+  "source": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+  "catalog": "100-format manifest reviewed; scatter #24 with linear axes for event heights and forgery targets; scatter #24 with logarithmic time axis for projections. Not a time series interpolation or statistical regression.",
+  "charts": [
+    {
+      "media_id": 41478,
+      "image": "https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqsb-mainnet-forgery-targets-smartchart.png",
+      "units": [
+        "block height",
+        "classical forgery bits"
+      ],
+      "series": [
+        [
+          "SegWit",
+          978456,
+          80.2
+        ],
+        [
+          "SegWit",
+          978542,
+          88.09
+        ],
+        [
+          "Legacy",
+          978560,
+          124
+        ],
+        [
+          "SegWit",
+          978653,
+          91.42
+        ]
+      ]
+    },
+    {
+      "media_id": 41479,
+      "image": "https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqsb-security-signing-time-smartchart.png",
+      "units": [
+        "classical forgery bits",
+        "projected RTX 5090 search seconds"
+      ],
+      "series": [
+        [
+          "Legacy",
+          124,
+          0.45
+        ],
+        [
+          "Legacy",
+          132,
+          9.4
+        ],
+        [
+          "Legacy",
+          140,
+          846
+        ],
+        [
+          "SegWit PPT",
+          80,
+          0.11
+        ],
+        [
+          "SegWit PPT",
+          88,
+          28
+        ],
+        [
+          "SegWit PPT",
+          95,
+          4800
+        ],
+        [
+          "SegWit PPT",
+          96,
+          7200
+        ]
+      ]
+    }
+  ],
+  "qa": "WordPress attachment and rendered HTML verified; chart pixels and mobile presentation not independently inspected. QuickChart rasterization, not native SmartChart desktop executable."
+}
