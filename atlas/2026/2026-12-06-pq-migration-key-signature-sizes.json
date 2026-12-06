@@ -1,0 +1,31 @@
+{
+  "wordpress_id": 42054,
+  "media_id": 42056,
+  "format": 11,
+  "source": "https://www.rfc-editor.org/info/rfc9958/",
+  "labels": [
+    "Falcon-512",
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "SLH-DSA-128s"
+  ],
+  "signature_bytes": [
+    666,
+    2420,
+    3309,
+    7856
+  ],
+  "public_key_bytes": [
+    897,
+    1312,
+    1952,
+    32
+  ],
+  "total_bytes": [
+    1563,
+    3732,
+    5261,
+    7888
+  ],
+  "note": "Raw component sizes, different security categories, not transaction sizes."
+}
