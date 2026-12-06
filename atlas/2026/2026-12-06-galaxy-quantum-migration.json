@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-06",
+  "wordpress_id": 41619,
+  "source": "https://x.com/glxyresearch/status/2128875255062020601",
+  "charts": [
+    {
+      "media_id": 41622,
+      "format": "12 percent bars",
+      "values": {
+        "outputs_at_least_0_01_millions": 17.1,
+        "total_outputs_millions": 159.6,
+        "count_percent": 10.714285714285715,
+        "value_percent": 99.6
+      }
+    },
+    {
+      "media_id": 41623,
+      "format": "1 line, log y",
+      "formula": "baseline_days / dedicated_fraction",
+      "fraction": [
+        1,
+        0.75,
+        0.5,
+        0.25,
+        0.1
+      ],
+      "all_days": [
+        121,
+        161.33333333333334,
+        242,
+        484,
+        1210
+      ],
+      "threshold_days": [
+        16,
+        21.333333333333332,
+        32,
+        64,
+        160
+      ],
+      "note": "Illustrative derived from rounded source baselines; original Galaxy 25% figures are 483 and 63."
+    }
+  ],
+  "status": "draft, not independently visually inspected"
+}
