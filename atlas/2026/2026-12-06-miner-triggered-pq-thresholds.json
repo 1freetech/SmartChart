@@ -1,0 +1,18 @@
+{
+  "wordpress_id": 42072,
+  "media_id": 42073,
+  "format": 9,
+  "source": "https://mirror.b10c.me/lists/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn%40googlegroups.com/T/",
+  "unit": "percent of blocks",
+  "labels": [
+    "Initial proposal",
+    "Higher threshold suggested in reply"
+  ],
+  "values": [
+    51,
+    95
+  ],
+  "proposed_window_blocks": 1008,
+  "minimum_signaling_blocks": 515,
+  "note": "Neither threshold adopted; 95% response did not specify same window."
+}
