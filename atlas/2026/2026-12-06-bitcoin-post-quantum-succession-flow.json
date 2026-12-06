@@ -1,0 +1,20 @@
+{
+  "wordpress_id": 41912,
+  "media_id": 41913,
+  "format": "conceptual flow / #80 adaptation",
+  "dimensions": [
+    2308,
+    1395
+  ],
+  "source": "https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261",
+  "sequence": [
+    "Enroll authority record",
+    "Advance signed transaction",
+    "Proposed cutoff",
+    "Authorized recovery announcement",
+    "Role-specific delay",
+    "Recovery to predetermined destination"
+  ],
+  "alternative": "Owner cancels announcement during permitted window",
+  "note": "Pre-BIP design, no activation or measured timing"
+}
