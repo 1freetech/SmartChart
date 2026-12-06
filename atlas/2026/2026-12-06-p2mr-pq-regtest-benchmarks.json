@@ -1,0 +1,52 @@
+{
+  "wordpress_id": 41818,
+  "source": "https://mirror.b10c.me/lists/bitcoindev/CAMaSzvrT6NT4Fh8dg%2B0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA%40mail.gmail.com/",
+  "measurement_date": "2026-11-30",
+  "charts": [
+    {
+      "media_id": 41819,
+      "format": 9,
+      "labels": [
+        "Taproot Schnorr",
+        "Falcon-512",
+        "ML-DSA-44",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "virtual_bytes": [
+        111,
+        497,
+        1039,
+        2077
+      ]
+    },
+    {
+      "media_id": 41820,
+      "format": 11,
+      "labels": [
+        "Schnorr",
+        "Falcon-512",
+        "ML-DSA-44",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "verify_microseconds": [
+        [
+          27,
+          34
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          67,
+          73
+        ],
+        [
+          476,
+          514
+        ]
+      ]
+    }
+  ],
+  "note": "Author reported, not independent replication"
+}
