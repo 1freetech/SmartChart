@@ -36,6 +36,44 @@ class SmartChartTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_shapes([{'x':'a','y':-2}], 'x', 'y', 'Donut')
 
+
+    def assert_svg_equivalent(self, actual, expected):
+        """Compare SVG structure exactly and allow only subpixel numeric drift."""
+        import math
+        import re
+        from xml.etree import ElementTree
+        numeric_attributes = {"x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r",
+                              "width", "height", "stroke-width", "font-size", "viewBox", "points", "d"}
+        number = re.compile(r"[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?")
+        def compare(a, b):
+            self.assertEqual(a.tag, b.tag)
+            self.assertEqual(a.text, b.text)
+            self.assertEqual(a.tail, b.tail)
+            self.assertEqual(a.attrib.keys(), b.attrib.keys())
+            for key, value in a.attrib.items():
+                reference = b.attrib[key]
+                if key not in numeric_attributes or value == reference:
+                    self.assertEqual(value, reference)
+                    continue
+                self.assertEqual(number.sub("#", value), number.sub("#", reference))
+                left, right = number.findall(value), number.findall(reference)
+                self.assertEqual(len(left), len(right))
+                for x, y in zip(left, right):
+                    self.assertTrue(math.isclose(float(x), float(y), rel_tol=0, abs_tol=1e-8),
+                                    f"{a.tag} {key}: {x} != {y}")
+            self.assertEqual(len(a), len(b))
+            for child, other in zip(a, b):
+                compare(child, other)
+        compare(ElementTree.fromstring(actual), ElementTree.fromstring(expected))
+
+    def test_svg_equivalence_rejects_material_changes(self):
+        original = '<svg><line x1="10.0" y1="2" stroke="green"/></svg>'
+        self.assert_svg_equivalent(original, original.replace("10.0", "10.000000000001"))
+        for altered in (original.replace("10.0", "10.1"), original.replace("green", "red"),
+                        original.replace("line", "circle")):
+            with self.assertRaises(AssertionError):
+                self.assert_svg_equivalent(original, altered)
+
     def test_embedded_atlas_without_repository_folder(self):
         import json
         import os
@@ -54,8 +92,11 @@ class SmartChartTests(unittest.TestCase):
             with self.subTest(chart=chart["id"]):
                 svg = example_svg(chart["id"])
                 self.assertEqual(ElementTree.fromstring(svg).tag.rsplit("}", 1)[-1], "svg")
-                if chart["id"] not in MORE_FIELDS or (root / chart["illustration"]).is_file():
-                    self.assertEqual(svg, (root / chart["illustration"]).read_text(encoding="utf-8"))
+                artwork = root / chart["illustration"]
+                if chart["id"] not in MORE_FIELDS:
+                    self.assertEqual(svg, artwork.read_text(encoding="utf-8"))
+                elif artwork.is_file():
+                    self.assert_svg_equivalent(svg, artwork.read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             example_svg("unknown")
         # Run as an isolated single-file copy, not from a Git checkout.
