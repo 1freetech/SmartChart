@@ -23,7 +23,7 @@ Download `desktop/smartchart.py` alone, or clone the repository for development 
 python desktop/smartchart.py
 ```
 
-For packaged Windows, macOS, and Linux executables, check the [Python desktop build](https://github.com/1freetech/SmartChart/actions/workflows/python-desktop.yml) for the exact source commit. Download only an unexpired artifact from a successful job for your OS. A Linux artifact does not validate Windows or macOS, and old artifacts do not validate current main. PyInstaller packages are unsigned and startup checks are not full manual GUI acceptance.
+For packaged Windows, macOS, and Linux executables, check the [Python desktop build](https://github.com/1freetech/SmartChart/actions/workflows/python-desktop.yml) for the exact source commit. Download only an unexpired artifact from a successful job for your OS. A Linux artifact does not validate Windows or macOS, and old artifacts do not validate current main. PyInstaller packages are unsigned and automated packaged GUI self-tests are not full manual GUI acceptance.
 
 The historical 40-chart browser frontend is preserved on [archive/browser-fallback](https://github.com/1freetech/SmartChart/tree/archive/browser-fallback), independently of the Python-only main branch. Browser execution and 100-chart parity are not certified. See [issue #5](https://github.com/1freetech/SmartChart/issues/5).
 
@@ -56,7 +56,7 @@ python -m unittest discover -s desktop -p "test_*.py" -v
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The Linux CI build also exercises Tkinter using Xvfb; every OS packages a Python executable. Run interactively on target operating systems before treating installer/GUI behavior as fully validated.
+Linux CI exercises Tkinter using Xvfb. Every OS packages and runs the executable's GUI self-test in a clean temporary directory, checking imports, chart previews, real CSV/SVG exports, atlas loading and invalid-input cleanup. Run interactively on target operating systems before treating installer/GUI behavior as fully validated.
 
 ## Data-rendered example images
 
