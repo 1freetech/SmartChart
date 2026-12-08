@@ -1339,6 +1339,16 @@ class SmartChartApp(tk.Tk):
             self.status.set(f"{len(rows)} rows, {len(names)} columns — data processed locally.")
             self.draw()
         except (ValueError, json.JSONDecodeError) as exc:
+            self.names, self.rows, self.shapes = [], [], []
+            self.x_combo["values"] = ()
+            self.y_combo["values"] = ()
+            self.xaxis.set("")
+            self.yaxis.set("")
+            self.canvas.delete("all")
+            self.advice.config(state="normal")
+            self.advice.delete("1.0", "end")
+            self.advice.config(state="disabled")
+            self.status.set(str(exc))
             messagebox.showerror("Data error", str(exc))
 
     def draw(self):
@@ -1373,8 +1383,9 @@ class SmartChartApp(tk.Tk):
                     self.canvas.create_text(p["x"]*sx, p["y"]*sy, text=p["text"],
                                             fill=color, anchor=align,
                                             font=("Arial", p.get("size", 11)))
-        except ValueError as exc:
+        except (ValueError, ArithmeticError) as exc:
             self.shapes = []
+            self.canvas.delete("all")
             self.status.set(str(exc))
 
     def export_svg(self):
