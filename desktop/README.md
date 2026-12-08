@@ -12,7 +12,7 @@ All 100 definitions, synthetic examples and rendering engines are available in t
 
 ## Browser frontend and parity
 
-The earlier JavaScript/HTML frontend is **not present** in the current repository. The `atlas` illustrations are static reference SVGs rather than a working browser application. Browser fallback restoration and parity review remain open in [issue #5](https://github.com/1freetech/SmartChart/issues/5). Do not claim browser parity until a functioning fallback and its original capabilities have been verified.
+The earlier JavaScript/HTML frontend is preserved on the [archive/browser-fallback branch](https://github.com/1freetech/SmartChart/tree/archive/browser-fallback), pinned to the pre-retirement revision `29eb6f8`. The current main branch remains Python-only; the `atlas` illustrations are static reference SVGs. The archived frontend is a historical 40-chart fallback, not a 100-chart browser port. Browser execution and parity remain unverified; see [issue #5](https://github.com/1freetech/SmartChart/issues/5).
 
 ## Cross-platform downloads and testing
 
@@ -25,4 +25,4 @@ python -m unittest discover -s desktop -p "test_*.py" -v
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Linux CI also runs the Tkinter GUI smoke test under Xvfb. Remaining release acceptance includes real platform launches, file dialogs, accessibility, renderer-specific visual checks, data/units validation and import/export round trips. See the workflow run logs for tests actually executed.
+Linux CI also runs the Tkinter GUI smoke test under Xvfb, including actual CSV/SVG file exports and invalid-input cleanup. A successful individual OS job provides evidence only for that OS; check the commit SHA and artifact expiration before downloading. Remaining release acceptance includes real platform launches, file dialogs, accessibility, renderer-specific visual checks, data/units validation and import/export round trips. See the workflow run logs for tests actually executed.
