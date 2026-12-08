@@ -23,7 +23,9 @@ Download `desktop/smartchart.py` alone, or clone the repository for development 
 python desktop/smartchart.py
 ```
 
-For packaged Windows, macOS, and Linux executables, use the latest successful [Python desktop build](https://github.com/1freetech/SmartChart/actions/workflows/python-desktop.yml), then download the matching operating-system artifact. PyInstaller packages are not represented as signed or platform-certified.
+For packaged Windows, macOS, and Linux executables, check the [Python desktop build](https://github.com/1freetech/SmartChart/actions/workflows/python-desktop.yml) for the exact source commit. Download only an unexpired artifact from a successful job for your OS. A Linux artifact does not validate Windows or macOS, and old artifacts do not validate current main. PyInstaller packages are unsigned and startup checks are not full manual GUI acceptance.
+
+The historical 40-chart browser frontend is preserved on [archive/browser-fallback](https://github.com/1freetech/SmartChart/tree/archive/browser-fallback), independently of the Python-only main branch. Browser execution and 100-chart parity are not certified. See [issue #5](https://github.com/1freetech/SmartChart/issues/5).
 
 ## Features
 
@@ -80,7 +82,7 @@ User-authorized standing preference: apply the BitcoinVersus.Tech black-backgrou
 - Solid black or near-black plot and figure background (#000000 or #080808); no navy background.
 - Primary series and BitcoinVersus.Tech branding: bright neon green (suggested #39FF14). Comparison series: orange (#FF941F), white/light gray (#E6E6E6), red (#FF4545) or blue (#438BFF) when meaningful. Preserve semantic colors, readable contrast and differentiate series with line styles/markers as well as color.
 - Bold, prominent, high-contrast title; clear subtitle when useful; white or green axis labels, subtle dark gray/green grids, readable legends and precise value labels where they do not overlap.
-- Use a small unobtrusive green bitcoinversus.tech signature along the bottom edge; preserve units, date range, scale, source, methodology and relevant uncertainty/observed-versus-model distinctions. Avoid decorative callout boxes and crowded labels. The featured-cover watermark rule is separate.
+- For new branded editorial visuals, use exactly one canonical BitcoinVersus.tech watermark: neon-green text on a solid black backplate, always bottom-left, preserving the approved typography, proportions and padding. Preserve units, date range, scale, source, methodology and relevant uncertainty/observed-versus-model distinctions. Avoid decorative callout boxes and crowded labels. This is an editorial requirement, not a claim that every application export already implements it.
 - Choose the best applicable chart from all 100 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
 - Use wide landscape proportions when appropriate, responsive legibility and inspect the exported chart and actual published view; distinguish static images from interactive charts. Do not claim visibility or playback from saved markup.
 - Applies prospectively; do not bulk restyle existing articles or historical figures without instruction.
