@@ -44,7 +44,7 @@ class SmartChartTests(unittest.TestCase):
         from xml.etree import ElementTree
         numeric_attributes = {"x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r",
                               "width", "height", "stroke-width", "font-size", "viewBox", "points", "d"}
-        number = re.compile(r"[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?")
+        number = re.compile(r"[-+]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][-+]?[0-9]+)?")
         def compare(a, b):
             self.assertEqual(a.tag, b.tag)
             self.assertEqual(a.text, b.text)
