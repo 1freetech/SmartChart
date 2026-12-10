@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "standard": "v14.7 FULL",
+  "state": "Published; generated WebP bytes visually inspected; native app not executed",
+  "catalog": "100 formats screened in prior checkpoint",
+  "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48659347553",
+  "article_archive": "https://github.com/1freetech/Bitcoinversus.tech/commit/8e13733b98634095d77d47844726417b22081878",
+  "charts": [
+    {
+      "post": 48039,
+      "format": "horizontal lollipop",
+      "dataset": [
+        [
+          "September",
+          15.03
+        ],
+        [
+          "October",
+          16.04
+        ],
+        [
+          "November",
+          14.99
+        ]
+      ],
+      "unit": "BTC per calendar month",
+      "asset": 48116,
+      "url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48039-chart-canonical.webp",
+      "sha256": "3eedf323d6a2181886c553e1663cc2bfbf357452816bf862b63f5edfd83fdf57"
+    },
+    {
+      "post": 48043,
+      "format": "milestone list/timeline (no fabricated durations)",
+      "dataset": [
+        [
+          "January 2027",
+          "Headquarters operations target"
+        ],
+        [
+          "2031–2032",
+          "Projected deployment"
+        ]
+      ],
+      "asset": 48122,
+      "url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48043-chart-canonical.webp",
+      "sha256": "88556dcb2c33b8e6bb13f1dd3dfa31b2fe84fe1877756ea0f4428b21b6117685"
+    }
+  ],
+  "no_chart": [
+    48041,
+    48045,
+    48047
+  ],
+  "qa": "Original mark SHA checked by CI; 1200x630 lossless WebP; one bottom-left mark; values and labels inspected visually. Published pages HTTP 200. No tables. Native app and actual browser viewport checks not run."
+}
