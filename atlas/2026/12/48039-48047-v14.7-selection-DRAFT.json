@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "standard": "v14.7 FULL",
+  "status": "Selection only; no render, watermark or visual QA certified",
+  "catalog_review": "Reviewed names of 01–80 from both authoring catalogs and 81–100 from docs/more-chart-inputs.md; no interactive renderer execution.",
+  "posts": [
+    {
+      "id": 48039,
+      "format": "lollipop",
+      "dataset": [
+        {
+          "month": "Sep 2026",
+          "btc": 15.03
+        },
+        {
+          "month": "Oct 2026",
+          "btc": 16.04
+        },
+        {
+          "month": "Nov 2026",
+          "btc": 14.99
+        }
+      ],
+      "units": "BTC per calendar month",
+      "reason": "Three reported monthly totals; zero baseline, label exact values; distinguish month length. No forecast."
+    },
+    {
+      "id": 48041,
+      "format": "none",
+      "reason": "Contract responsibilities are qualitative; a labeled network architecture illustration, not a quantitative plot, is appropriate."
+    },
+    {
+      "id": 48043,
+      "format": "gantt",
+      "reason": "Use milestone timeline only if clearly flagged projections; planned early Jan 2027 headquarters, design qualification target 2028, projected deployment 2031–2032; no durations fabricated.",
+      "dataset": [
+        {
+          "milestone": "HQ operations target",
+          "time": "early Jan 2027"
+        },
+        {
+          "milestone": "Design qualification target",
+          "time": "2028"
+        },
+        {
+          "milestone": "Deployment projection",
+          "time": "2031–2032"
+        }
+      ]
+    },
+    {
+      "id": 48045,
+      "format": "none",
+      "reason": "One store count and qualitative accessibility features; no meaningful comparison dataset."
+    },
+    {
+      "id": 48047,
+      "format": "none",
+      "reason": "Runtime version numbers are identifiers, not quantitative measures; no comparable benchmark."
+    }
+  ]
+}
