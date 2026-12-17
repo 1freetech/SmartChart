@@ -1,7 +1,7 @@
 """SmartChart Python desktop studio — Tkinter/standard library, no cloud service.
 
 Chart previews use the same shape definitions as exported SVG files. The
-100 chart formats have data-driven renderers and self-contained synthetic examples.
+120 chart formats have data-driven renderers and self-contained synthetic examples.
 """
 from __future__ import annotations
 
@@ -824,6 +824,26 @@ MORE_SPECS = (
 ("lorenz","Lorenz curve","Economics","amount","Cumulative share of sorted nonnegative amounts and Gini coefficient","Equal-weight observations; addresses need not represent people."),
 ("efficientfrontier","Efficient frontier","Finance","risk expected_return","Nondominated supplied portfolio risk-return candidates","Discrete candidate envelope, not an optimizer or investment forecast."),
 ("dendrogram","Dendrogram","Machine learning","label x y","Average-linkage Euclidean clustering of supplied 2D observations","Distance depends on feature units; standardize before use if needed."),
+("rangebar","Floating range bars","Comparison","category low high","Intervals between lower and upper values","Not a zero-based magnitude bar."),
+("populationpyramid","Population pyramid","Demographics","age_group male female","Mirrored population counts by ordered age bands","Use comparable nonnegative counts or shares."),
+("marimekko","Marimekko chart","Composition","category segment amount","Width represents category total; height represents segment share","Areas represent additive amounts; at most six segments."),
+("upset","UpSet plot","Set analysis","sets count","Intersection sizes above membership matrix","Provide mutually exclusive exact intersections separated by |."),
+("connectedscatter","Connected scatterplot","Time series","order x y","Ordered trajectory through two measurement dimensions","Order must be unique; movement is not causality."),
+("windrose","Wind rose","Energy","direction_deg frequency","Directional frequency with sector area proportional to frequency","Supply pre-binned frequencies at 30-degree bearings."),
+("taylor","Taylor diagram","Model evaluation","model stddev correlation","Standard deviation and correlation in polar coordinates","Same reference variable and units; no reference SD assumed."),
+("targetdiagram","Target diagram","Model evaluation","model bias centered_rmse","Bias and centered root mean square error","Same reference units; centered RMSE is nonnegative."),
+("optionpayoff","Option payoff diagram","Finance","underlying strike premium option_type","Long call or put profit at expiration","Excludes fees, financing and exercise style effects."),
+("yieldcurve","Yield curve","Finance","maturity_years yield_percent","Yield by maturity at one observation date","Do not mix instruments or valuation dates."),
+("volatilitysmile","Volatility smile","Finance","moneyness implied_vol_percent","Implied volatility against moneyness","Use options with matching expiration and definition of moneyness."),
+("breakeven","Break-even chart","Economics","units revenue total_cost","Revenue and total cost by output level","Intersections are interpolated, not guaranteed outcomes."),
+("earnedvalue","Earned value chart","Project management","period planned_value earned_value actual_cost","Planned value, earned value and actual cost over time","Use cumulative values and a common monetary unit."),
+("pchart","p control chart","Quality control","sample defectives inspected","Fraction defective with sample-specific binomial limits","Independent binomial observations; varying sample sizes supported."),
+("cchart","c control chart","Quality control","sample defects","Defect counts with Poisson limits","Requires equal inspection opportunity per sample."),
+("uchart","u control chart","Quality control","sample defects exposure","Defect rates with exposure-adjusted Poisson limits","Independent counts and positive comparable exposure."),
+("movingrange","Moving range chart","Quality control","sequence value","Absolute consecutive differences and two-point MR limit","Sequential observations; limits assume a stable process."),
+("proportionfunnel","Proportion funnel plot","Statistics","sample_size proportion benchmark","Observed proportions versus sample sizes with normal-approximation limits","Benchmark fixed, independent observations; approximate limits."),
+("hovmoller","Hovmöller diagram","Climate and energy","time position intensity","Time-position grid of supplied intensities","Requires regular complete grid; no interpolation."),
+("renko","Renko chart","Finance","sequence close brick_size","Fixed-size price bricks from ordered closes","Close-only construction; intraperiod moves are not represented."),
 )
 MORE_FIELDS = {k:tuple(fields.split()) for k,_,_,fields,_,_ in MORE_SPECS}
 _MORE_NAMES = {k:name for k,name,*_ in MORE_SPECS}
@@ -858,6 +878,26 @@ def more_fixture(key):
     if key=="lorenz": return r("amount",[(v,) for v in (1,2,3,4,6,9,15,25,40)])
     if key=="efficientfrontier": return r("risk expected_return",[(.05,.025),(.1,.06),(.15,.08),(.2,.09),(.3,.10),(.13,.04),(.22,.07),(.35,.085)])
     if key=="dendrogram": return r("label x y",[("A",0,0),("B",.1,.2),("C",3,3),("D",3.1,3),("E",6,1),("F",6.2,1.1)])
+    if key=="rangebar": return r("category low high",[("A",2,6),("B",4,9),("C",-1,5),("D",3,8)])
+    if key=="populationpyramid": return r("age_group male female",[("0–19",22,21),("20–39",28,29),("40–59",24,26),("60+",15,20)])
+    if key=="marimekko": return r("category segment amount",[("Solar","A",20),("Solar","B",12),("Wind","A",15),("Wind","B",22),("Hydro","A",10),("Hydro","B",8)])
+    if key=="upset": return r("sets count",[("A",12),("B",8),("A|B",18),("A|C",6),("B|C",9),("A|B|C",4)])
+    if key=="connectedscatter": return r("order x y",[(i,x,y) for i,(x,y) in enumerate([(1,3),(2,6),(4,7),(5,4),(3,2),(2,3)],1)])
+    if key=="windrose": return r("direction_deg frequency",[(i*30,2+(i*7)%13) for i in range(12)])
+    if key=="taylor": return r("model stddev correlation",[("A",1.2,.85),("B",1.5,.72),("C",.9,.96),("D",1.1,-.3)])
+    if key=="targetdiagram": return r("model bias centered_rmse",[("A",-.4,.6),("B",.2,.9),("C",.1,.3),("D",.7,.5)])
+    if key=="optionpayoff": return r("underlying strike premium option_type",[(v,100,6,"call") for v in range(70,141,5)])
+    if key=="yieldcurve": return r("maturity_years yield_percent",[(.25,3.9),(1,4.1),(2,4.0),(5,4.3),(10,4.5),(30,4.7)])
+    if key=="volatilitysmile": return r("moneyness implied_vol_percent",[(.7,38),(.8,30),(.9,24),(1,20),(1.1,21),(1.2,25),(1.3,31)])
+    if key=="breakeven": return r("units revenue total_cost",[(v,12*v,300+7*v) for v in range(0,121,20)])
+    if key=="earnedvalue": return r("period planned_value earned_value actual_cost",[(1,20,18,22),(2,40,37,44),(3,60,48,62),(4,80,71,81),(5,100,90,105)])
+    if key=="pchart": return r("sample defectives inspected",[(1,3,100),(2,7,120),(3,4,80),(4,12,110),(5,2,95)])
+    if key=="cchart": return r("sample defects",[(i,v) for i,v in enumerate([4,6,3,8,5,11,4],1)])
+    if key=="uchart": return r("sample defects exposure",[(1,3,80),(2,7,120),(3,4,90),(4,10,110),(5,2,70)])
+    if key=="movingrange": return r("sequence value",[(i,v) for i,v in enumerate([10,10.4,9.8,11,10.2,12,11.6],1)])
+    if key=="proportionfunnel": return r("sample_size proportion benchmark",[(30,.43,.5),(60,.6,.5),(100,.49,.5),(200,.58,.5),(400,.51,.5)])
+    if key=="hovmoller": return r("time position intensity",[(t,p,math.sin(t/2+p/3)) for t in range(8) for p in range(6)])
+    if key=="renko": return r("sequence close brick_size",[(i,v,2) for i,v in enumerate([100,103,106,104,99,96,100,105],1)])
     raise ValueError("Unknown fixture: "+key)
 
 
@@ -939,7 +979,7 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
         raise ValueError("At least two rows required")
     def n(r,k):
         v=numeric(r.get(k))
-        if v is None:raise ValueError("Complete numeric field required: "+k)
+        if v is None or not math.isfinite(v):raise ValueError("Complete finite numeric field required: "+k)
         return v
     def vals(k):return [n(r,k) for r in rows]
     def groups(k):
@@ -1165,6 +1205,168 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
             ux,uy=pos[u];vx,vy=pos[v];y=Y(h)
             line(ux,uy,ux,y);line(vx,vy,vx,y);line(ux,y,vx,y);pos[i]=((ux+vx)/2,y)
         note("Average linkage; raw feature units")
+    elif key=="rangebar":
+        cats=[str(r["category"]) for r in rows];lo,hi=vals("low"),vals("high")
+        if len(set(cats))!=len(cats) or any(x>y for x,y in zip(lo,hi)) or len(cats)>20:raise ValueError("Unique categories, low <= high, max 20")
+        X,Y=axes(list(range(len(cats))),lo+hi,"Category index","Value",(-.5,len(cats)-.5))
+        w=(R-L)/len(cats)*.48
+        for i,(l,h) in enumerate(zip(lo,hi)):
+            rect(X(i)-w/2,Y(h),w,max(1,Y(l)-Y(h)),green);txt(X(i),B+30,cats[i],size=9)
+    elif key=="populationpyramid":
+        cats=[str(r["age_group"]) for r in rows];m,f=vals("male"),vals("female")
+        if min(m+f)<0 or len(set(cats))!=len(cats) or len(cats)>20:raise ValueError("Unique age bands and nonnegative counts")
+        lim=max(m+f) or 1;X,_=scale(m+f,L,R,(-lim,lim));dy=(B-T)/len(cats)
+        for i,(c,u,v) in enumerate(zip(cats,m,f)):
+            y=B-(i+1)*dy;rect(X(-u),y+dy*.15,X(0)-X(-u),dy*.7,blue);rect(X(0),y+dy*.15,X(v)-X(0),dy*.7,orange)
+            txt(L-8,y+dy*.5,c,anchor="end");txt(X(-u)-4,y+dy*.5,"%.4g"%u,anchor="end");txt(X(v)+4,y+dy*.5,"%.4g"%v,anchor="start")
+        line(X(0),T,X(0),B,grey,1);txt((L+X(0))/2,B+18,"Male");txt((R+X(0))/2,B+18,"Female")
+    elif key=="marimekko":
+        gg=groups("category");segs=list(groups("segment"));amount=vals("amount")
+        if min(amount)<0 or sum(amount)<=0 or len(segs)>6 or len(gg)>12:raise ValueError("Positive total, nonnegative amounts, max 6 segments and 12 categories")
+        left=L
+        for cat,rs in gg.items():
+            subt=sum(n(r,"amount") for r in rs)
+            if subt<=0:continue
+            w=(R-L)*subt/sum(amount);bottom=B
+            for j,seg in enumerate(segs):
+                v=sum(n(r,"amount") for r in rs if str(r["segment"]).strip()==seg);h=(B-T)*v/subt
+                if h>0:rect(left,bottom-h,w,h,colors[j])
+                if h>25 and w>45:txt(left+w/2,bottom-h/2,"%.1f%%"%(100*v/subt),c="#080808",size=9)
+                bottom-=h
+            if w>30:txt(left+w/2,B+13,cat,size=9)
+            left+=w
+        for j,seg in enumerate(segs):txt(L+(j+.5)*(R-L)/len(segs),B+35,seg,colors[j],size=10)
+    elif key=="upset":
+        entries={}
+        for r in rows:
+            ss=tuple(sorted(set(z.strip() for z in str(r["sets"]).split("|") if z.strip())));v=n(r,"count")
+            if not ss or v<0 or ss in entries:raise ValueError("Unique nonempty intersections and nonnegative counts")
+            entries[ss]=v
+        labels=sorted({z for ss in entries for z in ss})
+        if len(labels)>10 or len(entries)>20:raise ValueError("Max 10 sets and 20 intersections")
+        data=sorted(entries.items(),key=lambda p:-p[1]);dx=(R-L)/len(data);mid=T+(B-T)*.56;dy=(B-mid)/len(labels);peak=max(entries.values()) or 1
+        for i,(ss,v) in enumerate(data):
+            x=L+(i+.5)*dx;h=(mid-T-15)*v/peak;rect(x-dx*.3,mid-h,dx*.6,h,green);txt(x,mid-h-10,"%.4g"%v,size=9)
+            ys=[]
+            for j,label in enumerate(labels):
+                y=mid+(j+.5)*dy
+                if i==0:txt(L-8,y,label,anchor="end")
+                if label in ss:ys.append(y)
+                dot(x,y,green if label in ss else "#444444",4)
+            if len(ys)>1:line(x,min(ys),x,max(ys),green,2)
+        line(L,mid,R,mid,grey,1);note("Exact intersection counts")
+    elif key=="connectedscatter":
+        order=vals("order")
+        if len(set(order))!=len(order):raise ValueError("Order must be unique")
+        pts=[(n(r,"x"),n(r,"y")) for r in sorted(rows,key=lambda r:n(r,"order"))]
+        X,Y=axes([p[0] for p in pts],[p[1] for p in pts],"X measurement","Y measurement")
+        curve(X,Y,pts);points(X,Y,pts);txt(X(pts[0][0]),Y(pts[0][1])-13,"Start",orange);txt(X(pts[-1][0]),Y(pts[-1][1])+13,"End",blue)
+    elif key=="windrose":
+        ds,fs=vals("direction_deg"),vals("frequency")
+        if len(set(ds))!=len(ds) or any(d<0 or d>=360 or d%30 for d in ds) or min(fs)<0 or max(fs)<=0:raise ValueError("Unique 30-degree bearings and nonnegative frequencies")
+        cx,cy=(L+R)/2,(T+B)/2;radius=min(R-L,B-T)*.39
+        for q in (.25,.5,.75,1):
+            pts=[(cx+radius*math.sqrt(q)*math.cos(i*math.pi/36),cy+radius*math.sqrt(q)*math.sin(i*math.pi/36)) for i in range(73)];path(pts,grey,1)
+        for d,f in zip(ds,fs):
+            if f>0:put("arc",cx=cx,cy=cy,r=radius*math.sqrt(f/max(fs)),start=90-d-12,sweep=24,fill=green)
+        for d,lab in ((0,"N"),(90,"E"),(180,"S"),(270,"W")):
+            t=math.radians(d);txt(cx+(radius+20)*math.sin(t),cy-(radius+20)*math.cos(t),lab)
+        note("Outer ring = %.4g frequency"%max(fs))
+    elif key=="taylor":
+        sd,cor=vals("stddev"),vals("correlation")
+        if min(sd)<0 or max(sd)<=0 or any(not -1<=c<=1 for c in cor):raise ValueError("Nonnegative SD and correlation in [-1,1]")
+        cx,cy=(L+R)/2,B-15;radius=min((R-L)/2,B-T-20);mx=max(sd)
+        for q in (.25,.5,.75,1):
+            pts=[(cx+radius*q*math.cos(i*math.pi/72),cy-radius*q*math.sin(i*math.pi/72)) for i in range(73)];path(pts,grey,1);txt(cx+radius*q,cy+12,"%.3g"%(q*mx),size=9)
+        for c in (-1,-.5,0,.5,1):
+            t=math.acos(c);line(cx,cy,cx+radius*math.cos(t),cy-radius*math.sin(t),grey,1);txt(cx+(radius+14)*math.cos(t),cy-(radius+14)*math.sin(t),"%.1f"%c,size=9)
+        for i,(r,d,c) in enumerate(zip(rows,sd,cor)):
+            x=cx+radius*d/mx*c;y=cy-radius*d/mx*math.sqrt(max(0,1-c*c));dot(x,y,colors[i%6],5);txt(x,y-11,r["model"],size=9)
+        note("Radius: SD; angle: correlation")
+    elif key=="targetdiagram":
+        bias,err=vals("bias"),vals("centered_rmse")
+        if min(err)<0:raise ValueError("Centered RMSE must be nonnegative")
+        lim=max([abs(x) for x in bias]+err) or 1
+        X,Y=axes(err,bias,"Centered RMSE","Bias",(0,lim*1.1),(-lim*1.1,lim*1.1));hline(Y,0)
+        for i,r in enumerate(rows):
+            x,y=X(err[i]),Y(bias[i]);dot(x,y,colors[i%6],5);txt(x,y-10,r["model"],size=9)
+    elif key=="optionpayoff":
+        st,prem=vals("strike"),vals("premium");under=vals("underlying");strike,premium=same(st),same(prem)
+        types={str(r["option_type"]).strip().lower() for r in rows}
+        if len(types)!=1 or not types<={"call","put"} or min(under)<0 or strike<0 or premium<0:raise ValueError("One call/put, nonnegative strike, premium and prices")
+        call=next(iter(types))=="call";pts=sorted((v,max(v-strike if call else strike-v,0)-premium) for v in under)
+        X,Y=axes(under,[0]+[p[1] for p in pts],"Underlying at expiry","Long option profit");hline(Y,0);curve(X,Y,pts);points(X,Y,pts)
+    elif key in ("yieldcurve","volatilitysmile"):
+        xf,yf=("maturity_years","yield_percent") if key=="yieldcurve" else ("moneyness","implied_vol_percent")
+        xs,ys=vals(xf),vals(yf)
+        if min(xs)<=0 or len(set(xs))!=len(xs) or (key=="volatilitysmile" and min(ys)<0):raise ValueError("Unique positive X; volatility nonnegative")
+        pts=sorted(zip(xs,ys));X,Y=axes(xs,ys,xf.replace("_"," "),yf.replace("_"," "));curve(X,Y,pts);points(X,Y,pts)
+    elif key in ("breakeven","earnedvalue"):
+        xf="units" if key=="breakeven" else "period";fields=("revenue","total_cost") if key=="breakeven" else ("planned_value","earned_value","actual_cost")
+        xs=vals(xf);ys=[vals(f) for f in fields]
+        if min(xs)<0 or len(set(xs))!=len(xs) or any(v<0 for series in ys for v in series):raise ValueError("Unique nonnegative periods/units and nonnegative values")
+        X,Y=axes(xs,[0]+[v for series in ys for v in series],xf,"Common monetary unit")
+        for j,(f,series) in enumerate(zip(fields,ys)):
+            curve(X,Y,sorted(zip(xs,series)),colors[j]);txt(L+(j+.5)*(R-L)/len(fields),B+48,f.replace("_"," "),colors[j],size=10)
+        if key=="breakeven":
+            pairs=sorted(zip(xs,ys[0],ys[1]))
+            for (x,a,b),(xx,aa,bb) in zip(pairs,pairs[1:]):
+                d,e=a-b,aa-bb
+                if d*e<0 or (d==0 and e!=0):
+                    q=d/(d-e);dot(X(x+q*(xx-x)),Y(a+q*(aa-a)),orange,5)
+    elif key in ("pchart","cchart","uchart","movingrange"):
+        xf="sequence" if key=="movingrange" else "sample";seq=vals(xf)
+        if len(set(seq))!=len(seq):raise ValueError("Unique sequence or sample numbers required")
+        rr=sorted(rows,key=lambda r:n(r,xf));xs=[n(r,xf) for r in rr]
+        if key=="movingrange":
+            vs=[n(r,"value") for r in rr];vs=[abs(v-u) for u,v in zip(vs,vs[1:])];xs=xs[1:];center=sum(vs)/len(vs);upper=[3.267*center]*len(vs);lower=[0]*len(vs)
+        else:
+            count=[n(r,"defectives" if key=="pchart" else "defects") for r in rr]
+            if any(v<0 or v%1 for v in count):raise ValueError("Nonnegative integer counts required")
+            exp=[n(r,"inspected" if key=="pchart" else "exposure") for r in rr] if key!="cchart" else [1]*len(rr)
+            if min(exp)<=0 or (key=="pchart" and any(a>b or b%1 for a,b in zip(count,exp))):raise ValueError("Invalid inspection denominator")
+            center=sum(count)/sum(exp);vs=[a/b for a,b in zip(count,exp)];sd=[math.sqrt(max(0,center*(1-center)/b if key=="pchart" else center/b)) for b in exp]
+            upper=[min(1,center+3*z) if key=="pchart" else center+3*z for z in sd];lower=[max(0,center-3*z) for z in sd]
+        X,Y=axes(xs,vs+upper+lower+[0],xf,"Moving range" if key=="movingrange" else "Defect measure")
+        curve(X,Y,list(zip(xs,upper)),red,1);curve(X,Y,list(zip(xs,lower)),red,1);hline(Y,center);curve(X,Y,list(zip(xs,vs)));points(X,Y,list(zip(xs,vs)));note("Center %.4g; red: control limits"%center)
+    elif key=="proportionfunnel":
+        sizes,ps=vals("sample_size"),vals("proportion");p=same(vals("benchmark"))
+        if any(v<=0 or v%1 for v in sizes) or not 0<p<1 or any(not 0<=v<=1 for v in ps):raise ValueError("Positive integer sizes and valid proportions")
+        grid=[min(sizes)+(max(sizes)-min(sizes))*i/60 for i in range(61)]
+        X,Y=axes(sizes,ps,"Sample size","Observed proportion",yd=(0,1));hline(Y,p)
+        for z,c in ((1.96,orange),(3,red)):
+            for sign in (-1,1):curve(X,Y,[(v,max(0,min(1,p+sign*z*math.sqrt(p*(1-p)/v)))) for v in grid],c,1)
+        points(X,Y,list(zip(sizes,ps)));note("Approximate 95% and 3-sigma limits")
+    elif key=="hovmoller":
+        ts,ps,z=vals("time"),vals("position"),vals("intensity");tt,pp=sorted(set(ts)),sorted(set(ps));cells=dict(zip(zip(ts,ps),z))
+        if len(cells)!=len(rows) or len(cells)!=len(tt)*len(pp) or min(len(tt),len(pp))<2 or max(len(tt),len(pp))>40:raise ValueError("Complete unique time-position grid, 2–40 per dimension")
+        for v in (tt,pp):
+            if any(not math.isclose(b-a,v[1]-v[0]) for a,b in zip(v,v[1:])):raise ValueError("Regular grid required")
+        dx,dy=(R-L)/len(tt),(B-T)/len(pp);lo,hi=min(z),max(z)
+        for i,t in enumerate(tt):
+            for j,p in enumerate(pp):
+                q=(cells[t,p]-lo)/(hi-lo or 1);c="#%02x%02x%02x"%(int(25+210*q),int(55+170*q),int(160-120*q));rect(L+i*dx,B-(j+1)*dy,dx,dy,c)
+            if i%max(1,len(tt)//8)==0:txt(L+(i+.5)*dx,B+13,"%.4g"%t,size=9)
+        for j,p in enumerate(pp):
+            if j%max(1,len(pp)//8)==0:txt(L-8,B-(j+.5)*dy,"%.4g"%p,anchor="end",size=9)
+        txt((L+R)/2,B+33,"Time");txt(L,T-12,"Position",anchor="start");note("Intensity %.4g to %.4g"%(lo,hi))
+    elif key=="renko":
+        seq=vals("sequence");size=same(vals("brick_size"))
+        if size<=0 or len(set(seq))!=len(seq):raise ValueError("Positive fixed brick size and unique sequence")
+        close=[n(r,"close") for r in sorted(rows,key=lambda r:n(r,"sequence"))];last=close[0];direction=0;bricks=[]
+        for v in close[1:]:
+            while abs(v-last)>=size:
+                d=1 if v>last else -1
+                if direction and d!=direction:
+                    if abs(v-last)<2*size:break
+                    last+=d*size
+                new=last+d*size;bricks.append((last,new));last=new;direction=d
+                if len(bricks)>500:raise ValueError("Too many bricks; increase brick size")
+        if not bricks:raise ValueError("No full price brick formed")
+        xs=list(range(1,len(bricks)+1));ys=[v for b in bricks for v in b];X,Y=axes(xs,ys,"Brick index (not time)","Price",(.5,len(bricks)+.5))
+        w=(R-L)/len(bricks)*.86
+        for i,(a0,b0) in enumerate(bricks,1):rect(X(i)-w/2,Y(max(a0,b0)),w,abs(Y(a0)-Y(b0)),green if b0>a0 else red)
+        note("Fixed brick size %.4g; two-brick reversal"%size)
     else:raise ValueError("Unknown advanced chart "+key)
     return a
 
@@ -1175,15 +1377,17 @@ _ORIGINAL_EXAMPLE_LOADER=load_examples
 _PRE100_RENDER=build_shapes
 _PRE100_ADVICE=chart_advice
 KINDS={**KINDS,**_MORE_NAMES}
-SUPPORTED=tuple(KINDS.values())
+SUPPORTED=tuple(reversed(tuple(KINDS.values())[:100]))+tuple(KINDS.values())[100:]
 MORE_CATALOG=[
     {"number":i,"id":k,"name":name,"family":family,"bestFor":purpose,
      "caution":caution,"definition":purpose,"rendererStatus":"data-driven","autoRenderable":True,
-     "illustration":"atlas/data-rendered/%02d-%s.svg"%(i,k),"inputFields":list(MORE_FIELDS[k])}
+     "illustration":("atlas/data-rendered/%02d-%s.svg"%(i,k) if i<=100 else ""),"inputFields":list(MORE_FIELDS[k])}
     for i,(k,name,family,fields,purpose,caution) in enumerate(MORE_SPECS,81)
 ]
 def load_catalog():
-    return _ORIGINAL_CATALOG_LOADER()+[dict(c) for c in MORE_CATALOG]
+    historical = _ORIGINAL_CATALOG_LOADER()+[dict(c) for c in MORE_CATALOG[:20]]
+    ordered = list(reversed(historical))+[dict(c) for c in MORE_CATALOG[20:]]
+    return [dict(c, number=i) for i,c in enumerate(ordered,1)]
 def load_examples():
     examples=_ORIGINAL_EXAMPLE_LOADER()
     examples.update({key:svg_document(render_more(more_fixture(key),key)) for key in MORE_FIELDS})
@@ -1229,7 +1433,7 @@ class SmartChartApp(tk.Tk):
         studio = ttk.Frame(tabs, padding=6)
         atlas = ttk.Frame(tabs, padding=6)
         tabs.add(studio, text="Chart studio")
-        tabs.add(atlas, text="100-chart atlas")
+        tabs.add(atlas, text="120-chart atlas")
         ttk.Button(atlas, text="Export selected example SVG", command=self.export_example).pack(side="bottom", pady=6)
         control = ttk.Frame(studio)
         control.pack(fill="x", pady=5)
@@ -1260,7 +1464,7 @@ class SmartChartApp(tk.Tk):
         self.atlas_info = tk.Text(atlas, wrap="word", width=95)
         self.atlas_info.pack(side="left", fill="both", expand=True)
         for record in self.catalog:
-            self.atlas_list.insert("end", record.get("name", record["id"]))
+            self.atlas_list.insert("end", f'{record["number"]:03d} — {record.get("name", record["id"])}')
         self.atlas_list.bind("<<ListboxSelect>>", self.show_atlas)
         self.atlas_list.selection_set(0)
         self.show_atlas()
@@ -1334,7 +1538,7 @@ class SmartChartApp(tk.Tk):
             self.advice.delete("1.0", "end")
             self.advice.insert("end", "Top three compatible desktop chart types:\n\n" +
                                "\n".join(f"{n} ({score}): {why}" for n, score, why in ranking) +
-                               "\n\nAll 100 data-driven chart formats are evaluated; all 100 synthetic examples are in the atlas tab.")
+                               "\n\nAll 120 data-driven chart formats are evaluated; all 120 synthetic examples are in the atlas tab.")
             self.advice.config(state="disabled")
             self.status.set(f"{len(rows)} rows, {len(names)} columns — data processed locally.")
             self.draw()
@@ -1451,7 +1655,7 @@ def run_gui_smoke():
         app.draw()
         app.update()
         assert any(name == "arc" for name, _ in app.shapes), "Donut not rendered"
-        assert len(app.atlas_list.get(0, "end")) == 100, "Chart atlas not loaded"
+        assert len(app.atlas_list.get(0, "end")) == 120, "Chart atlas not loaded"
         with TemporaryDirectory() as directory:
             csv_path = Path(directory) / "data.csv"
             svg_path = Path(directory) / "chart.svg"
