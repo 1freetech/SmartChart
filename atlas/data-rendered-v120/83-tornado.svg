@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Tornado — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">4</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">8</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">12</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">16</text>
+<rect x="89.144" y="410.75" width="23.88" height="51.25" fill="#2563eb"/>
+<rect x="116.208" y="385.125" width="23.88" height="76.875" fill="#e97316"/>
+<rect x="168.744" y="359.5" width="23.88" height="102.5" fill="#2563eb"/>
+<rect x="195.808" y="308.25" width="23.88" height="153.75" fill="#e97316"/>
+<rect x="248.344" y="385.125" width="23.88" height="76.875" fill="#2563eb"/>
+<rect x="275.408" y="333.875" width="23.88" height="128.125" fill="#e97316"/>
+<rect x="327.944" y="333.875" width="23.88" height="128.125" fill="#2563eb"/>
+<rect x="355.00800000000004" y="231.375" width="23.88" height="230.625" fill="#e97316"/>
+<rect x="407.544" y="308.25" width="23.88" height="153.75" fill="#2563eb"/>
+<rect x="434.608" y="180.125" width="23.88" height="281.875" fill="#e97316"/>
+<rect x="487.14399999999995" y="282.625" width="23.88" height="179.375" fill="#2563eb"/>
+<rect x="514.208" y="154.5" width="23.88" height="307.5" fill="#e97316"/>
+<rect x="566.744" y="257.0" width="23.88" height="205.0" fill="#2563eb"/>
+<rect x="593.808" y="128.875" width="23.88" height="333.125" fill="#e97316"/>
+<rect x="646.344" y="231.375" width="23.88" height="230.625" fill="#2563eb"/>
+<rect x="673.408" y="103.25" width="23.88" height="358.75" fill="#e97316"/>
+<rect x="725.9440000000001" y="205.75" width="23.88" height="256.25" fill="#2563eb"/>
+<rect x="753.008" y="77.625" width="23.88" height="384.375" fill="#e97316"/>
+<rect x="805.5440000000001" y="180.125" width="23.88" height="281.875" fill="#2563eb"/>
+<rect x="832.6080000000001" y="52.0" width="23.88" height="410.0" fill="#e97316"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

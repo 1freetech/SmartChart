@@ -81,11 +81,11 @@ class SmartChartTests(unittest.TestCase):
         import subprocess
         import tempfile
         self.assertEqual(len(json.loads(EMBEDDED_CATALOG_JSON)["charts"]), 80)
-        self.assertEqual(len(load_catalog()), 100)
+        self.assertEqual(len(load_catalog()), 120)
         from xml.etree import ElementTree
         catalog = load_catalog()
         examples = load_examples()
-        self.assertEqual(len(examples), 100)
+        self.assertEqual(len(examples), 120)
         self.assertEqual(set(examples), {c["id"] for c in catalog})
         root = Path(__file__).resolve().parent.parent
         for chart in catalog:
@@ -95,8 +95,11 @@ class SmartChartTests(unittest.TestCase):
                 artwork = root / chart["illustration"]
                 if chart["id"] not in MORE_FIELDS:
                     self.assertEqual(svg, artwork.read_text(encoding="utf-8"))
-                elif artwork.is_file():
+                elif chart["legacy_number"] is not None and artwork.is_file():
                     self.assert_svg_equivalent(svg, artwork.read_text(encoding="utf-8"))
+                # New-format examples are checked against their live data renderers in
+                # test_more_renderers; the archive is regenerated and compared in CI.
+                # Comparing an older expanded snapshot here would prevent regeneration.
         with self.assertRaises(ValueError):
             example_svg("unknown")
         # Run as an isolated single-file copy, not from a Git checkout.
@@ -116,7 +119,7 @@ class SmartChartTests(unittest.TestCase):
             result = subprocess.run([sys.executable, "-c", snippet],
                                     cwd=directory, env=environment,
                                     capture_output=True, text=True, check=True)
-            self.assertEqual(result.stdout.strip(), "100 100 100")
+            self.assertEqual(result.stdout.strip(), "120 120 120")
 
 
 

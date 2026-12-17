@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">P–P plot</text>
+<text x="910" y="540" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<text x="88.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0</text>
+<text x="82.0" y="482.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="282.25" y1="60.0" x2="282.25" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="373.5" x2="865.0" y2="373.5" stroke="#252525" stroke-width="1"/>
+<text x="282.25" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.25</text>
+<text x="82.0" y="377.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.25</text>
+<line x1="476.5" y1="60.0" x2="476.5" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="269.0" x2="865.0" y2="269.0" stroke="#252525" stroke-width="1"/>
+<text x="476.5" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.5</text>
+<text x="82.0" y="273.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.5</text>
+<line x1="670.75" y1="60.0" x2="670.75" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="164.5" x2="865.0" y2="164.5" stroke="#252525" stroke-width="1"/>
+<text x="670.75" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.75</text>
+<text x="82.0" y="168.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.75</text>
+<line x1="865.0" y1="60.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="60.0" x2="865.0" y2="60.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1</text>
+<text x="82.0" y="64.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">1</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="476.5" y="513.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="middle">fitted normal probability</text>
+<text x="88.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="start">empirical probability</text>
+<circle cx="137.19593291264928" cy="451.875" r="3" fill="#39ff14"/>
+<circle cx="194.92822410307315" cy="399.625" r="3" fill="#39ff14"/>
+<circle cx="287.18036036175727" cy="347.375" r="3" fill="#39ff14"/>
+<circle cx="409.39025613961337" cy="295.125" r="3" fill="#39ff14"/>
+<circle cx="543.6097438603866" cy="242.875" r="3" fill="#39ff14"/>
+<circle cx="665.8196396382428" cy="190.625" r="3" fill="#39ff14"/>
+<circle cx="758.0717758969269" cy="138.375" r="3" fill="#39ff14"/>
+<circle cx="815.8040670873507" cy="86.125" r="3" fill="#39ff14"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="60.0" stroke="#888888" stroke-width="1"/>
+</svg>

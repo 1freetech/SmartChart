@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Q–Q plot</text>
+<text x="910" y="540" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<text x="88.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1.985</text>
+<text x="82.0" y="482.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">1.985</text>
+<line x1="282.25" y1="60.0" x2="282.25" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="373.5" x2="865.0" y2="373.5" stroke="#252525" stroke-width="1"/>
+<text x="282.25" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3.742</text>
+<text x="82.0" y="377.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">3.742</text>
+<line x1="476.50000000000006" y1="60.0" x2="476.50000000000006" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="269.0" x2="865.0" y2="269.0" stroke="#252525" stroke-width="1"/>
+<text x="476.50000000000006" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">5.5</text>
+<text x="82.0" y="273.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">5.5</text>
+<line x1="670.75" y1="60.0" x2="670.75" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="164.50000000000006" x2="865.0" y2="164.50000000000006" stroke="#252525" stroke-width="1"/>
+<text x="670.75" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">7.258</text>
+<text x="82.0" y="168.50000000000006" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">7.258</text>
+<line x1="865.0" y1="60.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="60.0" x2="865.0" y2="60.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">9.015</text>
+<text x="82.0" y="64.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">9.015</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="476.5" y="513.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="middle">fitted normal quantile</text>
+<text x="88.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="start">sample quantile</text>
+<circle cx="88.0" cy="477.10149149654535" r="3" fill="#39ff14"/>
+<circle cx="251.83940246899522" cy="417.6439224975324" r="3" fill="#39ff14"/>
+<circle cx="352.72248041910603" cy="358.18635349851945" r="3" fill="#39ff14"/>
+<circle cx="436.66271263947897" cy="298.72878449950645" r="3" fill="#39ff14"/>
+<circle cx="516.337287360521" cy="239.2712155004935" r="3" fill="#39ff14"/>
+<circle cx="600.277519580894" cy="179.81364650148055" r="3" fill="#39ff14"/>
+<circle cx="701.1605975310048" cy="120.3560775024676" r="3" fill="#39ff14"/>
+<circle cx="865.0" cy="60.89850850345465" r="3" fill="#39ff14"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="60.0" stroke="#888888" stroke-width="1"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Control chart — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">-2.58</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">1.96</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">6.5</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">11</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">15.6</text>
+<line x1="117.8" y1="358.56390733290675" x2="197.4" y2="313.42439296272596" stroke="#2563eb" stroke-width="2"/>
+<line x1="197.4" y1="313.42439296272596" x2="277.0" y2="335.99415014781636" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.0" y1="335.99415014781636" x2="356.6" y2="290.8546357776356" stroke="#2563eb" stroke-width="2"/>
+<line x1="356.6" y1="290.8546357776356" x2="436.2" y2="268.28487859254517" stroke="#2563eb" stroke-width="2"/>
+<line x1="436.2" y1="268.28487859254517" x2="515.8" y2="245.7151214074548" stroke="#2563eb" stroke-width="2"/>
+<line x1="515.8" y1="245.7151214074548" x2="595.4" y2="223.14536422236444" stroke="#2563eb" stroke-width="2"/>
+<line x1="595.4" y1="223.14536422236444" x2="675.0" y2="200.57560703727404" stroke="#2563eb" stroke-width="2"/>
+<line x1="675.0" y1="200.57560703727404" x2="754.6" y2="178.0058498521836" stroke="#2563eb" stroke-width="2"/>
+<line x1="754.6" y1="178.0058498521836" x2="834.2" y2="155.43609266709325" stroke="#2563eb" stroke-width="2"/>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#16a34a" stroke-width="1"/>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#dc2626" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#dc2626" stroke-width="1"/>
+<text x="866.0" y="68.0" fill="#334155" font-family="sans-serif" font-size="9" text-anchor="end">Illustrative ±3 SD limits; verify p</text>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

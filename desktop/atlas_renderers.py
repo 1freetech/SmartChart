@@ -171,7 +171,10 @@ def render(rows, x_name, y_name, kind, num, s, width=920, height=550):
                     for i in range(n-1):line(xpos(i,n),Y(group[i]),xpos(i+1,n),Y(group[i+1]),pal(j))
                     for i in range(n):dot(xpos(i,n),Y(group[i]),4,pal(j))
         else:
-            Y=axes(values,kind=="Step")
+            if kind=="Control chart":
+                mean=sum(values)/n;sd=math.sqrt(sum((z-mean)**2 for z in values)/max(1,n-1))
+                Y=axes(values+[mean-3*sd,mean+3*sd])
+            else:Y=axes(values,kind=="Step")
             for i in range(n-1):
                 x1,x2=xpos(i,n),xpos(i+1,n)
                 if kind=="Step":
@@ -263,7 +266,9 @@ def render(rows, x_name, y_name, kind, num, s, width=920, height=550):
                 rect((L+R-w)/2,T+i*(B-T)/n,w,h,pal(i))
                 txt((L+R)/2,T+i*(B-T)/n+12,labels[i]+" "+f"{z:g}",size=9)
         else:
-            Y=axes(values,True);dx=(R-L)/n;current=0
+            cumulative=[0]
+            for v0 in values:cumulative.append(cumulative[-1]+v0)
+            Y=axes(cumulative if kind=="Waterfall" else values,True);dx=(R-L)/n;current=0
             for i,z in enumerate(values):
                 if kind=="Waterfall":
                     new=current+z;y1,y2=Y(current),Y(new)
@@ -290,7 +295,7 @@ def render(rows, x_name, y_name, kind, num, s, width=920, height=550):
                 if z<l or z>h:dot(x,Y(z),3,"#dc2626")
         elif kind=="Dot plot":
             for i,z in enumerate(values):
-                x=L+((i*37)%37)/37*(R-L)
+                x=(L+R)/2+(((i*13)%11)-5)*min(6,(R-L)/25)
                 dot(x,Y(z),3,pal(i))
         else:
             if m<3:raise ValueError(kind+" needs at least three samples")

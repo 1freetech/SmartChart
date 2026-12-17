@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Parallel coordinates</text>
+<text x="910" y="540" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#888888" stroke-width="1"/>
+<text x="88.0" y="499.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">a</text>
+<text x="88.0" y="54.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3</text>
+<text x="88.0" y="514.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1</text>
+<line x1="476.5" y1="60.0" x2="476.5" y2="478.0" stroke="#888888" stroke-width="1"/>
+<text x="476.5" y="499.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">b</text>
+<text x="476.5" y="54.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">5</text>
+<text x="476.5" y="514.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">2</text>
+<line x1="865.0" y1="60.0" x2="865.0" y2="478.0" stroke="#888888" stroke-width="1"/>
+<text x="865.0" y="499.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">c</text>
+<text x="865.0" y="54.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">6</text>
+<text x="865.0" y="514.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">2</text>
+<line x1="88.0" y1="478.0" x2="476.5" y2="338.66666666666663" stroke="#39ff14" stroke-width="1"/>
+<line x1="476.5" y1="338.66666666666663" x2="865.0" y2="60.0" stroke="#39ff14" stroke-width="1"/>
+<line x1="88.0" y1="269.0" x2="476.5" y2="478.0" stroke="#ff941f" stroke-width="1"/>
+<line x1="476.5" y1="478.0" x2="865.0" y2="269.0" stroke="#ff941f" stroke-width="1"/>
+<line x1="88.0" y1="60.0" x2="476.5" y2="60.0" stroke="#438bff" stroke-width="1"/>
+<line x1="476.5" y1="60.0" x2="865.0" y2="478.0" stroke="#438bff" stroke-width="1"/>
+</svg>

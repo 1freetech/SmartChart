@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#ffffff"/>
+<text x="460.0" y="21" fill="#1f2937" font-family="sans-serif" font-size="16" text-anchor="middle">Bar: Value</text>
+<line x1="85" y1="45" x2="85" y2="456" stroke="#334155" stroke-width="1"/>
+<line x1="85" y1="456" x2="875" y2="456" stroke="#334155" stroke-width="1"/>
+<line x1="85" y1="456.0" x2="875" y2="456.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="460.0" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="85" y1="353.25" x2="875" y2="353.25" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="357.25" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">2.75</text>
+<line x1="85" y1="250.5" x2="875" y2="250.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="254.5" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">5.5</text>
+<line x1="85" y1="147.75" x2="875" y2="147.75" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="151.75" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">8.25</text>
+<line x1="85" y1="45.0" x2="875" y2="45.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="49.0" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">11</text>
+<rect x="96.85" y="381.27272727272725" width="55.3" height="74.72727272727275" fill="#2563eb"/>
+<rect x="175.85" y="306.5454545454545" width="55.3" height="149.4545454545455" fill="#2563eb"/>
+<rect x="254.85" y="343.90909090909093" width="55.3" height="112.09090909090907" fill="#2563eb"/>
+<rect x="333.85" y="269.1818181818182" width="55.3" height="186.8181818181818" fill="#2563eb"/>
+<rect x="412.85" y="231.81818181818184" width="55.3" height="224.18181818181816" fill="#2563eb"/>
+<rect x="491.85" y="194.45454545454544" width="55.3" height="261.54545454545456" fill="#2563eb"/>
+<rect x="570.85" y="157.09090909090907" width="55.3" height="298.90909090909093" fill="#2563eb"/>
+<rect x="649.85" y="119.72727272727269" width="55.3" height="336.2727272727273" fill="#2563eb"/>
+<rect x="728.85" y="82.36363636363637" width="55.3" height="373.6363636363636" fill="#2563eb"/>
+<rect x="807.85" y="45.0" width="55.3" height="411.0" fill="#2563eb"/>
+<text x="124.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">A</text>
+<text x="203.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">B</text>
+<text x="282.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">C</text>
+<text x="361.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">D</text>
+<text x="440.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">E</text>
+<text x="519.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">F</text>
+<text x="598.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">G</text>
+<text x="677.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">H</text>
+<text x="756.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">I</text>
+<text x="835.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">J</text>
+<text x="480.0" y="519" fill="#334155" font-family="sans-serif" font-size="12" text-anchor="middle">Label</text>
+</svg>

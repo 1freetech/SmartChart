@@ -1,4 +1,4 @@
-"""Export 100 data-driven SVG images and fixture CSV files for visual QA.
+"""Export 120 data-driven SVG images and fixture CSV files for visual QA.
 
 The bundled synthetic datasets are test fixtures, not real observations.
 Run from any directory: python scripts/export_data_renderings.py [output-folder]
@@ -47,13 +47,13 @@ def main():
             writer = csv.DictWriter(f, fieldnames=names)
             writer.writeheader()
             writer.writerows(rows)
-        manifest.append({"number": i, "id": key, "name": name,
+        manifest.append({"number": i, "legacy_number": 101-i if i<=100 else None, "id": key, "name": name,
                          "image": stem + ".svg", "data": stem + ".csv",
                          "source": "synthetic regression fixture; not measured data"})
-    if len(manifest) != 100 or len({r["id"] for r in manifest}) != 100:
-        raise ValueError("Expected exactly 100 unique chart renderings")
+    if len(manifest) != 120 or len({r["id"] for r in manifest}) != 120:
+        raise ValueError("Expected exactly 120 unique chart renderings")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print("Exported 100 data-driven SVG images and 100 matching fixture datasets.")
+    print("Exported 120 data-driven SVG images and 120 matching fixture datasets.")
 
 
 if __name__ == "__main__":

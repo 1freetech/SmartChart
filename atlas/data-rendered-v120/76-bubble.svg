@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Bubble — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">3</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">6.25</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">9.5</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">12.8</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">16</text>
+<circle cx="78.0" cy="462.0" r="10.432740427115679" fill="#2563eb"/>
+<circle cx="254.88888888888889" cy="367.38461538461536" r="12.666666666666666" fill="#e97316"/>
+<circle cx="166.44444444444446" cy="398.9230769230769" r="11.237604307034012" fill="#16a34a"/>
+<circle cx="343.3333333333333" cy="272.7692307692307" r="13.925695879998878" fill="#b91c1c"/>
+<circle cx="431.77777777777777" cy="209.69230769230768" r="15.063945294843617" fill="#9333ea"/>
+<circle cx="520.2222222222222" cy="178.1538461538462" r="16.110673659011148" fill="#0891b2"/>
+<circle cx="608.6666666666666" cy="146.61538461538458" r="16.605934866804432" fill="#f59e0b"/>
+<circle cx="697.1111111111111" cy="115.0769230769231" r="17.084944665313014" fill="#64748b"/>
+<circle cx="785.5555555555555" cy="83.53846153846149" r="17.5492050529208" fill="#2563eb"/>
+<circle cx="874.0" cy="52.0" r="18.0" fill="#e97316"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

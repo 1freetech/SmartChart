@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Bland–Altman plot</text>
+<text x="910" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<text x="100.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1.05</text>
+<text x="93.0" y="479.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.5701</text>
+<line x1="291.25" y1="62.0" x2="291.25" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="371.75" x2="865.0" y2="371.75" stroke="#252525" stroke-width="1"/>
+<text x="291.25" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">2.338</text>
+<text x="93.0" y="375.75" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.3267</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#252525" stroke-width="1"/>
+<text x="482.5" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3.625</text>
+<text x="93.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.08333</text>
+<line x1="673.75" y1="62.0" x2="673.75" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="165.24999999999994" x2="865.0" y2="165.24999999999994" stroke="#252525" stroke-width="1"/>
+<text x="673.75" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">4.913</text>
+<text x="93.0" y="169.24999999999994" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.16</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">6.2</text>
+<text x="93.0" y="66.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.4034</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="482.5" y="512.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">Paired mean</text>
+<text x="100.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="start">A minus B</text>
+<circle cx="100.0" cy="275.5711084388621" r="3" fill="#39ff14"/>
+<circle cx="226.26213592233006" cy="148.29115653934537" r="3" fill="#39ff14"/>
+<circle cx="411.9417475728155" cy="360.4244097052065" r="3" fill="#39ff14"/>
+<circle cx="545.631067961165" cy="275.57110843886187" r="3" fill="#39ff14"/>
+<circle cx="671.8932038834952" cy="148.29115653934525" r="3" fill="#39ff14"/>
+<circle cx="865.0" cy="402.85106033837894" r="3" fill="#39ff14"/>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#ff941f" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="865.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="end">Bias -0.0833; limits -0.57, 0.403</text>
+</svg>

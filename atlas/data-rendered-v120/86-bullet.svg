@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Bullet — Value</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">4</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">8</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">12</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">16</text>
+<rect x="96.30799999999999" y="410.75" width="42.984" height="51.25" fill="#2563eb"/>
+<line x1="93.92" y1="385.125" x2="141.68" y2="385.125" stroke="#111827" stroke-width="3"/>
+<rect x="175.90800000000002" y="359.5" width="42.984" height="102.5" fill="#e97316"/>
+<line x1="173.52" y1="308.25" x2="221.28" y2="308.25" stroke="#111827" stroke-width="3"/>
+<rect x="255.508" y="385.125" width="42.984" height="76.875" fill="#16a34a"/>
+<line x1="253.12" y1="333.875" x2="300.88" y2="333.875" stroke="#111827" stroke-width="3"/>
+<rect x="335.108" y="333.875" width="42.984" height="128.125" fill="#b91c1c"/>
+<line x1="332.72" y1="231.375" x2="380.48" y2="231.375" stroke="#111827" stroke-width="3"/>
+<rect x="414.70799999999997" y="308.25" width="42.984" height="153.75" fill="#9333ea"/>
+<line x1="412.32" y1="180.125" x2="460.08" y2="180.125" stroke="#111827" stroke-width="3"/>
+<rect x="494.30799999999994" y="282.625" width="42.984" height="179.375" fill="#0891b2"/>
+<line x1="491.91999999999996" y1="154.5" x2="539.68" y2="154.5" stroke="#111827" stroke-width="3"/>
+<rect x="573.908" y="257.0" width="42.984" height="205.0" fill="#f59e0b"/>
+<line x1="571.52" y1="128.875" x2="619.28" y2="128.875" stroke="#111827" stroke-width="3"/>
+<rect x="653.508" y="231.375" width="42.984" height="230.625" fill="#64748b"/>
+<line x1="651.12" y1="103.25" x2="698.88" y2="103.25" stroke="#111827" stroke-width="3"/>
+<rect x="733.1080000000001" y="205.75" width="42.984" height="256.25" fill="#2563eb"/>
+<line x1="730.72" y1="77.625" x2="778.48" y2="77.625" stroke="#111827" stroke-width="3"/>
+<rect x="812.7080000000001" y="180.125" width="42.984" height="281.875" fill="#e97316"/>
+<line x1="810.32" y1="52.0" x2="858.08" y2="52.0" stroke="#111827" stroke-width="3"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Treemap — Value</text>
+<rect x="78.0" y="52.0" width="24.49230769230769" height="410.0" fill="#2563eb"/>
+<rect x="102.49230769230769" y="52.0" width="48.98461538461538" height="410.0" fill="#e97316"/>
+<text x="126.98461538461538" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">B</text>
+<rect x="151.47692307692307" y="52.0" width="36.738461538461536" height="410.0" fill="#16a34a"/>
+<rect x="188.2153846153846" y="52.0" width="61.23076923076923" height="410.0" fill="#b91c1c"/>
+<text x="218.83076923076922" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">D</text>
+<rect x="249.44615384615383" y="52.0" width="73.47692307692307" height="410.0" fill="#9333ea"/>
+<text x="286.18461538461537" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">E</text>
+<rect x="322.9230769230769" y="52.0" width="85.72307692307692" height="410.0" fill="#0891b2"/>
+<text x="365.78461538461534" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">F</text>
+<rect x="408.6461538461538" y="52.0" width="97.96923076923076" height="410.0" fill="#f59e0b"/>
+<text x="457.6307692307692" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">G</text>
+<rect x="506.6153846153846" y="52.0" width="110.21538461538462" height="410.0" fill="#64748b"/>
+<text x="561.7230769230769" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">H</text>
+<rect x="616.8307692307692" y="52.0" width="122.46153846153847" height="410.0" fill="#2563eb"/>
+<text x="678.0615384615385" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">I</text>
+<rect x="739.2923076923076" y="52.0" width="134.7076923076923" height="410.0" fill="#e97316"/>
+<text x="806.6461538461538" y="261.0" fill="white" font-family="sans-serif" font-size="10" text-anchor="middle">J</text>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Label</text>
+</svg>
