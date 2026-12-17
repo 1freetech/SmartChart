@@ -1,0 +1,1442 @@
+[
+  {
+    "number": 1,
+    "id": "dendrogram",
+    "svg_sha256": "eefad7da56bcf265f4c0b6fb10d062d13a360c52e9f959aabdd9baf9af967c27",
+    "csv_sha256": "d0a09edc1673b8725f216407ea6da7ab1d9c2adb9c07a1878bd1872a58c874a2",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 2,
+    "id": "efficientfrontier",
+    "svg_sha256": "5d0606af6bb4474c4581fd527d25b09f51519ec773eaec9e6e5e524a9727bc18",
+    "csv_sha256": "bc205a790755571752cc8325bec7aea56aa16a1e9358b0ee4d34c861e1b16d65",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 3,
+    "id": "lorenz",
+    "svg_sha256": "06daf37d821e2d99edcc2c68bd376fa73ed4d82a25789036a907d63da8e00214",
+    "csv_sha256": "a1001d7e1bb10f84ed9e9ca2c32a0fea7afb7d75f19515995bf67aa87fbc23df",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 4,
+    "id": "pressureenthalpy",
+    "svg_sha256": "f0f1266579c38f9a1cfa7b56e58b37bf2bc918af8cf648157d61022bd2543b6d",
+    "csv_sha256": "da428eee738c29f5a843fa02a5587c01659095fdb0592b1b56f2df4f12adf7b8",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 5,
+    "id": "moody",
+    "svg_sha256": "c44a5d5378edee86ad664cf54f6a0b6e410d83864b4d7f41fa5084756139f704",
+    "csv_sha256": "396b4ec392489e8c31b26a3e313faa6892c5955150b5469aa59ef27717427152",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 6,
+    "id": "psychrometric",
+    "svg_sha256": "80bd1d482e70f4327db48d2e7ee82ff06e4aa7d0c4911e2d174578b613fda8f4",
+    "csv_sha256": "f96b5dcb3d83066f14199d2fc8cb402dd61cdce38ed0a670ab8b1e475dcc16db",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 7,
+    "id": "constellation",
+    "svg_sha256": "8ec921f1d06438981d49cfb8a67928b8ae9356dcee47a51e988ca22e5bd35f5b",
+    "csv_sha256": "cc2460b8f4c96705aa920f43035aae277f5c2a2d9a54d0b62b31479356603328",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 8,
+    "id": "eye",
+    "svg_sha256": "85f79a5baaed63cb3126cc1c47337db4616c4b4aef5c53bc96be14a9c3938b30",
+    "csv_sha256": "33634af4597e1e02f71a47688010b9d2078401bea265e7769f318a882fbec5a2",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 9,
+    "id": "ewma",
+    "svg_sha256": "ae6ddcdaf8e0e8541b49d859376c11e1582d22b4a40d408fc5b1e646eb9f146a",
+    "csv_sha256": "1326d81b2ab5df278859fa461ad3b97be1569675b126eb22c50d49f3674bba0e",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 10,
+    "id": "cusum",
+    "svg_sha256": "3ed77ccfee2cba4154e5526b1ff1161c0f857600a0d59f849a334d8a0f9d5392",
+    "csv_sha256": "1326d81b2ab5df278859fa461ad3b97be1569675b126eb22c50d49f3674bba0e",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 11,
+    "id": "blandaltman",
+    "svg_sha256": "fbeeda5cda3a7ba2166cf24fdf6ebb99a4ad1c61a344481df6113382492d6e71",
+    "csv_sha256": "f9a288ab27cd6f918d30bff01065bf6315dcfd4be49f04c4fe2a420922b0ccdd",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 12,
+    "id": "hazard",
+    "svg_sha256": "21c9bac1b474bfba009236c88a117d3ad29511bdc350fd4fccacc0da3d16ed38",
+    "csv_sha256": "c0fbfe78446f9afa8dd7052a3613b45b1205ae8d767f23a6ac45588242b9c30f",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-001-012.jpg"
+  },
+  {
+    "number": 13,
+    "id": "weibull",
+    "svg_sha256": "a793a6d3d821c848d22ede664e062b0fe4d7c9474411b5c13a6d6dfe1cb56713",
+    "csv_sha256": "982eb5d6b450dd0409e4a0822c513735fb6b7433fd67474955a03ee109f36f48",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 14,
+    "id": "kaplanmeier",
+    "svg_sha256": "f6bc9cdbce5382dd97c450939220f3031da4eb70dfe76d34b14cbdbf8bf4066f",
+    "csv_sha256": "83d3c70a01a952fd2992bbf4cfc8e82e6cee8c1aafea71ec1442c2135223a099",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 15,
+    "id": "silhouette",
+    "svg_sha256": "657083c0ee8d9b7c991e0abf4daf613c466c3964057a340abce0e431a1a79969",
+    "csv_sha256": "072af881b03599b0ed527e29a57fb4eb626c64d5a6afaa84eb78f2e640c1bdd3",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 16,
+    "id": "shap",
+    "svg_sha256": "3aa9c22dfc8dc294599079cde7d3ad6277644d63c0b490618d345e57994e341e",
+    "csv_sha256": "af3f928ed82e4638f6fc6c613d78c91a4012b83ff841d312ba25fcf88a3ca5dd",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 17,
+    "id": "calibration",
+    "svg_sha256": "39cd45db215ea1279d4f639489f9209d2bd9eb7383e8110f811cfee471d7e591",
+    "csv_sha256": "1c7285b01d490d1392e0032c002b83b6725a1dc7a6196137a52496d3a2baf992",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 18,
+    "id": "confusion",
+    "svg_sha256": "e1e1240ac083a69005c32eeb7d3e3856c4fd91f102fe0ac469f636a24bf844bf",
+    "csv_sha256": "bc799bad83f90a58bb7045631d2899c4029e4c7c8b2f668f6994d44b4adbbe0a",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 19,
+    "id": "precisionrecall",
+    "svg_sha256": "c82d7c03e24950f0c909cd39f8459ab65b5a8b39de8a79a3158f9d0f1770883d",
+    "csv_sha256": "1c7285b01d490d1392e0032c002b83b6725a1dc7a6196137a52496d3a2baf992",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 20,
+    "id": "roc",
+    "svg_sha256": "b53299b3e4bd29df4a7604a7009b036b68657e6fc665401b99d2b98e80e66059",
+    "csv_sha256": "1c7285b01d490d1392e0032c002b83b6725a1dc7a6196137a52496d3a2baf992",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 21,
+    "id": "network",
+    "svg_sha256": "ce205f71768536266817508a6d8fdc21123bba1cf3a46a0028ce1f190d3ce5a4",
+    "csv_sha256": "ddbcf26b889af4b947318fb0d89a6195fc0f28c6de4184de4eaf194fedf6023d",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 22,
+    "id": "paretofrontier",
+    "svg_sha256": "7bb30f64427adaa32f39cafc8391770504a14293a37ff37c6fda22c8ce81b608",
+    "csv_sha256": "b97b841bcb599b7ad8b3370bf6caf33fed3d1dec22108300458dd299f6f4f7cb",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 23,
+    "id": "learning",
+    "svg_sha256": "ebb4bc193b2133a2ddf795f885c2582ba9d48e0c25da874859b2e318246fa697",
+    "csv_sha256": "98094d517fd17d6f94cb9c0d1bf4e3dec6d800ded5a72b53aa248ee483d8f016",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 24,
+    "id": "loadduration",
+    "svg_sha256": "503a40452527ff6ad1fc15cb1cce6f48b40a704487f08e67bf62fa5ac8404495",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-013-024.jpg"
+  },
+  {
+    "number": 25,
+    "id": "orderbook",
+    "svg_sha256": "44e41a8ed240b47c699ad47a8cf164c22d781ef1f3bdef23b8faf5ed10ec62ad",
+    "csv_sha256": "81eaa66da7872c9c40e2400145dff272cdfc7e7e1d3a8add82d0cddc2d0fe905",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 26,
+    "id": "drawdown",
+    "svg_sha256": "635f01c3248aef92798ff0d94240b6b9c8bf55b2d83f8a33aa2085a90cddfd55",
+    "csv_sha256": "227857ae3c0e059348ea1c52b0dd03f844ee519c5e6770b27396e9c760adf12e",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 27,
+    "id": "streamgraph",
+    "svg_sha256": "43d2544d3d7b7b8b96569b5b73e2fd2de681b307ef17fe3120567dec168e9f80",
+    "csv_sha256": "beff212249c1832dd058dfd7cc0c7d258aec7311a2e4fc57be304f18bc55cbfb",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 28,
+    "id": "horizon",
+    "svg_sha256": "4ec21233254eff0e6f7def173a2e3e1ab9ef355e53ef7ae5d172420c57fd114d",
+    "csv_sha256": "a141c8665867d645f4090e5f6cb21f9b84515aedd148bd6552742ce20be917a8",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 29,
+    "id": "fan",
+    "svg_sha256": "f1d98e52049f8c9e0c2c920c8ceddb747255ad0e062fc0553b1e2f242fc0f233",
+    "csv_sha256": "b5105afc35d42900cbcae3047cebbfc330559068d93bfca56f4ed5f842ba7602",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 30,
+    "id": "ohlc",
+    "svg_sha256": "f1cf3520af4f9fb8032497f310cea7180c99b63c577a7fb139c0c7df88569a78",
+    "csv_sha256": "693f85eb9f9d7ef8245364c0b64ecb776125f0cb0c69b2d94ffae3863ec19ef4",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 31,
+    "id": "icicle",
+    "svg_sha256": "3933ad75002db916165478f229e4e6290e373fd204523a3174a489d2481d5a3a",
+    "csv_sha256": "38510a8c3bc1b9efa9e5cf7ba9d70b53e7e8e1ff632278d20cda2651006f108a",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 32,
+    "id": "polar",
+    "svg_sha256": "4a92a661fe6c946418e7d65b9b88e24cae8396d4022aeece12a08c2bac32be57",
+    "csv_sha256": "0e4cb8e097e9a926ccda399d5ffa259f36a1944c90e72a0c4fc750d32f6eaecc",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 33,
+    "id": "carpet",
+    "svg_sha256": "d93994bbfc5f4c5f1c4c03a6450801f7af688e1380701ee791ede3405c74f4ce",
+    "csv_sha256": "889f6d59386b105ae5c109ce2f7ebdea65138f7e944307ccac12c190bce180ce",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 34,
+    "id": "scattermatrix",
+    "svg_sha256": "b38f131426edb704e60246da8e78ad67461e10af6617fdcf6fe6df5c191b369e",
+    "csv_sha256": "9b1880568eb84b568cfff3542778e09c199bd2a0cf22c5260eda29d128798ecf",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 35,
+    "id": "parallel",
+    "svg_sha256": "b8794e51e29981c30704d8893a4ca781433cbbe6f5088a20848b6a72b527f0f8",
+    "csv_sha256": "9b1880568eb84b568cfff3542778e09c199bd2a0cf22c5260eda29d128798ecf",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 36,
+    "id": "ternary",
+    "svg_sha256": "6fc94ea6489ae77f9bcf547fc7ca63ce6bbab9c798fcf86f8cb5a8dbf73b068d",
+    "csv_sha256": "a36c897166f1c9687256f31dec2bf888bcc45657e6a08a30673a66198fbe234f",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-025-036.jpg"
+  },
+  {
+    "number": 37,
+    "id": "isosurface",
+    "svg_sha256": "494f802e46b456d8f1337511b6fca7b609233ec1c80a4c74b94421f47b84cac8",
+    "csv_sha256": "e00d0141bff706a939290e2fd7cf1db6ae4deae48ca6a95cfdd29f1ebbe2793a",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 38,
+    "id": "mesh3d",
+    "svg_sha256": "e96bd5d71b21f52578cb073524e8ec561c82c8d984f2c1d812645fefb0aa315d",
+    "csv_sha256": "614dde64b4a6ad4a0ceaaa1717c0f2e62a036fac79d376912c995d4b4561f6b2",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 39,
+    "id": "surface3d",
+    "svg_sha256": "6adbd1f405f771ab81f1dca2c063a1711df9951e6af780ce7958d717b6483d8f",
+    "csv_sha256": "ede6d39102d83b2632fc9456e189926fe51082905aa96ab6a4ba9850802b070d",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 40,
+    "id": "scatter3d",
+    "svg_sha256": "8bd4a84c12db2dc23ac6a87851cf65718c44d34f485b55ca228a0b3e74250b66",
+    "csv_sha256": "ede6d39102d83b2632fc9456e189926fe51082905aa96ab6a4ba9850802b070d",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 41,
+    "id": "contour",
+    "svg_sha256": "5f0f7d4fdedba60df75c78c8e85ae1b72196072f48636dfbff1067b90321a203",
+    "csv_sha256": "6fb3ead1d597e9c5482f61789d617a3a46c924dce4e1558373d0bfd60ffa8e70",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 42,
+    "id": "streamline",
+    "svg_sha256": "7a325726d225229f1fa014dbcceca900cdfde64231c2fc13945fa8c5dcbbddd0",
+    "csv_sha256": "fcd48f999be8ca75d10269dcda90defe022ee43f24c3119414f9c827c18e3597",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 43,
+    "id": "quiver",
+    "svg_sha256": "a3e2f22d3fbe3bdb67606f00d8000995e11549475c57a0e51871063e0051e536",
+    "csv_sha256": "ab108abcc752c3dbcae46a386d17ef11ac6525c27c07421ccba50d8ae40b4f73",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 44,
+    "id": "psd",
+    "svg_sha256": "6a734e2f343451ad56f565a610b3179a9c8f0f51056da2f51c8220937ab80588",
+    "csv_sha256": "86d9d4f5bc7d0eeb25ffcd61ad14d6da80c505bee4e65fe1b103ec611b38b7a9",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 45,
+    "id": "spectrogram",
+    "svg_sha256": "d985bd51cdf8d0f55c32a384c6453ec3b98d98d56acb1707862f7e97b92997cb",
+    "csv_sha256": "48178c0ad731b57d61b07a7b70cc2d9452525ca454f26b6c616c0b4e7ab81b2f",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 46,
+    "id": "rootlocus",
+    "svg_sha256": "55eea76851ba40502227ea0352765cae7d9dab0c933ad93347dcd146192ceb5d",
+    "csv_sha256": "9f64c2527aa2ee99181495f3cce7a92431a86f48c61c11bde4f82fc1a38a1e80",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 47,
+    "id": "nichols",
+    "svg_sha256": "92d087c88c43aaefb0a68b96205843e3a6d3bf3600bfc22c6e741c33ca33e902",
+    "csv_sha256": "20f20a727d053d22ef8e3fecb5906b5c530b227c9daea325e3381a0b37ea6cca",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 48,
+    "id": "smith",
+    "svg_sha256": "bf69ab7e038d9fae7b028938f786696b491cbe05243a9112dfcb734195da1b67",
+    "csv_sha256": "b63d7afba467e97b1411c774577a8c94c584c72ba244aaee7fc2e82c62813978",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-037-048.jpg"
+  },
+  {
+    "number": 49,
+    "id": "nyquist",
+    "svg_sha256": "b5bb0d8996aba48aa328c531db797acb90156fc45f9f6d7dac7a9eec014c7ca9",
+    "csv_sha256": "7154ba5b89ff40e05e59c16cd2febf7c3eefe78afda75452b1bed857a21d1b86",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 50,
+    "id": "bode",
+    "svg_sha256": "34da7cbf319ff3c272fb4f96ca39aaea72ad203e473521d47d69438316428be6",
+    "csv_sha256": "3692cf7645175209999d1ad537ae98600d1eb7e8bb5d78ef34135ef7185bb500",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 51,
+    "id": "lag",
+    "svg_sha256": "715d9f860b0616183c26a565bb52dd06a04337cb2449725eb062f92b03eacd81",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 52,
+    "id": "pacf",
+    "svg_sha256": "4a897a94095937a7021eb008d69e13467c96101737762efa85de55af94cd7495",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 53,
+    "id": "acf",
+    "svg_sha256": "3f175cdecee8ae8af9a381b25a353d8cca75a28794dd761b05cc7f7338b2b977",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 54,
+    "id": "residual",
+    "svg_sha256": "75b443b45a53958ac6c327a1cd5a10b75fb860e6cba2b6114de9cc7b8ba190bd",
+    "csv_sha256": "1fcf6fd5bd1bee4382758ab99c795fefb657eb1f93e02c57a4c467ed77710076",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 55,
+    "id": "errorbar",
+    "svg_sha256": "ea0635f19f10e2be10193680549f1ad0a36d2da046ac9b55a5da79cbcd972fc9",
+    "csv_sha256": "78e1641c8069e2bab4d7a46a79fa80ad173b75e8174ada9aab8b1f596136201d",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 56,
+    "id": "forest",
+    "svg_sha256": "b33adf6c76f80d0c44d32bae624c9fba1d4c1da4452978fcae9632ebd81b105a",
+    "csv_sha256": "c24da8f264a448caf2306cd53079795eefc9bb256a958ca5690837430e40de45",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 57,
+    "id": "ecdf",
+    "svg_sha256": "95382168ec00184c4092137efdeb873404c07acacf4bc4b9fb6f7e2aee5699fa",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 58,
+    "id": "pp",
+    "svg_sha256": "45b920d8f5f9825adf20d018f824a97dd0c41c6a2f110008991ef436e28e651c",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 59,
+    "id": "qq",
+    "svg_sha256": "84f0e4db5a4e4f82c7e29cbe4eedff80899b1a52b16eedc0a5a50dd485a0d5c3",
+    "csv_sha256": "5931dd325f493d8d239246c3a1af4ad665363f015f0d1e508784721bf74e6ed0",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 60,
+    "id": "ridgeline",
+    "svg_sha256": "5ff5f05218a98a1136ea2e02c845b633bc0a594d6125697fb433c53957e4130d",
+    "csv_sha256": "8dcc15a0f7f73df559c81b83a95ef8b4e787384de11928cf1a816feeea7d6957",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-049-060.jpg"
+  },
+  {
+    "number": 61,
+    "id": "symbolMap",
+    "svg_sha256": "b05ad4c096ceae59f0dd67025367c0e254a3a728c51bb1848b29088be5745f52",
+    "csv_sha256": "c461c486ed6e4a0cb26cb0efe9b95cab36440ea0951af6151dc4ac38bd66d1df",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 62,
+    "id": "choropleth",
+    "svg_sha256": "cc2e30e3d2db345eaabec6db488d9176282930e50e907fc55d3b01bdd885e7f9",
+    "csv_sha256": "52de9c64217357b92cdc6b41f7aa01cce42408ff3b21c566917f116c98392afc",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 63,
+    "id": "radar",
+    "svg_sha256": "478a4eb020922915267d9fe276ed76e2922d74db3633559ae7156d465a12d329",
+    "csv_sha256": "979b0531490e397aaaba7910f278b4799b5205bb1b02aab2277c8a4e27ad5906",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 64,
+    "id": "gauge",
+    "svg_sha256": "18bef61089b77c265f452603454f3873717682a0dfa934183628679b78c43f07",
+    "csv_sha256": "4fea446aa137e139b9f3744ca7c424f804c2c6b9a10fe68c6ac2d60be0bfe8e5",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 65,
+    "id": "control",
+    "svg_sha256": "f24fa334953a79aa0e44ba020480fa91f3053bd05a971f053530f68ef43274bf",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 66,
+    "id": "calendar",
+    "svg_sha256": "b065027b29044d340cb6c717f8372f371e30aea8f4a1d9cf51f348dc2ab7a42f",
+    "csv_sha256": "4206f2c47590eda72858fccd45d64291f77539e4d72f4ada8d27a272eb2c91bd",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 67,
+    "id": "gantt",
+    "svg_sha256": "6eba18024f5f3c6e466f26a812e4203863760a895f8cbc122a72e49ea02f526d",
+    "csv_sha256": "c5b5988e5430dcfb845c6c478626c0d98cefaf22fe25bcfe97cf28767db22be3",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 68,
+    "id": "funnel",
+    "svg_sha256": "c41aa75bc45755ac33adbf5538a5c2ff94dcd6ac63f9cdd2428ef201e944f22a",
+    "csv_sha256": "c7148d511057fdbab597d7132e058455af3e324b8712c8dde16fd3dcd4e92f11",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 69,
+    "id": "sankey",
+    "svg_sha256": "8bc48f0bad087f5bd981f7f51b4ef35982231bd6efb5956717ee0fd587ff7e15",
+    "csv_sha256": "56a92cf7d308af4acfe8692596b65aacf234ac6694db86fbe4103fcf47d284f1",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 70,
+    "id": "sunburst",
+    "svg_sha256": "bee7a7dcd007f7d8b707a1fc6e0eafcc543ca8471a147edf8b9440c42b5614b0",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 71,
+    "id": "waffle",
+    "svg_sha256": "85754e997530fc323fc84e7e5bd2f946854301bbc7bf39379c57d702560dcf72",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 72,
+    "id": "treemap",
+    "svg_sha256": "6fa3c995b6c14c9496d5b329a30828057eaf559f68943f849d061c20e00bea29",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-061-072.jpg"
+  },
+  {
+    "number": 73,
+    "id": "donut",
+    "svg_sha256": "16e78a6173d531488e46d404f911f31890ffbc209df93a3d59869aa51b3c96c0",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 74,
+    "id": "hexbin",
+    "svg_sha256": "af3d64f222cee723e062dea50ecbc245f41c46525035546708550706220706f0",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 75,
+    "id": "heatmap",
+    "svg_sha256": "63906f4fd351134caaa3ffd7e2c66c6dc11287fa3863eac56b1fa7605dec997b",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 76,
+    "id": "bubble",
+    "svg_sha256": "1df63a338b8e86b4a1da6925456a7ff2a63b56d4315d57cb8802f853ad808f64",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 77,
+    "id": "scatter",
+    "svg_sha256": "7643da043cf6331fad4e5f6da99337dbafd10d936240b4716bb7d010b97f8b0b",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 78,
+    "id": "density",
+    "svg_sha256": "64640920c0327cded6ca8f46c68a88cc7c2ae5ccf78689d6dbcd0e1ce3248328",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 79,
+    "id": "dot",
+    "svg_sha256": "b63627a9469a95a1787d9fb88459b6bd6dfabe6875f82741f75ab0d14c8535c9",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 80,
+    "id": "violin",
+    "svg_sha256": "0453cb5eb5c592058817c94419c22c87759e245b11689279df41fb1168aab15b",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 81,
+    "id": "boxplot",
+    "svg_sha256": "9fee37bf376f569f8e621919f8c310f2b85b856ea099627f1ed35bfe389c2efe",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 82,
+    "id": "histogram",
+    "svg_sha256": "485e3d02ee1c748d369ed9e1ab4851a71ceba0cfe44ee21cd8e62a6e17b41bc5",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 83,
+    "id": "tornado",
+    "svg_sha256": "78b3d6c3dd57ec34aa1e43eefe2cabe8930dd24674c4b6074afa57710cda3d63",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 84,
+    "id": "pareto",
+    "svg_sha256": "ce5b09ab636e91bdea78dfe6dc4d558e44f144b55b61bd4a7814e82bf03187d5",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-073-084.jpg"
+  },
+  {
+    "number": 85,
+    "id": "waterfall",
+    "svg_sha256": "19ce2509c85c6e9d5f82b95bfe14d773119c6b86bb5d7759ab1ec98e14149ccc",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 86,
+    "id": "bullet",
+    "svg_sha256": "bbd5a39dc4ae9f07657b917ef798e25de4dd8c414098c633b02c0939fc723866",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 87,
+    "id": "dumbbell",
+    "svg_sha256": "50dfc97528fbed72fef71388c7485a598e24afc083bb7cad875c0831757479ed",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 88,
+    "id": "lollipop",
+    "svg_sha256": "4165f398afdda0bca5d8a943a67b6f6d51fd463e9a631159657c24e71e6d5310",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 89,
+    "id": "percentBars",
+    "svg_sha256": "ee85411e50201a8b8641bce01f6be8b031cbdc3a338ae26876ac37eefbf2453c",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 90,
+    "id": "stackedBars",
+    "svg_sha256": "807abc5b86e994e9f3b808d7b03db35b97682700939db560663546afe4bd7d55",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 91,
+    "id": "groupedBars",
+    "svg_sha256": "b83083bee135890ef4c4bc9d9bdc846cdaaaa170f9b0d91c739a73dfbac15846",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 92,
+    "id": "bars",
+    "svg_sha256": "aaa51b47a4c2d84c089b3a32fd791d885243234d2ade117fb6d90d2b8b6b149f",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 93,
+    "id": "bump",
+    "svg_sha256": "6558282b7e14616ee33c1a53030a0223a519dad6f20c98519cbf05344157583e",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 94,
+    "id": "slope",
+    "svg_sha256": "3f2ee484ceac4b183276b1ea6e70dfb851f25c690149a80132b2d3161779705b",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 95,
+    "id": "spark",
+    "svg_sha256": "e6c0d7fdc8e17648f32f12bae164f2ff4a76f43f3238d4bdcb9c0b590f0bde06",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 96,
+    "id": "candlestick",
+    "svg_sha256": "6bc8d6362f8407825e8be96c2f1a3800ab6b18a94f0fa625bb0e92eb019bfb93",
+    "csv_sha256": "5ae244bcdfefb02cbc7a13ac8360adccc391bfe27fc3bccf8e93f615176e19b3",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-085-096.jpg"
+  },
+  {
+    "number": 97,
+    "id": "step",
+    "svg_sha256": "6076240d4b2ef230546302e759fa6878f57b5088268edfe4e2ff92a5045307ce",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 98,
+    "id": "stackedArea",
+    "svg_sha256": "328d5e7753bda80542934f415e9134765d0f4cbb090c25def476c38a6ff44a68",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 99,
+    "id": "area",
+    "svg_sha256": "5ffe08ab7d3a3443d41f03c0a043f19aa17bad1303e02c7f65b12c26d9bfddc7",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 100,
+    "id": "line",
+    "svg_sha256": "6427cf63386154ba10cd4e2cde84d7231714215fabe07998dc1ed07670a6dc99",
+    "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 101,
+    "id": "rangebar",
+    "svg_sha256": "f1eb45d906bad346a44a2418042f75410e58befce408e9d2b3a77375f3a86199",
+    "csv_sha256": "fe86db8d28854ae7a65e950c796b85461006788946c20f40c4195913cc5c5673",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 102,
+    "id": "populationpyramid",
+    "svg_sha256": "54e74fd43a2c76c81a3f28d56e821c17f544f9d161b2ab4f49a893610548d73d",
+    "csv_sha256": "fa52861c3b1f747c8426d7d5294be518609fe9607569736512e2caac2b098131",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 103,
+    "id": "marimekko",
+    "svg_sha256": "8db0aceca70334b5783586198bb3077af31c10798f18a48526ac1fc9b4e5aa78",
+    "csv_sha256": "adf116698610ce65cb543f4588f2152e97158ec80d3a54524d6f70de5789f479",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 104,
+    "id": "upset",
+    "svg_sha256": "723496b4199ba978fae37d5f9e507513055b972459534edf0718315a5a662299",
+    "csv_sha256": "6ef6173959805337f69fde85b1a16dc397813471b2c35256027a215b0f2a3187",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 105,
+    "id": "connectedscatter",
+    "svg_sha256": "66590b0bce186d0575dcd9eedf73e64459749b1bde4c1b88c1da4a7f582f9aea",
+    "csv_sha256": "0bc5dc1d3b06c020c70ca7621469f79d09c568c05d1d76495dc3d2e80b1d4793",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 106,
+    "id": "windrose",
+    "svg_sha256": "510466b3a74bf2398f740f53953e84776b8737bd45f5d1aef38c7735796f3bea",
+    "csv_sha256": "980204ec511639bebc3579b1388d059f538afa20d5d37f9f485c0389e97a4b94",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 107,
+    "id": "taylor",
+    "svg_sha256": "d92e2d8eb52812647ff84527d02e9728eb63d26d2e4d006cdcf2eff83cb4ecab",
+    "csv_sha256": "49407e1b65c39291aede75dc08a40a7b7013fc739ef2306210cbbb9a3f82e9ae",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 108,
+    "id": "targetdiagram",
+    "svg_sha256": "91874b45bffaf42fabf86447ad59d4cf2a365fac8ec53f8df32f596178607360",
+    "csv_sha256": "7d66296e2ca970400142fa8e7579d9323d7e6a232f8e90352d74dd149883d7ee",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-097-108.jpg"
+  },
+  {
+    "number": 109,
+    "id": "optionpayoff",
+    "svg_sha256": "1fba59194b3cf92533473372132733ebb909d671ebbf4a31304891a0a060d2f1",
+    "csv_sha256": "61b4106bceb1e13fc67c26710d3f80db39556593eaadb7e232237686447a71ed",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 110,
+    "id": "yieldcurve",
+    "svg_sha256": "ecf08d1d921b8d1e5e3860906f08c295a5d3b497db93dfcc1ced5acf861a4880",
+    "csv_sha256": "4d716318982953b265e2dc987cca8c665fd23457c2b9b83fb0334aab1fbb785e",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 111,
+    "id": "volatilitysmile",
+    "svg_sha256": "2a950f047af25b23577d8fe1dcc2fd78572970764658969c4be20c14e978124b",
+    "csv_sha256": "edb85d578fb06d5be52b65f07e8dead4974110a7f86f31bb2d26ec12436a4d16",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 112,
+    "id": "breakeven",
+    "svg_sha256": "713887f8ce091ee1ad07fc428eca3351e43947d09b62a7a440969d7c1f25d427",
+    "csv_sha256": "f776d00516d65f6c00c0ccae9f0ac4d1b3454772042375b01e2b71a741819742",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 113,
+    "id": "earnedvalue",
+    "svg_sha256": "a4d5f9d81df39abf0aa787c7f28085c23dad85edbb9fa13b6736aa2e87e0add7",
+    "csv_sha256": "0d2a345ed13db6ca1fbc7b9cd1dd2bc99bf88e4ae63d4837cbd38d66f5426c18",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 114,
+    "id": "pchart",
+    "svg_sha256": "4e0a42b31ce0039bf70b0a778efebeeb45c7a1aa5ae5e8ca8052515672b5e3c3",
+    "csv_sha256": "d9b9fa2878b6dc667e57cbadae82a9ae5062932e023e6342bda89194a3c86e32",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 115,
+    "id": "cchart",
+    "svg_sha256": "6b4fd2fcc550a202d866f90c7c61bec073ee7d882d96b96c5ba37f80abee0674",
+    "csv_sha256": "a02ea5c462a1f2e26d2f06ecbb7c0ed8b5c4dd5aafa60ab661eb8c12ff3f3c24",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 116,
+    "id": "uchart",
+    "svg_sha256": "bb45ab126e2c7820bbabfe3e3d10ace9109cd320bf5f2bafe72598db4ef2a489",
+    "csv_sha256": "5c44c0e7badf0a5e7d167f66c6e1db2fad71f6a3bf71ce2be0e8a070ffefdc18",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 117,
+    "id": "movingrange",
+    "svg_sha256": "2ae38b8fa1bd43b232d32a0b25b448068251b645a9239522c80983ac8c14b0df",
+    "csv_sha256": "09f4ad861ec9dcdd848eb745bb1398b213b210df6e3dd9d4aa22dd5d1ccf1391",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 118,
+    "id": "proportionfunnel",
+    "svg_sha256": "b862f24f25da175b11329bb7b67ce4d572fdce4dc7d9b35b842e659608d77218",
+    "csv_sha256": "a1f085968ab2af979490e5875691d675675afb28a2666ed5e1bd817a8ecf413c",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 119,
+    "id": "hovmoller",
+    "svg_sha256": "cb964f91fabedd8ce398b7956e80edfbed42aa71572d2059aa77eb1bcee6652f",
+    "csv_sha256": "34a3637e6ea4bf2550712efdb0653f92e6590fda43e85ccf7ad2c2c3a7551ca5",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  },
+  {
+    "number": 120,
+    "id": "renko",
+    "svg_sha256": "a060054cd249d9cf046ea8fccf2cf7b0ce09fd3a5e0dba14b3300cea94b14bbe",
+    "csv_sha256": "8b8fde012795f607600e393834ffcd861639018d2c15e39669e8767f6f5db78e",
+    "raster_size": [
+      920,
+      550
+    ],
+    "nonblank_raster": true,
+    "contact_sheet": "sheet-109-120.jpg"
+  }
+]

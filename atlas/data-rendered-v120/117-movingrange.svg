@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Moving range chart</text>
+<text x="12" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="start">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<text x="100.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">2</text>
+<text x="93.0" y="479.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="291.25" y1="62.0" x2="291.25" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="371.75" x2="865.0" y2="371.75" stroke="#252525" stroke-width="1"/>
+<text x="291.25" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3.25</text>
+<text x="93.0" y="375.75" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.7079</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#252525" stroke-width="1"/>
+<text x="482.5" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">4.5</text>
+<text x="93.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">1.416</text>
+<line x1="673.75" y1="62.0" x2="673.75" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="165.25" x2="865.0" y2="165.25" stroke="#252525" stroke-width="1"/>
+<text x="673.75" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">5.75</text>
+<text x="93.0" y="169.25" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">2.124</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">7</text>
+<text x="93.0" y="66.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">2.831</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="482.5" y="512.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">sequence</text>
+<text x="100.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="start">Moving range</text>
+<line x1="100.0" y1="62.0" x2="253.0" y2="62.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="253.0" y1="62.0" x2="406.0" y2="62.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="406.0" y1="62.0" x2="559.0" y2="62.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="559.0" y1="62.0" x2="712.0" y2="62.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="712.0" y1="62.0" x2="865.0" y2="62.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="253.0" y2="475.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="253.0" y1="475.0" x2="406.0" y2="475.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="406.0" y1="475.0" x2="559.0" y2="475.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="559.0" y1="475.0" x2="712.0" y2="475.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="712.0" y1="475.0" x2="865.0" y2="475.0" stroke="#ff4545" stroke-width="1"/>
+<line x1="100.0" y1="348.58432812978265" x2="865.0" y2="348.58432812978265" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="416.6543052906689" x2="253.0" y2="387.48145793600344" stroke="#39ff14" stroke-width="2"/>
+<line x1="253.0" y1="387.48145793600344" x2="406.0" y2="299.9629158720069" stroke="#39ff14" stroke-width="2"/>
+<line x1="406.0" y1="299.9629158720069" x2="559.0" y2="358.30861058133775" stroke="#39ff14" stroke-width="2"/>
+<line x1="559.0" y1="358.30861058133775" x2="712.0" y2="212.44437380801008" stroke="#39ff14" stroke-width="2"/>
+<line x1="712.0" y1="212.44437380801008" x2="865.0" y2="416.6543052906689" stroke="#39ff14" stroke-width="2"/>
+<circle cx="100.0" cy="416.6543052906689" r="3" fill="#39ff14"/>
+<circle cx="253.0" cy="387.48145793600344" r="3" fill="#39ff14"/>
+<circle cx="406.0" cy="299.9629158720069" r="3" fill="#39ff14"/>
+<circle cx="559.0" cy="358.30861058133775" r="3" fill="#39ff14"/>
+<circle cx="712.0" cy="212.44437380801008" r="3" fill="#39ff14"/>
+<circle cx="865.0" cy="416.6543052906689" r="3" fill="#39ff14"/>
+<text x="865.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="end">Center 0.8667; red: control limits</text>
+</svg>

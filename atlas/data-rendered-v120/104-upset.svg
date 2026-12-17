@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">UpSet plot</text>
+<text x="12" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="start">bitcoinversus.tech</text>
+<rect x="125.5" y="77.0" width="76.5" height="216.28000000000003" fill="#39ff14"/>
+<text x="163.75" y="71.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">18</text>
+<text x="92.0" y="327.5666666666667" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">A</text>
+<circle cx="163.75" cy="323.5666666666667" r="4" fill="#39ff14"/>
+<text x="92.0" y="388.14" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">B</text>
+<circle cx="163.75" cy="384.14" r="4" fill="#39ff14"/>
+<text x="92.0" y="448.71333333333337" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">C</text>
+<circle cx="163.75" cy="444.71333333333337" r="4" fill="#444444"/>
+<line x1="163.75" y1="323.5666666666667" x2="163.75" y2="384.14" stroke="#39ff14" stroke-width="2"/>
+<rect x="253.0" y="149.09333333333333" width="76.5" height="144.1866666666667" fill="#39ff14"/>
+<text x="291.25" y="143.09333333333333" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">12</text>
+<circle cx="291.25" cy="323.5666666666667" r="4" fill="#39ff14"/>
+<circle cx="291.25" cy="384.14" r="4" fill="#444444"/>
+<circle cx="291.25" cy="444.71333333333337" r="4" fill="#444444"/>
+<rect x="380.5" y="185.14000000000001" width="76.5" height="108.14000000000001" fill="#39ff14"/>
+<text x="418.75" y="179.14000000000001" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">9</text>
+<circle cx="418.75" cy="323.5666666666667" r="4" fill="#444444"/>
+<circle cx="418.75" cy="384.14" r="4" fill="#39ff14"/>
+<circle cx="418.75" cy="444.71333333333337" r="4" fill="#39ff14"/>
+<line x1="418.75" y1="384.14" x2="418.75" y2="444.71333333333337" stroke="#39ff14" stroke-width="2"/>
+<rect x="508.0" y="197.15555555555557" width="76.5" height="96.12444444444446" fill="#39ff14"/>
+<text x="546.25" y="191.15555555555557" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">8</text>
+<circle cx="546.25" cy="323.5666666666667" r="4" fill="#444444"/>
+<circle cx="546.25" cy="384.14" r="4" fill="#39ff14"/>
+<circle cx="546.25" cy="444.71333333333337" r="4" fill="#444444"/>
+<rect x="635.5" y="221.18666666666667" width="76.5" height="72.09333333333335" fill="#39ff14"/>
+<text x="673.75" y="215.18666666666667" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">6</text>
+<circle cx="673.75" cy="323.5666666666667" r="4" fill="#39ff14"/>
+<circle cx="673.75" cy="384.14" r="4" fill="#444444"/>
+<circle cx="673.75" cy="444.71333333333337" r="4" fill="#39ff14"/>
+<line x1="673.75" y1="323.5666666666667" x2="673.75" y2="444.71333333333337" stroke="#39ff14" stroke-width="2"/>
+<rect x="763.0" y="245.2177777777778" width="76.5" height="48.06222222222223" fill="#39ff14"/>
+<text x="801.25" y="239.2177777777778" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">4</text>
+<circle cx="801.25" cy="323.5666666666667" r="4" fill="#39ff14"/>
+<circle cx="801.25" cy="384.14" r="4" fill="#39ff14"/>
+<circle cx="801.25" cy="444.71333333333337" r="4" fill="#39ff14"/>
+<line x1="801.25" y1="323.5666666666667" x2="801.25" y2="444.71333333333337" stroke="#39ff14" stroke-width="2"/>
+<line x1="100.0" y1="293.28000000000003" x2="865.0" y2="293.28000000000003" stroke="#aaaaaa" stroke-width="1"/>
+<text x="865.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="end">Exact intersection counts</text>
+</svg>

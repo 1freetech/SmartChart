@@ -1,0 +1,7 @@
+sets,count
+A,12
+B,8
+A|B,18
+A|C,6
+B|C,9
+A|B|C,4

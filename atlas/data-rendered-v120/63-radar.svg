@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Radar — A</text>
+<polygon points="476.0,218.05 514.95,257.0 476.0,295.95 437.05,257.0" fill="#e2e8f0"/>
+<polygon points="476.0,179.1 553.9,257.0 476.0,334.9 398.1,257.0" fill="#e2e8f0"/>
+<polygon points="476.0,140.14999999999998 592.85,257.0 476.0,373.85 359.15,257.0" fill="#e2e8f0"/>
+<polygon points="476.0,101.19999999999999 631.8,257.0 476.0,412.8 320.2,257.00000000000006" fill="#e2e8f0"/>
+<polygon points="476.0,225.84 538.32,257.0 476.0,350.48 351.36,257.0" fill="#93c5fd"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Category</text>
+</svg>

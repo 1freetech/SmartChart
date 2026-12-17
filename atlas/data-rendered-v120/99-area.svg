@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#ffffff"/>
+<text x="460.0" y="21" fill="#1f2937" font-family="sans-serif" font-size="16" text-anchor="middle">Area: Value</text>
+<line x1="85" y1="45" x2="85" y2="456" stroke="#334155" stroke-width="1"/>
+<line x1="85" y1="456" x2="875" y2="456" stroke="#334155" stroke-width="1"/>
+<line x1="85" y1="456.0" x2="875" y2="456.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="460.0" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="85" y1="353.25" x2="875" y2="353.25" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="357.25" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">2.75</text>
+<line x1="85" y1="250.5" x2="875" y2="250.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="254.5" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">5.5</text>
+<line x1="85" y1="147.75" x2="875" y2="147.75" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="151.75" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">8.25</text>
+<line x1="85" y1="45.0" x2="875" y2="45.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="75" y="49.0" fill="#475569" font-family="sans-serif" font-size="10" text-anchor="end">11</text>
+<polygon points="124.5,456.0 124.5,381.27272727272725 203.5,306.5454545454545 282.5,343.90909090909093 361.5,269.1818181818182 440.5,231.81818181818184 519.5,194.45454545454544 598.5,157.09090909090907 677.5,119.72727272727269 756.5,82.36363636363637 835.5,45.0 835.5,456.0" fill="#dbeafe"/>
+<line x1="124.5" y1="381.27272727272725" x2="203.5" y2="306.5454545454545" stroke="#2563eb" stroke-width="2"/>
+<line x1="203.5" y1="306.5454545454545" x2="282.5" y2="343.90909090909093" stroke="#2563eb" stroke-width="2"/>
+<line x1="282.5" y1="343.90909090909093" x2="361.5" y2="269.1818181818182" stroke="#2563eb" stroke-width="2"/>
+<line x1="361.5" y1="269.1818181818182" x2="440.5" y2="231.81818181818184" stroke="#2563eb" stroke-width="2"/>
+<line x1="440.5" y1="231.81818181818184" x2="519.5" y2="194.45454545454544" stroke="#2563eb" stroke-width="2"/>
+<line x1="519.5" y1="194.45454545454544" x2="598.5" y2="157.09090909090907" stroke="#2563eb" stroke-width="2"/>
+<line x1="598.5" y1="157.09090909090907" x2="677.5" y2="119.72727272727269" stroke="#2563eb" stroke-width="2"/>
+<line x1="677.5" y1="119.72727272727269" x2="756.5" y2="82.36363636363637" stroke="#2563eb" stroke-width="2"/>
+<line x1="756.5" y1="82.36363636363637" x2="835.5" y2="45.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="124.5" cy="381.27272727272725" r="3" fill="#f97316"/>
+<circle cx="203.5" cy="306.5454545454545" r="3" fill="#f97316"/>
+<circle cx="282.5" cy="343.90909090909093" r="3" fill="#f97316"/>
+<circle cx="361.5" cy="269.1818181818182" r="3" fill="#f97316"/>
+<circle cx="440.5" cy="231.81818181818184" r="3" fill="#f97316"/>
+<circle cx="519.5" cy="194.45454545454544" r="3" fill="#f97316"/>
+<circle cx="598.5" cy="157.09090909090907" r="3" fill="#f97316"/>
+<circle cx="677.5" cy="119.72727272727269" r="3" fill="#f97316"/>
+<circle cx="756.5" cy="82.36363636363637" r="3" fill="#f97316"/>
+<circle cx="835.5" cy="45.0" r="3" fill="#f97316"/>
+<text x="124.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">A</text>
+<text x="203.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">B</text>
+<text x="282.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">C</text>
+<text x="361.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">D</text>
+<text x="440.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">E</text>
+<text x="519.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">F</text>
+<text x="598.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">G</text>
+<text x="677.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">H</text>
+<text x="756.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">I</text>
+<text x="835.5" y="478" fill="#475569" font-family="sans-serif" font-size="9" text-anchor="middle">J</text>
+<text x="480.0" y="519" fill="#334155" font-family="sans-serif" font-size="12" text-anchor="middle">Label</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Autocorrelation plot</text>
+<text x="910" y="540" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<text x="88.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0</text>
+<text x="82.0" y="482.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-1</text>
+<line x1="282.25" y1="60.0" x2="282.25" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="373.5" x2="865.0" y2="373.5" stroke="#252525" stroke-width="1"/>
+<text x="282.25" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1.5</text>
+<text x="82.0" y="377.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.5</text>
+<line x1="476.5" y1="60.0" x2="476.5" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="269.0" x2="865.0" y2="269.0" stroke="#252525" stroke-width="1"/>
+<text x="476.5" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3</text>
+<text x="82.0" y="273.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="670.75" y1="60.0" x2="670.75" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="164.5" x2="865.0" y2="164.5" stroke="#252525" stroke-width="1"/>
+<text x="670.75" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">4.5</text>
+<text x="82.0" y="168.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.5</text>
+<line x1="865.0" y1="60.0" x2="865.0" y2="478.0" stroke="#252525" stroke-width="1"/>
+<line x1="88.0" y1="60.0" x2="865.0" y2="60.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">6</text>
+<text x="82.0" y="64.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">1</text>
+<line x1="88.0" y1="60.0" x2="88.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="88.0" y1="478.0" x2="865.0" y2="478.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="476.5" y="513.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="middle">lag</text>
+<text x="88.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="start">correlation</text>
+<line x1="88.0" y1="269.0" x2="865.0" y2="269.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="88.0" y1="269.0" x2="88.0" y2="60.0" stroke="#39ff14" stroke-width="2"/>
+<circle cx="88.0" cy="60.0" r="3" fill="#39ff14"/>
+<line x1="217.5" y1="269.0" x2="217.5" y2="232.92261904761904" stroke="#39ff14" stroke-width="2"/>
+<circle cx="217.5" cy="232.92261904761904" r="3" fill="#39ff14"/>
+<line x1="347.0" y1="269.0" x2="347.0" y2="251.58333333333334" stroke="#39ff14" stroke-width="2"/>
+<circle cx="347.0" cy="251.58333333333334" r="3" fill="#39ff14"/>
+<line x1="476.5" y1="269.0" x2="476.5" y2="262.7797619047619" stroke="#39ff14" stroke-width="2"/>
+<circle cx="476.5" cy="262.7797619047619" r="3" fill="#39ff14"/>
+<line x1="606.0" y1="269.0" x2="606.0" y2="298.85714285714283" stroke="#39ff14" stroke-width="2"/>
+<circle cx="606.0" cy="298.85714285714283" r="3" fill="#39ff14"/>
+<line x1="735.5" y1="269.0" x2="735.5" y2="305.07738095238096" stroke="#39ff14" stroke-width="2"/>
+<circle cx="735.5" cy="305.07738095238096" r="3" fill="#39ff14"/>
+<line x1="865.0" y1="269.0" x2="865.0" y2="341.1547619047619" stroke="#39ff14" stroke-width="2"/>
+<circle cx="865.0" cy="341.1547619047619" r="3" fill="#39ff14"/>
+</svg>

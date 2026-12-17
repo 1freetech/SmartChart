@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">SHAP beeswarm plot</text>
+<text x="910" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<text x="100.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">-1.04</text>
+<text x="93.0" y="479.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="291.25" y1="62.0" x2="291.25" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="371.75" x2="865.0" y2="371.75" stroke="#252525" stroke-width="1"/>
+<text x="291.25" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">-0.52</text>
+<text x="93.0" y="375.75" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.75</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#252525" stroke-width="1"/>
+<text x="482.5" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0</text>
+<text x="93.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">1.5</text>
+<line x1="673.75" y1="62.0" x2="673.75" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="165.25" x2="865.0" y2="165.25" stroke="#252525" stroke-width="1"/>
+<text x="673.75" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.52</text>
+<text x="93.0" y="169.25" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">2.25</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1.04</text>
+<text x="93.0" y="66.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">3</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="482.5" y="512.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">SHAP contribution</text>
+<text x="100.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="start">Feature</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="92.0" y="134.83333333333331" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">Frequency</text>
+<circle cx="100.0" cy="130.83333333333331" r="3" fill="#3778ff"/>
+<circle cx="195.625" cy="130.83333333333331" r="3" fill="#5071e8"/>
+<circle cx="291.25" cy="130.83333333333331" r="3" fill="#696bd2"/>
+<circle cx="386.875" cy="130.83333333333331" r="3" fill="#8265bb"/>
+<circle cx="482.5" cy="130.83333333333331" r="3" fill="#9b5fa5"/>
+<circle cx="578.125" cy="130.83333333333331" r="3" fill="#b4588e"/>
+<circle cx="673.75" cy="130.83333333333331" r="3" fill="#cd5278"/>
+<circle cx="769.375" cy="130.83333333333331" r="3" fill="#e64c61"/>
+<circle cx="865.0" cy="130.83333333333331" r="3" fill="#ff464b"/>
+<text x="92.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">Temperature</text>
+<circle cx="247.1153846153846" cy="268.5" r="3" fill="#3778ff"/>
+<circle cx="305.96153846153845" cy="268.5" r="3" fill="#5071e8"/>
+<circle cx="364.80769230769226" cy="268.5" r="3" fill="#696bd2"/>
+<circle cx="423.6538461538462" cy="268.5" r="3" fill="#8265bb"/>
+<circle cx="482.5" cy="268.5" r="3" fill="#9b5fa5"/>
+<circle cx="541.3461538461538" cy="268.5" r="3" fill="#b4588e"/>
+<circle cx="600.1923076923077" cy="268.5" r="3" fill="#cd5278"/>
+<circle cx="659.0384615384615" cy="268.5" r="3" fill="#e64c61"/>
+<circle cx="717.8846153846154" cy="268.5" r="3" fill="#ff464b"/>
+<text x="92.0" y="410.16666666666663" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="end">Voltage</text>
+<circle cx="350.09615384615387" cy="406.16666666666663" r="3" fill="#3778ff"/>
+<circle cx="383.1971153846154" cy="406.16666666666663" r="3" fill="#5071e8"/>
+<circle cx="416.29807692307696" cy="406.16666666666663" r="3" fill="#696bd2"/>
+<circle cx="449.39903846153845" cy="406.16666666666663" r="3" fill="#8265bb"/>
+<circle cx="482.5" cy="406.16666666666663" r="3" fill="#9b5fa5"/>
+<circle cx="515.6009615384615" cy="406.16666666666663" r="3" fill="#b4588e"/>
+<circle cx="548.7019230769231" cy="406.16666666666663" r="3" fill="#cd5278"/>
+<circle cx="581.8028846153846" cy="406.16666666666663" r="3" fill="#e64c61"/>
+<circle cx="614.9038461538462" cy="406.16666666666663" r="3" fill="#ff464b"/>
+<text x="865.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="end">Blue: lower feature value; red: higher (per feature)</text>
+</svg>

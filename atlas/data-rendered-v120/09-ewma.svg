@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">EWMA control chart</text>
+<text x="910" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="end">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<text x="100.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">1</text>
+<text x="93.0" y="479.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">9.006</text>
+<line x1="291.25" y1="62.0" x2="291.25" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="371.75000000000006" x2="865.0" y2="371.75000000000006" stroke="#252525" stroke-width="1"/>
+<text x="291.25" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">3.25</text>
+<text x="93.0" y="375.75000000000006" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">9.581</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="268.49999999999983" x2="865.0" y2="268.49999999999983" stroke="#252525" stroke-width="1"/>
+<text x="482.5" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">5.5</text>
+<text x="93.0" y="272.49999999999983" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">10.16</text>
+<line x1="673.75" y1="62.0" x2="673.75" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="165.24999999999994" x2="865.0" y2="165.24999999999994" stroke="#252525" stroke-width="1"/>
+<text x="673.75" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">7.75</text>
+<text x="93.0" y="169.24999999999994" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">10.73</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">10</text>
+<text x="93.0" y="66.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">11.31</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="482.5" y="512.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">Sample</text>
+<text x="100.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="start">EWMA</text>
+<line x1="100.0" y1="296.53736648333506" x2="185.0" y2="307.307389436431" stroke="#39ff14" stroke-width="2"/>
+<line x1="185.0" y1="307.307389436431" x2="270.0" y2="287.20334659065213" stroke="#39ff14" stroke-width="2"/>
+<line x1="270.0" y1="287.20334659065213" x2="355.0" y2="285.4801429181566" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="285.4801429181566" x2="440.0" y2="251.79151112087249" stroke="#39ff14" stroke-width="2"/>
+<line x1="440.0" y1="251.79151112087249" x2="525.0" y2="210.4805750789178" stroke="#39ff14" stroke-width="2"/>
+<line x1="525.0" y1="210.4805750789178" x2="610.0" y2="170.25181094329014" stroke="#39ff14" stroke-width="2"/>
+<line x1="610.0" y1="170.25181094329014" x2="695.0" y2="130.88878433272373" stroke="#39ff14" stroke-width="2"/>
+<line x1="695.0" y1="130.88878433272373" x2="780.0" y2="88.628340091175" stroke="#39ff14" stroke-width="2"/>
+<line x1="780.0" y1="88.628340091175" x2="865.0" y2="62.0" stroke="#39ff14" stroke-width="2"/>
+<line x1="100.0" y1="404.23759601429333" x2="185.0" y2="434.4609565006873" stroke="#ff4545" stroke-width="2"/>
+<line x1="185.0" y1="434.4609565006873" x2="270.0" y2="450.72558301857123" stroke="#ff4545" stroke-width="2"/>
+<line x1="270.0" y1="450.72558301857123" x2="355.0" y2="460.2893232861283" stroke="#ff4545" stroke-width="2"/>
+<line x1="355.0" y1="460.2893232861283" x2="440.0" y2="466.12731190857903" stroke="#ff4545" stroke-width="2"/>
+<line x1="440.0" y1="466.12731190857903" x2="525.0" y2="469.76039953089764" stroke="#ff4545" stroke-width="2"/>
+<line x1="525.0" y1="469.76039953089764" x2="610.0" y2="472.046111892409" stroke="#ff4545" stroke-width="2"/>
+<line x1="610.0" y1="472.046111892409" x2="695.0" y2="473.4934742012209" stroke="#ff4545" stroke-width="2"/>
+<line x1="695.0" y1="473.4934742012209" x2="780.0" y2="474.4136055895352" stroke="#ff4545" stroke-width="2"/>
+<line x1="780.0" y1="474.4136055895352" x2="865.0" y2="475.0" stroke="#ff4545" stroke-width="2"/>
+<line x1="100.0" y1="188.8371369523768" x2="185.0" y2="158.61377646598288" stroke="#ff4545" stroke-width="2"/>
+<line x1="185.0" y1="158.61377646598288" x2="270.0" y2="142.34914994809895" stroke="#ff4545" stroke-width="2"/>
+<line x1="270.0" y1="142.34914994809895" x2="355.0" y2="132.78540968054187" stroke="#ff4545" stroke-width="2"/>
+<line x1="355.0" y1="132.78540968054187" x2="440.0" y2="126.94742105809115" stroke="#ff4545" stroke-width="2"/>
+<line x1="440.0" y1="126.94742105809115" x2="525.0" y2="123.31433343577254" stroke="#ff4545" stroke-width="2"/>
+<line x1="525.0" y1="123.31433343577254" x2="610.0" y2="121.0286210742612" stroke="#ff4545" stroke-width="2"/>
+<line x1="610.0" y1="121.0286210742612" x2="695.0" y2="119.58125876544926" stroke="#ff4545" stroke-width="2"/>
+<line x1="695.0" y1="119.58125876544926" x2="780.0" y2="118.6611273771349" stroke="#ff4545" stroke-width="2"/>
+<line x1="780.0" y1="118.6611273771349" x2="865.0" y2="118.07473296667013" stroke="#ff4545" stroke-width="2"/>
+<line x1="100.0" y1="296.53736648333506" x2="865.0" y2="296.53736648333506" stroke="#aaaaaa" stroke-width="1"/>
+<text x="865.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="10" text-anchor="end">Lambda=0.2; time-varying 3-sigma limits</text>
+</svg>

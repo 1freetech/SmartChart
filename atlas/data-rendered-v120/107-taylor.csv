@@ -1,0 +1,5 @@
+model,stddev,correlation
+A,1.2,0.85
+B,1.5,0.72
+C,0.9,0.96
+D,1.1,-0.3

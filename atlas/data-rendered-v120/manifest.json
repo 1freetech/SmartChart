@@ -1,0 +1,1082 @@
+[
+  {
+    "number": 1,
+    "legacy_number": 100,
+    "id": "dendrogram",
+    "name": "Dendrogram",
+    "image": "01-dendrogram.svg",
+    "data": "01-dendrogram.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 2,
+    "legacy_number": 99,
+    "id": "efficientfrontier",
+    "name": "Efficient frontier",
+    "image": "02-efficientfrontier.svg",
+    "data": "02-efficientfrontier.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 3,
+    "legacy_number": 98,
+    "id": "lorenz",
+    "name": "Lorenz curve",
+    "image": "03-lorenz.svg",
+    "data": "03-lorenz.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 4,
+    "legacy_number": 97,
+    "id": "pressureenthalpy",
+    "name": "Pressure\u2013enthalpy diagram",
+    "image": "04-pressureenthalpy.svg",
+    "data": "04-pressureenthalpy.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 5,
+    "legacy_number": 96,
+    "id": "moody",
+    "name": "Moody diagram",
+    "image": "05-moody.svg",
+    "data": "05-moody.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 6,
+    "legacy_number": 95,
+    "id": "psychrometric",
+    "name": "Psychrometric chart",
+    "image": "06-psychrometric.svg",
+    "data": "06-psychrometric.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 7,
+    "legacy_number": 94,
+    "id": "constellation",
+    "name": "Constellation diagram",
+    "image": "07-constellation.svg",
+    "data": "07-constellation.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 8,
+    "legacy_number": 93,
+    "id": "eye",
+    "name": "Eye diagram",
+    "image": "08-eye.svg",
+    "data": "08-eye.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 9,
+    "legacy_number": 92,
+    "id": "ewma",
+    "name": "EWMA control chart",
+    "image": "09-ewma.svg",
+    "data": "09-ewma.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 10,
+    "legacy_number": 91,
+    "id": "cusum",
+    "name": "CUSUM chart",
+    "image": "10-cusum.svg",
+    "data": "10-cusum.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 11,
+    "legacy_number": 90,
+    "id": "blandaltman",
+    "name": "Bland\u2013Altman plot",
+    "image": "11-blandaltman.svg",
+    "data": "11-blandaltman.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 12,
+    "legacy_number": 89,
+    "id": "hazard",
+    "name": "Hazard rate curve",
+    "image": "12-hazard.svg",
+    "data": "12-hazard.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 13,
+    "legacy_number": 88,
+    "id": "weibull",
+    "name": "Weibull probability plot",
+    "image": "13-weibull.svg",
+    "data": "13-weibull.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 14,
+    "legacy_number": 87,
+    "id": "kaplanmeier",
+    "name": "Kaplan\u2013Meier survival curve",
+    "image": "14-kaplanmeier.svg",
+    "data": "14-kaplanmeier.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 15,
+    "legacy_number": 86,
+    "id": "silhouette",
+    "name": "Silhouette plot",
+    "image": "15-silhouette.svg",
+    "data": "15-silhouette.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 16,
+    "legacy_number": 85,
+    "id": "shap",
+    "name": "SHAP beeswarm plot",
+    "image": "16-shap.svg",
+    "data": "16-shap.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 17,
+    "legacy_number": 84,
+    "id": "calibration",
+    "name": "Calibration curve",
+    "image": "17-calibration.svg",
+    "data": "17-calibration.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 18,
+    "legacy_number": 83,
+    "id": "confusion",
+    "name": "Confusion matrix",
+    "image": "18-confusion.svg",
+    "data": "18-confusion.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 19,
+    "legacy_number": 82,
+    "id": "precisionrecall",
+    "name": "Precision-recall curve",
+    "image": "19-precisionrecall.svg",
+    "data": "19-precisionrecall.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 20,
+    "legacy_number": 81,
+    "id": "roc",
+    "name": "ROC curve",
+    "image": "20-roc.svg",
+    "data": "20-roc.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 21,
+    "legacy_number": 80,
+    "id": "network",
+    "name": "Network graph",
+    "image": "21-network.svg",
+    "data": "21-network.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 22,
+    "legacy_number": 79,
+    "id": "paretofrontier",
+    "name": "Pareto frontier",
+    "image": "22-paretofrontier.svg",
+    "data": "22-paretofrontier.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 23,
+    "legacy_number": 78,
+    "id": "learning",
+    "name": "Learning curve",
+    "image": "23-learning.svg",
+    "data": "23-learning.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 24,
+    "legacy_number": 77,
+    "id": "loadduration",
+    "name": "Load duration curve",
+    "image": "24-loadduration.svg",
+    "data": "24-loadduration.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 25,
+    "legacy_number": 76,
+    "id": "orderbook",
+    "name": "Order-book depth chart",
+    "image": "25-orderbook.svg",
+    "data": "25-orderbook.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 26,
+    "legacy_number": 75,
+    "id": "drawdown",
+    "name": "Drawdown chart",
+    "image": "26-drawdown.svg",
+    "data": "26-drawdown.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 27,
+    "legacy_number": 74,
+    "id": "streamgraph",
+    "name": "Streamgraph",
+    "image": "27-streamgraph.svg",
+    "data": "27-streamgraph.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 28,
+    "legacy_number": 73,
+    "id": "horizon",
+    "name": "Horizon chart",
+    "image": "28-horizon.svg",
+    "data": "28-horizon.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 29,
+    "legacy_number": 72,
+    "id": "fan",
+    "name": "Fan chart",
+    "image": "29-fan.svg",
+    "data": "29-fan.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 30,
+    "legacy_number": 71,
+    "id": "ohlc",
+    "name": "OHLC bar chart",
+    "image": "30-ohlc.svg",
+    "data": "30-ohlc.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 31,
+    "legacy_number": 70,
+    "id": "icicle",
+    "name": "Icicle chart",
+    "image": "31-icicle.svg",
+    "data": "31-icicle.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 32,
+    "legacy_number": 69,
+    "id": "polar",
+    "name": "Polar plot",
+    "image": "32-polar.svg",
+    "data": "32-polar.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 33,
+    "legacy_number": 68,
+    "id": "carpet",
+    "name": "Carpet plot",
+    "image": "33-carpet.svg",
+    "data": "33-carpet.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 34,
+    "legacy_number": 67,
+    "id": "scattermatrix",
+    "name": "Scatterplot matrix",
+    "image": "34-scattermatrix.svg",
+    "data": "34-scattermatrix.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 35,
+    "legacy_number": 66,
+    "id": "parallel",
+    "name": "Parallel coordinates",
+    "image": "35-parallel.svg",
+    "data": "35-parallel.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 36,
+    "legacy_number": 65,
+    "id": "ternary",
+    "name": "Ternary plot",
+    "image": "36-ternary.svg",
+    "data": "36-ternary.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 37,
+    "legacy_number": 64,
+    "id": "isosurface",
+    "name": "Isosurface plot",
+    "image": "37-isosurface.svg",
+    "data": "37-isosurface.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 38,
+    "legacy_number": 63,
+    "id": "mesh3d",
+    "name": "3D mesh plot",
+    "image": "38-mesh3d.svg",
+    "data": "38-mesh3d.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 39,
+    "legacy_number": 62,
+    "id": "surface3d",
+    "name": "3D surface plot",
+    "image": "39-surface3d.svg",
+    "data": "39-surface3d.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 40,
+    "legacy_number": 61,
+    "id": "scatter3d",
+    "name": "3D scatter plot",
+    "image": "40-scatter3d.svg",
+    "data": "40-scatter3d.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 41,
+    "legacy_number": 60,
+    "id": "contour",
+    "name": "Contour plot",
+    "image": "41-contour.svg",
+    "data": "41-contour.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 42,
+    "legacy_number": 59,
+    "id": "streamline",
+    "name": "Streamline plot",
+    "image": "42-streamline.svg",
+    "data": "42-streamline.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 43,
+    "legacy_number": 58,
+    "id": "quiver",
+    "name": "Quiver plot",
+    "image": "43-quiver.svg",
+    "data": "43-quiver.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 44,
+    "legacy_number": 57,
+    "id": "psd",
+    "name": "Power spectral density",
+    "image": "44-psd.svg",
+    "data": "44-psd.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 45,
+    "legacy_number": 56,
+    "id": "spectrogram",
+    "name": "Spectrogram",
+    "image": "45-spectrogram.svg",
+    "data": "45-spectrogram.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 46,
+    "legacy_number": 55,
+    "id": "rootlocus",
+    "name": "Root locus plot",
+    "image": "46-rootlocus.svg",
+    "data": "46-rootlocus.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 47,
+    "legacy_number": 54,
+    "id": "nichols",
+    "name": "Nichols chart",
+    "image": "47-nichols.svg",
+    "data": "47-nichols.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 48,
+    "legacy_number": 53,
+    "id": "smith",
+    "name": "Smith chart",
+    "image": "48-smith.svg",
+    "data": "48-smith.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 49,
+    "legacy_number": 52,
+    "id": "nyquist",
+    "name": "Nyquist plot",
+    "image": "49-nyquist.svg",
+    "data": "49-nyquist.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 50,
+    "legacy_number": 51,
+    "id": "bode",
+    "name": "Bode plot",
+    "image": "50-bode.svg",
+    "data": "50-bode.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 51,
+    "legacy_number": 50,
+    "id": "lag",
+    "name": "Lag plot",
+    "image": "51-lag.svg",
+    "data": "51-lag.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 52,
+    "legacy_number": 49,
+    "id": "pacf",
+    "name": "Partial autocorrelation plot",
+    "image": "52-pacf.svg",
+    "data": "52-pacf.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 53,
+    "legacy_number": 48,
+    "id": "acf",
+    "name": "Autocorrelation plot",
+    "image": "53-acf.svg",
+    "data": "53-acf.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 54,
+    "legacy_number": 47,
+    "id": "residual",
+    "name": "Residual plot",
+    "image": "54-residual.svg",
+    "data": "54-residual.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 55,
+    "legacy_number": 46,
+    "id": "errorbar",
+    "name": "Error-bar plot",
+    "image": "55-errorbar.svg",
+    "data": "55-errorbar.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 56,
+    "legacy_number": 45,
+    "id": "forest",
+    "name": "Forest plot",
+    "image": "56-forest.svg",
+    "data": "56-forest.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 57,
+    "legacy_number": 44,
+    "id": "ecdf",
+    "name": "ECDF plot",
+    "image": "57-ecdf.svg",
+    "data": "57-ecdf.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 58,
+    "legacy_number": 43,
+    "id": "pp",
+    "name": "P\u2013P plot",
+    "image": "58-pp.svg",
+    "data": "58-pp.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 59,
+    "legacy_number": 42,
+    "id": "qq",
+    "name": "Q\u2013Q plot",
+    "image": "59-qq.svg",
+    "data": "59-qq.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 60,
+    "legacy_number": 41,
+    "id": "ridgeline",
+    "name": "Ridgeline plot",
+    "image": "60-ridgeline.svg",
+    "data": "60-ridgeline.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 61,
+    "legacy_number": 40,
+    "id": "symbolMap",
+    "name": "Proportional-symbol map",
+    "image": "61-symbolMap.svg",
+    "data": "61-symbolMap.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 62,
+    "legacy_number": 39,
+    "id": "choropleth",
+    "name": "Choropleth map",
+    "image": "62-choropleth.svg",
+    "data": "62-choropleth.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 63,
+    "legacy_number": 38,
+    "id": "radar",
+    "name": "Radar",
+    "image": "63-radar.svg",
+    "data": "63-radar.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 64,
+    "legacy_number": 37,
+    "id": "gauge",
+    "name": "Gauge",
+    "image": "64-gauge.svg",
+    "data": "64-gauge.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 65,
+    "legacy_number": 36,
+    "id": "control",
+    "name": "Control chart",
+    "image": "65-control.svg",
+    "data": "65-control.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 66,
+    "legacy_number": 35,
+    "id": "calendar",
+    "name": "Calendar heatmap",
+    "image": "66-calendar.svg",
+    "data": "66-calendar.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 67,
+    "legacy_number": 34,
+    "id": "gantt",
+    "name": "Gantt",
+    "image": "67-gantt.svg",
+    "data": "67-gantt.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 68,
+    "legacy_number": 33,
+    "id": "funnel",
+    "name": "Funnel",
+    "image": "68-funnel.svg",
+    "data": "68-funnel.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 69,
+    "legacy_number": 32,
+    "id": "sankey",
+    "name": "Sankey",
+    "image": "69-sankey.svg",
+    "data": "69-sankey.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 70,
+    "legacy_number": 31,
+    "id": "sunburst",
+    "name": "Sunburst",
+    "image": "70-sunburst.svg",
+    "data": "70-sunburst.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 71,
+    "legacy_number": 30,
+    "id": "waffle",
+    "name": "Waffle",
+    "image": "71-waffle.svg",
+    "data": "71-waffle.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 72,
+    "legacy_number": 29,
+    "id": "treemap",
+    "name": "Treemap",
+    "image": "72-treemap.svg",
+    "data": "72-treemap.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 73,
+    "legacy_number": 28,
+    "id": "donut",
+    "name": "Donut",
+    "image": "73-donut.svg",
+    "data": "73-donut.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 74,
+    "legacy_number": 27,
+    "id": "hexbin",
+    "name": "Hexbin",
+    "image": "74-hexbin.svg",
+    "data": "74-hexbin.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 75,
+    "legacy_number": 26,
+    "id": "heatmap",
+    "name": "Heatmap",
+    "image": "75-heatmap.svg",
+    "data": "75-heatmap.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 76,
+    "legacy_number": 25,
+    "id": "bubble",
+    "name": "Bubble",
+    "image": "76-bubble.svg",
+    "data": "76-bubble.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 77,
+    "legacy_number": 24,
+    "id": "scatter",
+    "name": "Scatter",
+    "image": "77-scatter.svg",
+    "data": "77-scatter.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 78,
+    "legacy_number": 23,
+    "id": "density",
+    "name": "Density curve",
+    "image": "78-density.svg",
+    "data": "78-density.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 79,
+    "legacy_number": 22,
+    "id": "dot",
+    "name": "Dot plot",
+    "image": "79-dot.svg",
+    "data": "79-dot.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 80,
+    "legacy_number": 21,
+    "id": "violin",
+    "name": "Violin",
+    "image": "80-violin.svg",
+    "data": "80-violin.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 81,
+    "legacy_number": 20,
+    "id": "boxplot",
+    "name": "Box plot",
+    "image": "81-boxplot.svg",
+    "data": "81-boxplot.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 82,
+    "legacy_number": 19,
+    "id": "histogram",
+    "name": "Histogram",
+    "image": "82-histogram.svg",
+    "data": "82-histogram.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 83,
+    "legacy_number": 18,
+    "id": "tornado",
+    "name": "Tornado",
+    "image": "83-tornado.svg",
+    "data": "83-tornado.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 84,
+    "legacy_number": 17,
+    "id": "pareto",
+    "name": "Pareto",
+    "image": "84-pareto.svg",
+    "data": "84-pareto.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 85,
+    "legacy_number": 16,
+    "id": "waterfall",
+    "name": "Waterfall",
+    "image": "85-waterfall.svg",
+    "data": "85-waterfall.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 86,
+    "legacy_number": 15,
+    "id": "bullet",
+    "name": "Bullet",
+    "image": "86-bullet.svg",
+    "data": "86-bullet.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 87,
+    "legacy_number": 14,
+    "id": "dumbbell",
+    "name": "Dumbbell",
+    "image": "87-dumbbell.svg",
+    "data": "87-dumbbell.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 88,
+    "legacy_number": 13,
+    "id": "lollipop",
+    "name": "Lollipop",
+    "image": "88-lollipop.svg",
+    "data": "88-lollipop.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 89,
+    "legacy_number": 12,
+    "id": "percentBars",
+    "name": "100% stacked bars",
+    "image": "89-percentBars.svg",
+    "data": "89-percentBars.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 90,
+    "legacy_number": 11,
+    "id": "stackedBars",
+    "name": "Stacked bars",
+    "image": "90-stackedBars.svg",
+    "data": "90-stackedBars.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 91,
+    "legacy_number": 10,
+    "id": "groupedBars",
+    "name": "Grouped bars",
+    "image": "91-groupedBars.svg",
+    "data": "91-groupedBars.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 92,
+    "legacy_number": 9,
+    "id": "bars",
+    "name": "Bar",
+    "image": "92-bars.svg",
+    "data": "92-bars.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 93,
+    "legacy_number": 8,
+    "id": "bump",
+    "name": "Bump chart",
+    "image": "93-bump.svg",
+    "data": "93-bump.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 94,
+    "legacy_number": 7,
+    "id": "slope",
+    "name": "Slopegraph",
+    "image": "94-slope.svg",
+    "data": "94-slope.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 95,
+    "legacy_number": 6,
+    "id": "spark",
+    "name": "Sparkline",
+    "image": "95-spark.svg",
+    "data": "95-spark.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 96,
+    "legacy_number": 5,
+    "id": "candlestick",
+    "name": "Candlestick",
+    "image": "96-candlestick.svg",
+    "data": "96-candlestick.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 97,
+    "legacy_number": 4,
+    "id": "step",
+    "name": "Step",
+    "image": "97-step.svg",
+    "data": "97-step.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 98,
+    "legacy_number": 3,
+    "id": "stackedArea",
+    "name": "Stacked area",
+    "image": "98-stackedArea.svg",
+    "data": "98-stackedArea.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 99,
+    "legacy_number": 2,
+    "id": "area",
+    "name": "Area",
+    "image": "99-area.svg",
+    "data": "99-area.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 100,
+    "legacy_number": 1,
+    "id": "line",
+    "name": "Line",
+    "image": "100-line.svg",
+    "data": "100-line.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 101,
+    "legacy_number": null,
+    "id": "rangebar",
+    "name": "Floating range bars",
+    "image": "101-rangebar.svg",
+    "data": "101-rangebar.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 102,
+    "legacy_number": null,
+    "id": "populationpyramid",
+    "name": "Population pyramid",
+    "image": "102-populationpyramid.svg",
+    "data": "102-populationpyramid.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 103,
+    "legacy_number": null,
+    "id": "marimekko",
+    "name": "Marimekko chart",
+    "image": "103-marimekko.svg",
+    "data": "103-marimekko.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 104,
+    "legacy_number": null,
+    "id": "upset",
+    "name": "UpSet plot",
+    "image": "104-upset.svg",
+    "data": "104-upset.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 105,
+    "legacy_number": null,
+    "id": "connectedscatter",
+    "name": "Connected scatterplot",
+    "image": "105-connectedscatter.svg",
+    "data": "105-connectedscatter.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 106,
+    "legacy_number": null,
+    "id": "windrose",
+    "name": "Wind rose",
+    "image": "106-windrose.svg",
+    "data": "106-windrose.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 107,
+    "legacy_number": null,
+    "id": "taylor",
+    "name": "Taylor diagram",
+    "image": "107-taylor.svg",
+    "data": "107-taylor.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 108,
+    "legacy_number": null,
+    "id": "targetdiagram",
+    "name": "Bias\u2013centered RMSE diagram",
+    "image": "108-targetdiagram.svg",
+    "data": "108-targetdiagram.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 109,
+    "legacy_number": null,
+    "id": "optionpayoff",
+    "name": "Option payoff diagram",
+    "image": "109-optionpayoff.svg",
+    "data": "109-optionpayoff.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 110,
+    "legacy_number": null,
+    "id": "yieldcurve",
+    "name": "Yield curve",
+    "image": "110-yieldcurve.svg",
+    "data": "110-yieldcurve.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 111,
+    "legacy_number": null,
+    "id": "volatilitysmile",
+    "name": "Volatility smile",
+    "image": "111-volatilitysmile.svg",
+    "data": "111-volatilitysmile.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 112,
+    "legacy_number": null,
+    "id": "breakeven",
+    "name": "Break-even chart",
+    "image": "112-breakeven.svg",
+    "data": "112-breakeven.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 113,
+    "legacy_number": null,
+    "id": "earnedvalue",
+    "name": "Earned value chart",
+    "image": "113-earnedvalue.svg",
+    "data": "113-earnedvalue.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 114,
+    "legacy_number": null,
+    "id": "pchart",
+    "name": "p control chart",
+    "image": "114-pchart.svg",
+    "data": "114-pchart.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 115,
+    "legacy_number": null,
+    "id": "cchart",
+    "name": "c control chart",
+    "image": "115-cchart.svg",
+    "data": "115-cchart.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 116,
+    "legacy_number": null,
+    "id": "uchart",
+    "name": "u control chart",
+    "image": "116-uchart.svg",
+    "data": "116-uchart.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 117,
+    "legacy_number": null,
+    "id": "movingrange",
+    "name": "Moving range chart",
+    "image": "117-movingrange.svg",
+    "data": "117-movingrange.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 118,
+    "legacy_number": null,
+    "id": "proportionfunnel",
+    "name": "Proportion funnel plot",
+    "image": "118-proportionfunnel.svg",
+    "data": "118-proportionfunnel.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 119,
+    "legacy_number": null,
+    "id": "hovmoller",
+    "name": "Hovm\u00f6ller diagram",
+    "image": "119-hovmoller.svg",
+    "data": "119-hovmoller.csv",
+    "source": "synthetic regression fixture; not measured data"
+  },
+  {
+    "number": 120,
+    "legacy_number": null,
+    "id": "renko",
+    "name": "Renko chart",
+    "image": "120-renko.svg",
+    "data": "120-renko.csv",
+    "source": "synthetic regression fixture; not measured data"
+  }
+]

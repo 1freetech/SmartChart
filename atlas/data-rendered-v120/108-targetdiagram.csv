@@ -1,0 +1,5 @@
+model,bias,centered_rmse
+A,-0.4,0.6
+B,0.2,0.9
+C,0.1,0.3
+D,0.7,0.5

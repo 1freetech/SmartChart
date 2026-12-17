@@ -1,0 +1,6 @@
+path,enthalpy_kjkg,pressure_kpa
+cycle,210,250
+cycle,410,250
+cycle,450,1200
+cycle,210,1200
+cycle,210,250

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Bias–centered RMSE diagram</text>
+<text x="12" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="start">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<text x="100.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0</text>
+<text x="93.0" y="479.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.99</text>
+<line x1="291.25" y1="62.0" x2="291.25" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="371.75" x2="865.0" y2="371.75" stroke="#252525" stroke-width="1"/>
+<text x="291.25" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.2475</text>
+<text x="93.0" y="375.75" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">-0.495</text>
+<line x1="482.5" y1="62.0" x2="482.5" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#252525" stroke-width="1"/>
+<text x="482.5" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.495</text>
+<text x="93.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="673.75" y1="62.0" x2="673.75" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="165.25" x2="865.0" y2="165.25" stroke="#252525" stroke-width="1"/>
+<text x="673.75" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.7425</text>
+<text x="93.0" y="169.25" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.495</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#252525" stroke-width="1"/>
+<line x1="100.0" y1="62.0" x2="865.0" y2="62.0" stroke="#252525" stroke-width="1"/>
+<text x="865.0" y="494.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">0.99</text>
+<text x="93.0" y="66.0" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="end">0.99</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<line x1="100.0" y1="475.0" x2="865.0" y2="475.0" stroke="#aaaaaa" stroke-width="1"/>
+<text x="482.5" y="512.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">Centered RMSE</text>
+<text x="100.0" y="50.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="start">Bias</text>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#aaaaaa" stroke-width="1"/>
+<circle cx="563.6363636363635" cy="351.9343434343434" r="5" fill="#39ff14"/>
+<text x="563.6363636363635" y="345.9343434343434" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">A</text>
+<circle cx="795.4545454545454" cy="226.78282828282826" r="5" fill="#ff941f"/>
+<text x="795.4545454545454" y="220.78282828282826" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">B</text>
+<circle cx="331.81818181818176" cy="247.64141414141415" r="5" fill="#438bff"/>
+<text x="331.81818181818176" y="241.64141414141415" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">C</text>
+<circle cx="486.3636363636363" cy="122.48989898989902" r="5" fill="#ff4545"/>
+<text x="486.3636363636363" y="116.48989898989902" fill="#e6e6e6" font-family="sans-serif" font-size="9" text-anchor="middle">D</text>
+</svg>
