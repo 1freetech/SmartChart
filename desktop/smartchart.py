@@ -1311,10 +1311,12 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
             curve(X,Y,sorted(zip(xs,series)),colors[j]);txt(L+(j+.5)*(R-L)/len(fields),B+48,f.replace("_"," "),colors[j],size=10)
         if key=="breakeven":
             pairs=sorted(zip(xs,ys[0],ys[1]))
-            for (x,a,b),(xx,aa,bb) in zip(pairs,pairs[1:]):
-                d,e=a-b,aa-bb
-                if d*e<0 or (d==0 and e!=0):
-                    q=d/(d-e);dot(X(x+q*(xx-x)),Y(a+q*(aa-a)),orange,5)
+            for (x,rev,cost),(xx,next_rev,next_cost) in zip(pairs,pairs[1:]):
+                d,e=rev-cost,next_rev-next_cost
+                if d==0:dot(X(x),Y(rev),orange,5)
+                elif d*e<0:
+                    q=d/(d-e);dot(X(x+q*(xx-x)),Y(rev+q*(next_rev-rev)),orange,5)
+            if pairs[-1][1]==pairs[-1][2]:dot(X(pairs[-1][0]),Y(pairs[-1][1]),orange,5)
     elif key in ("pchart","cchart","uchart","movingrange"):
         xf="sequence" if key=="movingrange" else "sample";seq=vals(xf)
         if len(set(seq))!=len(seq):raise ValueError("Unique sequence or sample numbers required")
