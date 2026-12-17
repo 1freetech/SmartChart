@@ -770,7 +770,7 @@
   {
     "number": 65,
     "id": "control",
-    "svg_sha256": "f24fa334953a79aa0e44ba020480fa91f3053bd05a971f053530f68ef43274bf",
+    "svg_sha256": "c451e671717ec0f1ef9734999ac2dfc3eb17b6bd09859c8d2505ff2d0d735de2",
     "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
     "raster_size": [
       920,
@@ -938,7 +938,7 @@
   {
     "number": 79,
     "id": "dot",
-    "svg_sha256": "b63627a9469a95a1787d9fb88459b6bd6dfabe6875f82741f75ab0d14c8535c9",
+    "svg_sha256": "bb2cd09e1acc39d1c95af9ccf2ad7022f066fa4efd69389c3c4d026705ccacb2",
     "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
     "raster_size": [
       920,
@@ -1010,7 +1010,7 @@
   {
     "number": 85,
     "id": "waterfall",
-    "svg_sha256": "19ce2509c85c6e9d5f82b95bfe14d773119c6b86bb5d7759ab1ec98e14149ccc",
+    "svg_sha256": "2799ed1010eb788d2895c02e0244dd0d6b52da817513232f63debedf9fec67f7",
     "csv_sha256": "c39cd8ba63b10725e5d344c72942dd04515cce7bc091bfbc7d1d3325bfbd0815",
     "raster_size": [
       920,
@@ -1214,7 +1214,7 @@
   {
     "number": 102,
     "id": "populationpyramid",
-    "svg_sha256": "54e74fd43a2c76c81a3f28d56e821c17f544f9d161b2ab4f49a893610548d73d",
+    "svg_sha256": "e9126de8ea08b107450695263fd0adf9ff20103329abc599426348420d4d68dc",
     "csv_sha256": "fa52861c3b1f747c8426d7d5294be518609fe9607569736512e2caac2b098131",
     "raster_size": [
       920,
@@ -1262,7 +1262,7 @@
   {
     "number": 106,
     "id": "windrose",
-    "svg_sha256": "510466b3a74bf2398f740f53953e84776b8737bd45f5d1aef38c7735796f3bea",
+    "svg_sha256": "4ed6ff42b17acdf787ed2f90737c3402227ba521367a6e1f8aa59b21909b4fa4",
     "csv_sha256": "980204ec511639bebc3579b1388d059f538afa20d5d37f9f485c0389e97a4b94",
     "raster_size": [
       920,
