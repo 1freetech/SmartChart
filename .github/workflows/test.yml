@@ -25,27 +25,37 @@ jobs:
         run: python -m compileall -q desktop tests scripts
       - name: Export all 120 data-driven chart images
         run: python scripts/export_data_renderings.py build/data-renderings
+      - name: Rasterize and validate all 120 SVGs
+        run: |
+          python -m pip install cairosvg Pillow
+          python scripts/visual_atlas_qa.py build/data-renderings
       - name: Upload generated chart images and fixture datasets
         uses: actions/upload-artifact@v4
         with:
           name: SmartChart-120-data-renderings
           path: build/data-renderings/
           if-no-files-found: error
-      - name: Archive new data-rendered atlas entries in the repository
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Archive verified render outputs and contact sheets
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if test -f atlas/data-rendered-v120/manifest.json && python -c 'import json; assert len(json.load(open("atlas/data-rendered-v120/manifest.json")))==120'; then
-            echo "120-chart permanent atlas already present; preserving existing snapshot."
-            exit 0
-          fi
+          git fetch origin "$HEAD_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          git switch --detach "$HEAD_SHA"
           mkdir -p atlas/data-rendered-v120
-          for f in build/data-renderings/*.svg build/data-renderings/*.csv; do
-            test -e "atlas/data-rendered-v120/$(basename "$f")" || cp "$f" atlas/data-rendered-v120/
-          done
-          cp build/data-renderings/manifest.json atlas/data-rendered-v120/
+          cp -r build/data-renderings/. atlas/data-rendered-v120/
           python -c 'import json,pathlib; p=pathlib.Path("atlas/data-rendered-v120"); m=json.loads((p/"manifest.json").read_text()); assert len(m)==120 and all((p/r["image"]).is_file() and (p/r["data"]).is_file() for r in m)'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add atlas/data-rendered-v120/
-          git commit -m "Archive 120 data-rendered SmartChart images and source fixtures"
-          git push origin HEAD:main
+          git add -f atlas/data-rendered-v120/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive 120 numbered SVGs, CSV fixtures and raster QA contact sheets"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
+          fi
+      - name: Verify archived main snapshot
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python -c 'import json,pathlib; p=pathlib.Path("atlas/data-rendered-v120"); m=json.loads((p/"manifest.json").read_text()); assert len(m)==120 and all((p/r["image"]).is_file() and (p/r["data"]).is_file() for r in m)'
+          diff -r atlas/data-rendered-v120 build/data-renderings
