@@ -831,7 +831,7 @@ MORE_SPECS = (
 ("connectedscatter","Connected scatterplot","Time series","order x y","Ordered trajectory through two measurement dimensions","Order must be unique; movement is not causality."),
 ("windrose","Wind rose","Energy","direction_deg frequency","Directional frequency with sector area proportional to frequency","Supply pre-binned frequencies at 30-degree bearings."),
 ("taylor","Taylor diagram","Model evaluation","model stddev correlation","Standard deviation and correlation in polar coordinates","Same reference variable and units; no reference SD assumed."),
-("targetdiagram","Target diagram","Model evaluation","model bias centered_rmse","Bias and centered root mean square error","Same reference units; centered RMSE is nonnegative."),
+("targetdiagram","Bias–centered RMSE diagram","Model evaluation","model bias centered_rmse","Bias and centered root mean square error","Same reference units; centered RMSE is nonnegative."),
 ("optionpayoff","Option payoff diagram","Finance","underlying strike premium option_type","Long call or put profit at expiration","Excludes fees, financing and exercise style effects."),
 ("yieldcurve","Yield curve","Finance","maturity_years yield_percent","Yield by maturity at one observation date","Do not mix instruments or valuation dates."),
 ("volatilitysmile","Volatility smile","Finance","moneyness implied_vol_percent","Implied volatility against moneyness","Use options with matching expiration and definition of moneyness."),
@@ -1008,7 +1008,8 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
         return lambda x:lo+(x-low)*(hi-lo)/(high-low),(low,high)
     L,T,R,B=100.,62.,width-55.,height-75.
     rect(0,0,width,height,"#080808");txt(width/2,22,_MORE_NAMES[key],size=17)
-    txt(width-10,height-13,"bitcoinversus.tech",green,10,"end")
+    if key in tuple(MORE_FIELDS)[20:]:txt(12,height-13,"bitcoinversus.tech",green,10,"start")
+    else:txt(width-10,height-13,"bitcoinversus.tech",green,10,"end")
     def axes(xs,ys,xlab,ylab,xd=None,yd=None):
         X,dx=scale(xs,L,R,xd);Y,dy=scale(ys,B,T,yd)
         for i in range(5):
@@ -1381,13 +1382,13 @@ SUPPORTED=tuple(reversed(tuple(KINDS.values())[:100]))+tuple(KINDS.values())[100
 MORE_CATALOG=[
     {"number":i,"id":k,"name":name,"family":family,"bestFor":purpose,
      "caution":caution,"definition":purpose,"rendererStatus":"data-driven","autoRenderable":True,
-     "illustration":("atlas/data-rendered/%02d-%s.svg"%(i,k) if i<=100 else ""),"inputFields":list(MORE_FIELDS[k])}
+     "illustration":(("atlas/data-rendered/%02d-%s.svg" if i<=100 else "atlas/data-rendered-v120/%02d-%s.svg")%(i,k)),"inputFields":list(MORE_FIELDS[k])}
     for i,(k,name,family,fields,purpose,caution) in enumerate(MORE_SPECS,81)
 ]
 def load_catalog():
     historical = _ORIGINAL_CATALOG_LOADER()+[dict(c) for c in MORE_CATALOG[:20]]
     ordered = list(reversed(historical))+[dict(c) for c in MORE_CATALOG[20:]]
-    return [dict(c, number=i) for i,c in enumerate(ordered,1)]
+    return [dict(c, number=i, legacy_number=101-i if i<=100 else None) for i,c in enumerate(ordered,1)]
 def load_examples():
     examples=_ORIGINAL_EXAMPLE_LOADER()
     examples.update({key:svg_document(render_more(more_fixture(key),key)) for key in MORE_FIELDS})
@@ -1459,8 +1460,13 @@ class SmartChartApp(tk.Tk):
         self.advice = tk.Text(bottom, wrap="word", height=9, width=52, state="disabled")
         bottom.add(self.advice, weight=1)
         self.raw.insert("1.0", SAMPLE)
-        self.atlas_list = tk.Listbox(atlas, width=31, exportselection=False)
-        self.atlas_list.pack(side="left", fill="y", padx=5)
+        atlas_nav = ttk.Frame(atlas)
+        atlas_nav.pack(side="left", fill="y", padx=5)
+        self.atlas_list = tk.Listbox(atlas_nav, width=43, exportselection=False)
+        scrollbar = ttk.Scrollbar(atlas_nav, orient="vertical", command=self.atlas_list.yview)
+        self.atlas_list.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        self.atlas_list.pack(side="left", fill="y")
         self.atlas_info = tk.Text(atlas, wrap="word", width=95)
         self.atlas_info.pack(side="left", fill="both", expand=True)
         for record in self.catalog:
@@ -1476,7 +1482,7 @@ class SmartChartApp(tk.Tk):
             return
         record = self.catalog[selection[0]]
         book = record.get("textbook") or {}
-        sections = [record.get("name", ""), "Family: " + record.get("family", ""),
+        sections = [f'{record["number"]:03d} — {record.get("name", "")}', "Family: " + record.get("family", ""),
                     "Best for: " + record.get("bestFor", ""),
                     "Caution: " + record.get("caution", ""),
                     "", book.get("paragraph", ""),
