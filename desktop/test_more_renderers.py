@@ -1,4 +1,4 @@
-"""Regression and numerical tests for the 20 SmartChart 100 additions."""
+"""Regression and numerical tests for the 40 SmartChart advanced additions."""
 import sys
 import unittest
 from pathlib import Path
@@ -9,11 +9,11 @@ from smartchart import (KINDS, MORE_FIELDS, more_fixture, render_more, build_sha
     _more_roc_pr, _more_survival, _more_lorenz, _more_darcy, _more_humidity)
 
 class MoreRendererTests(unittest.TestCase):
-    def test_all_twenty_render_and_export(self):
-        self.assertEqual(len(MORE_FIELDS),20)
-        self.assertEqual(len(KINDS),100)
-        self.assertEqual(len(set(KINDS.values())),100)
-        self.assertEqual(len(load_catalog()),100)
+    def test_all_forty_render_and_export(self):
+        self.assertEqual(len(MORE_FIELDS),40)
+        self.assertEqual(len(KINDS),120)
+        self.assertEqual(len(set(KINDS.values())),120)
+        self.assertEqual(len(load_catalog()),120)
         for key in MORE_FIELDS:
             with self.subTest(key=key):
                 rows=more_fixture(key)
