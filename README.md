@@ -2,15 +2,17 @@
 
 SmartChart is an offline **Python 3.12+ / Tkinter** desktop application. The application and automated tests are written in Python; **no Node.js, JavaScript, HTML browser frontend, CSS, or web server is required**. JSON chart metadata and SVG illustrations are retained as data/assets, not executable application code.
 
-## Single-file 100-chart data-driven studio
+## Single-file 120-chart data-driven studio
 
-The canonical executable source is [`desktop/smartchart.py`](desktop/smartchart.py). All **100 chart definitions, synthetic examples, and data-driven chart renderers** are included in the standalone Python file. Copy it into a clean directory and run it with Python 3.12+ and Tkinter. No external JSON, SVG, Node.js, internet connection or other repository is required for chart rendering or example export.
+The canonical executable source is [`desktop/smartchart.py`](desktop/smartchart.py). All **120 chart definitions, synthetic examples, and data-driven chart renderers** are included in the standalone Python file. Copy it into a clean directory and run it with Python 3.12+ and Tkinter. No external JSON, SVG, Node.js, internet connection or other repository is required for chart rendering or example export.
 
-- Charts 01–40: the original Python data-driven engine, with its standalone fallback embedded.
-- Charts 41–80: advanced statistical, engineering, scientific, financial and network visualization code, using the same Tkinter preview and SVG export pipeline.
-- Charts 81–100: machine learning, reliability, process control, communications, thermal/fluid engineering, economics and finance. Definitions, fixture datasets and rendering code are in the same Python file; the 20 example SVGs are generated directly from their fixtures at runtime.
+- Legacy charts 01–40: the original Python data-driven engine, with its standalone fallback embedded.
+- Legacy charts 41–80: advanced statistical, engineering, scientific, financial and network visualization code, using the same Tkinter preview and SVG export pipeline.
+- Legacy charts 81–100: machine learning, reliability, process control, communications, thermal/fluid engineering, economics and finance. Definitions, fixture datasets and rendering code are in the same Python file; the 20 example SVGs are generated directly from their fixtures at runtime.
+- Charts 101–120: twenty additional data-driven comparison, set, financial, engineering and quality-control formats; see [expanded catalog](docs/expanded-chart-inputs.md).
+- Existing charts are displayed in reverse order: old 100 is new 1, old 1 is new 100. Stable IDs and historical example paths are preserved. New charts are appended at 101–120.
 - Select a chart in the Atlas tab to see its required input columns or export its original synthetic SVG.
-- The recommender considers all 100 types and checks advanced schemas before recommending a candidate. See [advanced chart input schemas](docs/advanced-chart-inputs.md) for required columns, calculations and limitations; see [charts 81–100](docs/more-chart-inputs.md) for the new schemas.
+- The recommender considers all 120 types and checks advanced schemas before recommending a candidate. See [advanced chart input schemas](docs/advanced-chart-inputs.md) for required columns, calculations and limitations; see [charts 81–100](docs/more-chart-inputs.md) for the new schemas.
 - Keep the two authoring catalogs and 80 original illustrations in this repository synchronized with the embedded copy using `python scripts/sync_catalog.py --check`.
 
 Advanced plots that require upstream scientific computation (e.g. contour paths, streamlines, spectral estimates, closed-loop poles or triangulated isosurfaces) render supplied numeric results; SmartChart does not claim to solve those underlying models.
@@ -30,18 +32,18 @@ The historical 40-chart browser frontend is preserved on [archive/browser-fallba
 ## Features
 
 - Load or paste CSV, TSV, and JSON tables (local only); inspect columns and values.
-- Recommend compatible charts, select axes, and preview all 100 atlas chart formats where required fields and valid semantics are supplied. Base renderers are Bar, Line, Area, Scatter, Histogram and Donut; the atlas engine covers specialized formats.
+- Recommend compatible charts, select axes, and preview all 120 atlas chart formats where required fields and valid semantics are supplied. Base renderers are Bar, Line, Area, Scatter, Histogram and Donut; the atlas engine covers specialized formats.
 - Export the current dataset as UTF-8 CSV and rendered charts as SVG.
-- Browse all **100 chart types**, methodological cautions, available source links and synthetic SVG examples through Python's atlas tab. Export any embedded example; data-driven chart studio previews and matching SVG exports remain available for all 100 when the required input schema is supplied.
+- Browse all **120 chart types**, methodological cautions, available source links and synthetic SVG examples through Python's atlas tab. Export any embedded example; data-driven chart studio previews and matching SVG exports remain available for all 120 when the required input schema is supplied.
 - Keep reported measurements distinct from synthetic examples; name units, data sources, and time periods.
 
-**Scope/portability:** The chart studio now offers 100 formats and evaluates all 100 as recommendation candidates. Some specialized types need strict schemas: OHLC for candlesticks, normalized 0–100 measures for radar, task/start/end for Gantt, source/target/weight for Sankey, verified latitude/longitude for symbols and GeoJSON Polygon or MultiPolygon geometry for choropleths. The algorithm provides heuristics, not domain validation; verify units, aggregations, dates and map joins before publishing. The standalone script bundles an offline fallback engine, while the complete repository also contains its maintainable source in `desktop/atlas_renderers.py`.
+**Scope/portability:** The chart studio now offers 120 formats and evaluates all 120 as recommendation candidates. Some specialized types need strict schemas: OHLC for candlesticks, normalized 0–100 measures for radar, task/start/end for Gantt, source/target/weight for Sankey, verified latitude/longitude for symbols and GeoJSON Polygon or MultiPolygon geometry for choropleths. The algorithm provides heuristics, not domain validation; verify units, aggregations, dates and map joins before publishing. The standalone script bundles an offline fallback engine, while the complete repository also contains its maintainable source in `desktop/atlas_renderers.py`.
 
 ## Repository layout
 
-- `desktop/smartchart.py`: Python application, 100 source-contained definitions and examples, 100 data-driven renderers (original fallback and advanced engine), parsing, advice, and desktop interface.
+- `desktop/smartchart.py`: Python application, 120 source-contained definitions and examples, 120 data-driven renderers (original fallback and advanced engine), parsing, advice, and desktop interface.
 - `desktop/atlas_renderers.py`: maintainable full-atlas layout engine and forty-format suitability heuristics.
-- `desktop/gui_smoke.py`, `desktop/test_smartchart.py`, `desktop/test_atlas_renderers.py`: Python GUI, model and per-chart regression checks; `desktop/test_advanced_renderers.py` exercises charts 41–80; `desktop/test_more_renderers.py` exercises charts 81–100.
+- `desktop/gui_smoke.py`, `desktop/test_smartchart.py`, `desktop/test_atlas_renderers.py`: Python GUI, model and per-chart regression checks; `desktop/test_advanced_renderers.py` exercises charts 41–80; `desktop/test_more_renderers.py` exercises legacy charts 81–100 plus new charts 101–120; `desktop/test_expanded_atlas.py` checks numbering and new renderers.
 - `tests/test_catalog.py`: Python atlas integrity and Python-only source audit.
 - `atlas/catalog.json` and `atlas/extension/catalog.json`: authoring metadata for charts 01–40 and 41–80.
 - `atlas/examples/` and `atlas/extension/examples/`: 80 synthetic SVG authoring illustrations; `atlas/2026/`: editorial chart assets.
@@ -60,13 +62,13 @@ Linux CI exercises Tkinter using Xvfb. Every OS packages and runs the executable
 
 ## Data-rendered example images
 
-Generate all 100 chart images from representative synthetic datasets (not the embedded reference artwork):
+Generate all 120 chart images from representative synthetic datasets (not the embedded reference artwork):
 
 ```sh
 python scripts/export_data_renderings.py build/data-renderings
 ```
 
-The output contains 100 data-generated SVG images, 100 matching CSV datasets and a manifest. The generated atlas is archived in [`atlas/data-rendered/`](atlas/data-rendered/) in numerical order, independently of the original embedded reference artwork. The [Python-only test workflow](https://github.com/1freetech/SmartChart/actions/workflows/test.yml) publishes the same set as the `SmartChart-100-data-renderings` artifact on successful runs. These fixture charts demonstrate rendering, not measured real-world findings.
+The output contains 120 data-generated SVG images, 120 matching CSV datasets and a manifest. The 120-chart workflow targets `atlas/data-rendered-v120/` after successful main-branch CI; the existing [`atlas/data-rendered/`](atlas/data-rendered/) 100-chart historical snapshot remains intact. The [Python-only test workflow](https://github.com/1freetech/SmartChart/actions/workflows/test.yml) publishes the same set as the `SmartChart-120-data-renderings` artifact on successful runs. These fixture charts demonstrate rendering, not measured real-world findings.
 
 ## Editorial standards
 
@@ -83,7 +85,7 @@ User-authorized standing preference: apply the BitcoinVersus.Tech black-backgrou
 - Primary series and BitcoinVersus.Tech branding: bright neon green (suggested #39FF14). Comparison series: orange (#FF941F), white/light gray (#E6E6E6), red (#FF4545) or blue (#438BFF) when meaningful. Preserve semantic colors, readable contrast and differentiate series with line styles/markers as well as color.
 - Bold, prominent, high-contrast title; clear subtitle when useful; white or green axis labels, subtle dark gray/green grids, readable legends and precise value labels where they do not overlap.
 - For new branded editorial visuals, use exactly one canonical BitcoinVersus.tech watermark: neon-green text on a solid black backplate, always bottom-left, preserving the approved typography, proportions and padding. Preserve units, date range, scale, source, methodology and relevant uncertainty/observed-versus-model distinctions. Avoid decorative callout boxes and crowded labels. This is an editorial requirement, not a claim that every application export already implements it.
-- Choose the best applicable chart from all 100 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
+- Choose the best applicable chart from all 120 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
 - Use wide landscape proportions when appropriate, responsive legibility and inspect the exported chart and actual published view; distinguish static images from interactive charts. Do not claim visibility or playback from saved markup.
 - Applies prospectively; do not bulk restyle existing articles or historical figures without instruction.
 
