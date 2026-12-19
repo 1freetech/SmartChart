@@ -93,3 +93,27 @@ User-authorized standing preference: apply the BitcoinVersus.Tech black-backgrou
 ## Editorial governance — December 1, 2026
 
 [Master Recursive Learning & Content Engineer v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). BitcoinVersus editorial chart selection follows v12.0: use the entire current executable catalog, verified data and meaningful comparisons, accurate units, approved styling and actual rendering evidence. This reference does not change SmartChart software or claim its tests were run.
+
+## SmartChart Title & Description GODLAW — December 19, 2026
+
+**Describe the data. Do not debate the data. Verify rigorously, visualize professionally, and present confidently.**
+
+- Use concise, professional, metric-first titles that directly identify the statistics displayed. Include the subject, measurement units and reporting period where useful.
+- Avoid rhetorical questions, argumentative titles, awkward phrasing, defensive commentary and unnecessary skepticism toward verified data.
+- Select the chart format that best communicates the statistics. Use faithful scales, accurate proportions, readable labels and uncluttered layouts.
+- Write professional SmartCaptions (3–6 complete sentences, italicized in editorial articles) explaining the actual findings, trends, comparisons and relevant context without fighting or undermining the chart.
+- Preserve verified sources, material methodological limitations and distinctions between confirmed measurements, reported figures, estimates, projections and synthetic examples.
+- Retain approved BitcoinVersus.tech styling and exactly one watermark per branded editorial visual.
+
+Examples of preferred titles:
+
+- Bitcoin Network Hashrate Growth
+- Annual Revenue by Company
+- NBA Player Salaries vs. Estimated Market Value
+- ASIC Energy Efficiency (J/TH)
+- Global AI Accelerator Market Share
+- Electricity Generation by Energy Source
+
+**The chart presents the statistics. The caption explains the statistics. The article provides the broader analysis.**
+
+This standing editorial rule applies across all categories and all 120 SmartChart formats. It does not change application code or imply that synthetic examples are verified real-world measurements.
