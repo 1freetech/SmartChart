@@ -50,6 +50,29 @@ The historical 40-chart browser frontend is preserved on [archive/browser-fallba
 - `docs/`: original 40-chart textbook, selection methodology, and migration notes.
 - `.github/workflows/`: Python tests, headless GUI smoke checks and PyInstaller packaging.
 
+## Reusable templates for all 120 chart formats
+
+Every chart has a versioned JSON recipe with a stable renderer ID, sample data,
+axis selection, input notes and provenance metadata. Use the atlas's **Use
+editable template** / **Save template JSON** buttons, or use the same standalone
+Python program without opening a GUI:
+
+```sh
+python desktop/smartchart.py --list-templates
+python desktop/smartchart.py --template line --output chart.json
+python desktop/smartchart.py --validate-template chart.json
+python desktop/smartchart.py --render-template chart.json --output chart.svg
+python desktop/smartchart.py --export-templates build/templates
+```
+
+Use `--data your-data.csv` for replacement data when validating/rendering a
+recipe. The full export includes 120 JSON recipes, 120 editable CSVs, 120 live
+SVG previews and an index. These are available from the Python-only workflow's
+`SmartChart-120-templates` artifact on successful runs. Templates contain
+synthetic starter data, not real observations. See [Template authoring and
+renderer audit](docs/chart-templates.md) for data contracts, human/AI workflows,
+and verification scope.
+
 ## Test
 
 ```sh

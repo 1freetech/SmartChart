@@ -12,9 +12,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "desktop"))
-from smartchart import KINDS, EXTENDED_FIELDS, MORE_FIELDS, more_fixture, load_catalog, build_shapes, svg_document
-from test_atlas_renderers import fixture as original_fixture
-from test_advanced_renderers import fixture as advanced_fixture
+from smartchart import KINDS, load_catalog, build_shapes, svg_document, template_fixture
 
 
 def main():
@@ -27,17 +25,8 @@ def main():
     for i, record in enumerate(load_catalog(), 1):
         key = record["id"]
         name = KINDS[key]
-        if key in MORE_FIELDS:
-            rows = more_fixture(key)
-            names = list(rows[0])
-            x, y = names[0], names[-1]
-        elif key in EXTENDED_FIELDS:
-            rows = advanced_fixture(key)
-            names = list(rows[0])
-            x, y = names[0], names[-1]
-        else:
-            rows, x, y = original_fixture(name)
-            names = list(rows[0])
+        rows, x, y = template_fixture(key)
+        names = list(rows[0])
         stem = f"{i:02d}-{key}"
         image = svg_document(build_shapes(rows, x, y, name))
         if ElementTree.fromstring(image).tag.rsplit("}", 1)[-1] != "svg":

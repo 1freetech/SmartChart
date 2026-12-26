@@ -283,7 +283,9 @@ try:
     from atlas_renderers import ALL, BASE, KINDS, render, advice
 except ModuleNotFoundError:
     # Single-file downloads still work: embed the exact standard-library atlas engine.
-    exec("\"\"\"Offline, standard-library-only layouts for the complete SmartChart atlas.\n\nAll outputs use the host application's primitive shapes, shared between Tkinter\npreview and SVG export. Complex chart types demand suitable input columns;\ninvalid semantics raise ValueError rather than fabricating measurements.\n\"\"\"\nimport math\nimport datetime\nfrom collections import defaultdict\n\nKINDS = {\n\"line\":\"Line\",\"area\":\"Area\",\"stackedArea\":\"Stacked area\",\"step\":\"Step\",\n\"candlestick\":\"Candlestick\",\"spark\":\"Sparkline\",\"slope\":\"Slopegraph\",\n\"bump\":\"Bump chart\",\"bars\":\"Bar\",\"groupedBars\":\"Grouped bars\",\n\"stackedBars\":\"Stacked bars\",\"percentBars\":\"100% stacked bars\",\n\"lollipop\":\"Lollipop\",\"dumbbell\":\"Dumbbell\",\"bullet\":\"Bullet\",\n\"waterfall\":\"Waterfall\",\"pareto\":\"Pareto\",\"tornado\":\"Tornado\",\n\"histogram\":\"Histogram\",\"boxplot\":\"Box plot\",\"violin\":\"Violin\",\n\"dot\":\"Dot plot\",\"density\":\"Density curve\",\"scatter\":\"Scatter\",\n\"bubble\":\"Bubble\",\"heatmap\":\"Heatmap\",\"hexbin\":\"Hexbin\",\n\"donut\":\"Donut\",\"treemap\":\"Treemap\",\"waffle\":\"Waffle\",\n\"sunburst\":\"Sunburst\",\"sankey\":\"Sankey\",\"funnel\":\"Funnel\",\n\"gantt\":\"Gantt\",\"calendar\":\"Calendar heatmap\",\"control\":\"Control chart\",\n\"gauge\":\"Gauge\",\"radar\":\"Radar\",\"choropleth\":\"Choropleth map\",\n\"symbolMap\":\"Proportional-symbol map\"}\nCOLORS = (\"#2563eb\",\"#e97316\",\"#16a34a\",\"#b91c1c\",\"#9333ea\",\n          \"#0891b2\",\"#f59e0b\",\"#64748b\")\nBASE = {\"Line\",\"Area\",\"Bar\",\"Scatter\",\"Histogram\",\"Donut\"}\nALL = tuple(KINDS.values())\nTIME = {\"Line\",\"Area\",\"Stacked area\",\"Step\",\"Candlestick\",\"Sparkline\",\n        \"Slopegraph\",\"Bump chart\",\"Gantt\",\"Calendar heatmap\",\"Control chart\"}\nNEEDS = {\n\"Candlestick\":4,\"Dumbbell\":2,\"Bullet\":2,\"Tornado\":2,\n\"Bubble\":3,\"Control chart\":1,\"Radar\":3,\"Proportional-symbol map\":3,\n\"Gantt\":2,\"Sankey\":1,\"Heatmap\":1,\"Hexbin\":2,\"Grouped bars\":2,\n\"Stacked bars\":2,\"100% stacked bars\":2,\"Stacked area\":2,\"Bump chart\":2,\n\"Slopegraph\":2,\"Sunburst\":2,\"Choropleth map\":1,\n}\n\ndef advice(names, rows, number, numeric_columns):\n    nums = numeric_columns(names, rows)\n    nonnum = [n for n in names if n not in nums]\n    time = any(any(word in n.lower() for word in (\"year\",\"date\",\"time\",\"month\",\"day\")) for n in names)\n    count = len(rows)\n    entries = []\n    def add(kind, score, why, ok=True):\n        if ok:\n            entries.append((kind, score, why))\n    n = len(nums)\n    positive = bool(n and all((number(r.get(nums[0])) or 0) >= 0 for r in rows))\n    add(\"Bar\",90,\"Compare categories using a zero baseline.\",n>=1 and bool(nonnum))\n    add(\"Line\",96,\"Chronological measurements and changes.\",n>=1 and time)\n    add(\"Area\",76,\"Nonnegative magnitude over ordered samples.\",n>=1 and time and positive)\n    add(\"Scatter\",94,\"Two measured quantities; association is not causation.\",n>=2)\n    add(\"Histogram\",86 if count>=20 else 57,\"Count observations in numeric bins.\",n>=1)\n    add(\"Donut\",65,\"Parts must form an independently verified whole.\",n>=1 and positive and bool(nonnum) and count<=12)\n    add(\"Stacked area\",82,\"Components over common time points.\",time and n>=2 and positive)\n    add(\"Step\",90,\"Event-based discrete levels.\",time and n>=1)\n    add(\"Candlestick\",84,\"Requires ordered open/high/low/close measures.\",time and n>=4)\n    add(\"Sparkline\",73,\"Compact single-series trend.\",time and n>=1)\n    add(\"Slopegraph\",77,\"Compare two periods per category.\",bool(nonnum) and n>=2)\n    add(\"Bump chart\",69,\"Show changing ordinal ranks.\",time and n>=2)\n    add(\"Grouped bars\",87,\"Compare multiple measures by category.\",bool(nonnum) and n>=2)\n    add(\"Stacked bars\",75,\"Compare additive nonnegative components.\",bool(nonnum) and n>=2 and positive)\n    add(\"100% stacked bars\",70,\"Compare shares, not totals.\",bool(nonnum) and n>=2 and positive)\n    add(\"Lollipop\",72,\"Sparse categorical comparison.\",bool(nonnum) and n>=1)\n    add(\"Dumbbell\",78,\"Compare two measurements per category.\",bool(nonnum) and n>=2)\n    add(\"Bullet\",79,\"Actual vs target measures.\",bool(nonnum) and n>=2)\n    add(\"Waterfall\",70,\"Sequential additive changes.\",n>=1 and bool(nonnum))\n    add(\"Pareto\",79,\"Ranked contributions and cumulative share.\",n>=1 and positive and bool(nonnum))\n    add(\"Tornado\",75,\"Paired signed impact estimates.\",n>=2 and bool(nonnum))\n    add(\"Box plot\",85,\"Show quartiles, median, and range.\",n>=1 and count>=5)\n    add(\"Violin\",70,\"Estimate a distribution using smoothed density.\",n>=1 and count>=8)\n    add(\"Dot plot\",80,\"Individual observations.\",n>=1)\n    add(\"Density curve\",75,\"Smoothed numeric distribution.\",n>=1 and count>=8)\n    add(\"Bubble\",76,\"Two axes plus nonnegative size.\",n>=3)\n    add(\"Heatmap\",80,\"Numeric intensity by category or row.\",n>=1 and count>=2)\n    add(\"Hexbin\",79,\"Binned two-dimensional observations.\",n>=2 and count>=10)\n    add(\"Treemap\",76,\"Nonnegative composition.\",n>=1 and positive and bool(nonnum))\n    add(\"Waffle\",65,\"Discrete proportions from nonnegative parts.\",n>=1 and positive and bool(nonnum))\n    add(\"Sunburst\",62,\"Two-level category hierarchy and measures.\",n>=2 and bool(nonnum))\n    add(\"Sankey\",72,\"Source/target/weight flow records.\",len(nonnum)>=2 and n>=1)\n    add(\"Funnel\",76,\"Ordered nonincreasing process stages.\",n>=1 and bool(nonnum))\n    add(\"Gantt\",78,\"Tasks with numeric start/end or ISO dates.\",len(names)>=3)\n    add(\"Calendar heatmap\",75,\"Daily values by date.\",time and n>=1)\n    add(\"Control chart\",82,\"Monitored sequential measures; limits need assumptions.\",time and n>=1 and count>=5)\n    add(\"Gauge\",55,\"One bounded measurement with explicit scale.\",n>=1)\n    add(\"Radar\",60,\"Normalized measurements on common dimensions.\",n>=3)\n    add(\"Choropleth map\",60,\"Geographic regions require valid boundaries.\",n>=1 and bool(nonnum))\n    add(\"Proportional-symbol map\",76,\"Verified latitude, longitude and magnitude.\",n>=3)\n    return sorted(entries,key=lambda z:(-z[1],z[0]))\n\ndef render(rows, x_name, y_name, kind, num, s, width=920, height=550):\n    \"\"\"Return shapes; validation is intentionally strict about missing numeric data.\"\"\"\n    if kind not in ALL:\n        raise ValueError(\"Unknown chart: \"+str(kind))\n    if kind in BASE:\n        raise ValueError(\"Base renderer must handle \"+kind)\n    if not rows:\n        raise ValueError(\"No chart data\")\n    names = list(rows[0])\n    nums = [name for name in names if sum(num(r.get(name)) is not None for r in rows) >= max(1,math.ceil(.8*len(rows)))]\n    extra = [name for name in nums if name != y_name]\n    numeric_fields = [y_name]+extra if y_name in nums else nums\n    if not numeric_fields and kind not in (\"Gantt\",):\n        raise ValueError(kind+\" requires numeric values\")\n    def v(row, field):\n        x=num(row.get(field))\n        if x is None or not math.isfinite(x):\n            raise ValueError(kind+\" requires complete numeric field \"+field)\n        return x\n    def series(field):\n        return [v(row,field) for row in rows]\n    def require(k):\n        if len(numeric_fields)<k:\n            raise ValueError(kind+\" requires at least \"+str(k)+\" numeric fields\")\n    if kind not in (\"Gantt\",\"Calendar heatmap\",\"Choropleth map\"):\n        require(NEEDS.get(kind,1))\n    def pal(i): return COLORS[i%len(COLORS)]\n    a=[]\n    def put(t,**kw): a.append(s(t,**kw))\n    put(\"rect\",x=0,y=0,w=width,h=height,fill=\"white\")\n    put(\"text\",x=width/2,y=18,text=kind+\" — \"+str(y_name),size=15,\n        fill=\"#1f2937\",anchor=\"middle\")\n    L,T,R,B=78.,52.,width-46.,height-88.\n    def txt(x,y,t,color=\"#334155\",size=10,anchor=\"middle\"):\n        put(\"text\",x=x,y=y,text=str(t)[:35],fill=color,size=size,anchor=anchor)\n    def line(x,y,x2,y2,color=\"#2563eb\",w=2):\n        put(\"line\",x1=x,y1=y,x2=x2,y2=y2,fill=color,width=w)\n    def rect(x,y,w,h,color=\"#2563eb\"):\n        put(\"rect\",x=x,y=y,w=max(0,w),h=max(0,h),fill=color)\n    def dot(x,y,r=3,color=\"#2563eb\"):\n        put(\"circle\",cx=x,cy=y,r=max(.3,r),fill=color)\n    def poly(p,color): put(\"poly\",coords=p,fill=color)\n    def coord(values,lo=None,hi=None):\n        lo=min(values) if lo is None else lo\n        hi=max(values) if hi is None else hi\n        if lo==hi: hi=lo+1\n        return lambda v:B-(v-lo)/(hi-lo)*(B-T)\n    def axes(values,zero=False):\n        low=min(values+[0]) if zero else min(values)\n        high=max(values+[0]) if zero else max(values)\n        Y=coord(values,low,high)\n        line(L,T,L,B,\"#64748b\",1);line(L,B,R,B,\"#64748b\",1)\n        for k in range(5):\n            z=low+(high-low if high!=low else 1)*k/4\n            yy=Y(z);line(L,yy,R,yy,\"#e2e8f0\",1);txt(L-8,yy,f\"{z:.3g}\",anchor=\"end\")\n        return Y\n    def xpos(i,n):return L+(i+.5)*(R-L)/max(n,1)\n    values=series(numeric_fields[0]) if numeric_fields else [0.]*len(rows);n=len(rows)\n    labels=[str(row.get(x_name,i)) for i,row in enumerate(rows)]\n    if kind in (\"Step\",\"Sparkline\",\"Control chart\",\"Bump chart\",\"Stacked area\"):\n        if kind in (\"Stacked area\",\"Bump chart\"):\n            require(2)\n            fields=numeric_fields\n            sets=[series(f) for f in fields]\n            if kind==\"Stacked area\":\n                if any(q<0 for group in sets for q in group):raise ValueError(\"Stacked area requires nonnegative parts\")\n                totals=[sum(col) for col in zip(*sets)]\n                Y=axes(totals,True)\n                lower=[0.]*n\n                for j,group in enumerate(sets):\n                    upper=[x+y for x,y in zip(lower,group)]\n                    poly([(xpos(i,n),Y(v)) for i,v in enumerate(lower)]+\n                         [(xpos(i,n),Y(v)) for i,v in reversed(list(enumerate(upper)))],pal(j))\n                    lower=upper\n            else:\n                ranks=[[sorted([z[i] for z in sets],reverse=True).index(z[i])+1 for i in range(n)] for z in sets]\n                Y=coord(list(range(1,len(sets)+1)),len(sets)+.5,.5)\n                for j,group in enumerate(ranks):\n                    for i in range(n-1):line(xpos(i,n),Y(group[i]),xpos(i+1,n),Y(group[i+1]),pal(j))\n                    for i in range(n):dot(xpos(i,n),Y(group[i]),4,pal(j))\n        else:\n            if kind==\"Control chart\":\n                mean=sum(values)/n;sd=math.sqrt(sum((z-mean)**2 for z in values)/max(1,n-1))\n                Y=axes(values+[mean-3*sd,mean+3*sd])\n            else:Y=axes(values,kind==\"Step\")\n            for i in range(n-1):\n                x1,x2=xpos(i,n),xpos(i+1,n)\n                if kind==\"Step\":\n                    line(x1,Y(values[i]),x2,Y(values[i]),w=2)\n                    line(x2,Y(values[i]),x2,Y(values[i+1]),w=2)\n                else:line(x1,Y(values[i]),x2,Y(values[i+1]),w=2)\n            if kind==\"Control chart\":\n                mean=sum(values)/n;sd=math.sqrt(sum((z-mean)**2 for z in values)/max(1,n-1))\n                for threshold,c in ((mean,\"#16a34a\"),(mean+3*sd,\"#dc2626\"),(mean-3*sd,\"#dc2626\")):\n                    line(L,Y(threshold),R,Y(threshold),c,1)\n                txt(R-8,T+12,\"Illustrative ±3 SD limits; verify process stability\",size=9,anchor=\"end\")\n            if kind==\"Sparkline\":\n                for i,z in enumerate(values):dot(xpos(i,n),Y(z),2)\n    elif kind in (\"Grouped bars\",\"Stacked bars\",\"100% stacked bars\",\"Slopegraph\",\"Dumbbell\",\"Bullet\",\"Tornado\",\"Candlestick\"):\n        require(4 if kind==\"Candlestick\" else 2)\n        fields=numeric_fields[:4] if kind==\"Candlestick\" else numeric_fields\n        sets=[series(f) for f in fields]\n        if kind==\"Candlestick\":\n            # Expected order: open, high, low, close; no price values fabricated.\n            op,high,low,close=sets\n            if any(not (l<=min(o,c)<=max(o,c)<=h) for o,h,l,c in zip(op,high,low,close)):\n                raise ValueError(\"Candlestick fields must be ordered Open, High, Low, Close\")\n            Y=axes(low+high)\n            for i,(o,h,l,c) in enumerate(zip(op,high,low,close)):\n                x=xpos(i,n);line(x,Y(h),x,Y(l),\"#334155\")\n                rect(x-7,min(Y(o),Y(c)),14,max(1,abs(Y(o)-Y(c))),\"#16a34a\" if c>=o else \"#dc2626\")\n        elif kind==\"Slopegraph\":\n            require(2);Y=axes(sets[0]+sets[1])\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=L+(i+.5)*(R-L)/max(n,1)\n                line(x-12,Y(u),x+12,Y(w),pal(i),2)\n        elif kind==\"Dumbbell\":\n            Y=axes(sets[0]+sets[1])\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n)\n                line(x-12,Y(u),x+12,Y(w),\"#94a3b8\",2)\n                dot(x-12,Y(u),5,pal(0));dot(x+12,Y(w),5,pal(1))\n        elif kind==\"Tornado\":\n            Y=axes([z for group in sets[:2] for z in group]+[0],True)\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n);dx=(R-L)/n\n                for j,z in enumerate((u,w)):\n                    yy=Y(z);rect(x-dx*.36+j*dx*.34,min(yy,Y(0)),dx*.3,abs(yy-Y(0)),pal(j))\n        elif kind==\"Bullet\":\n            Y=axes(sets[0]+sets[1],True)\n            for i,(actual,target) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n);dx=(R-L)/n\n                rect(x-dx*.27,Y(max(0,actual)),dx*.54,abs(Y(actual)-Y(0)),pal(i))\n                line(x-dx*.3,Y(target),x+dx*.3,Y(target),\"#111827\",3)\n        else:\n            totals=[sum(z) for z in zip(*sets)]\n            if kind in (\"Stacked bars\",\"100% stacked bars\") and any(q<0 for group in sets for q in group):\n                raise ValueError(\"Stacks require nonnegative components\")\n            if kind==\"100% stacked bars\" and any(z<=0 for z in totals):\n                raise ValueError(\"Each percentage stack requires a positive total\")\n            chartmax=[100]*n if kind==\"100% stacked bars\" else totals if kind==\"Stacked bars\" else [z for group in sets for z in group]\n            Y=axes(chartmax,True);dx=(R-L)/n\n            for i in range(n):\n                base=0\n                for j,group in enumerate(sets):\n                    val=group[i]/totals[i]*100 if kind==\"100% stacked bars\" else group[i]\n                    if kind==\"Grouped bars\":\n                        x=L+i*dx+(j+.1)*dx/len(sets);w=dx*.8/len(sets)\n                        rect(x,min(Y(0),Y(val)),w,abs(Y(0)-Y(val)),pal(j))\n                    else:\n                        rect(L+(i+.2)*dx,Y(base+val),dx*.6,max(.5,Y(base)-Y(base+val)),pal(j))\n                        base+=val\n    elif kind in (\"Lollipop\",\"Waterfall\",\"Pareto\",\"Funnel\",\"Gauge\"):\n        if kind==\"Gauge\":\n            if n!=1:raise ValueError(\"Gauge needs exactly one measurement\")\n            bound=series(numeric_fields[1])[0] if len(numeric_fields)>1 else 100.\n            if bound<=0 or not 0<=values[0]<=bound:raise ValueError(\"Gauge requires 0 <= value <= positive maximum\")\n            frac=values[0]/bound\n            rect(L,B-70,(R-L),35,\"#e2e8f0\");rect(L,B-70,(R-L)*frac,35,pal(0))\n            txt((L+R)/2,B-90,f\"{values[0]:g} / {bound:g}\",size=18)\n        elif kind==\"Pareto\":\n            if any(z<0 for z in values) or sum(values)<=0:raise ValueError(\"Pareto requires nonnegative contributions\")\n            vv=sorted(values,reverse=True);Y=axes(vv,True);dx=(R-L)/n\n            acc=0\n            for i,z in enumerate(vv):\n                rect(L+(i+.2)*dx,Y(z),dx*.6,Y(0)-Y(z),pal(0))\n                acc+=z;dot(xpos(i,n),B-(acc/sum(vv))*(B-T),3,pal(1))\n        elif kind==\"Funnel\":\n            if any(z<0 for z in values) or any(a<b for a,b in zip(values,values[1:])):\n                raise ValueError(\"Funnel stages must be nonnegative and nonincreasing\")\n            m=max(values) or 1\n            for i,z in enumerate(values):\n                w=(R-L)*z/m;h=(B-T)/n*.7\n                rect((L+R-w)/2,T+i*(B-T)/n,w,h,pal(i))\n                txt((L+R)/2,T+i*(B-T)/n+12,labels[i]+\" \"+f\"{z:g}\",size=9)\n        else:\n            cumulative=[0]\n            for v0 in values:cumulative.append(cumulative[-1]+v0)\n            Y=axes(cumulative if kind==\"Waterfall\" else values,True);dx=(R-L)/n;current=0\n            for i,z in enumerate(values):\n                if kind==\"Waterfall\":\n                    new=current+z;y1,y2=Y(current),Y(new)\n                    rect(L+(i+.2)*dx,min(y1,y2),dx*.6,abs(y2-y1),pal(0) if z>=0 else pal(3))\n                    current=new\n                else:\n                    line(xpos(i,n),Y(0),xpos(i,n),Y(z),pal(0))\n                    dot(xpos(i,n),Y(z),5)\n    elif kind in (\"Box plot\",\"Violin\",\"Dot plot\",\"Density curve\"):\n        seq=sorted(values);m=len(seq)\n        def quant(p):\n            i=(m-1)*p;lo=math.floor(i);hi=math.ceil(i)\n            return seq[lo]*(hi-i)+seq[hi]*(i-lo) if hi!=lo else seq[lo]\n        Y=axes(values)\n        if kind==\"Box plot\":\n            q1,med,q3=quant(.25),quant(.5),quant(.75)\n            iqr=q3-q1\n            whisk=[v for v in seq if q1-1.5*iqr<=v<=q3+1.5*iqr]\n            l,h=(min(whisk),max(whisk)) if whisk else (q1,q3)\n            x=(L+R)/2;line(x,Y(l),x,Y(h))\n            rect(x-65,Y(q3),130,max(1,Y(q1)-Y(q3)),\"#bfdbfe\")\n            line(x-65,Y(med),x+65,Y(med),\"#1e3a8a\",3)\n            for z in seq:\n                if z<l or z>h:dot(x,Y(z),3,\"#dc2626\")\n        elif kind==\"Dot plot\":\n            for i,z in enumerate(values):\n                x=(L+R)/2+(((i*13)%11)-5)*min(6,(R-L)/25)\n                dot(x,Y(z),3,pal(i))\n        else:\n            if m<3:raise ValueError(kind+\" needs at least three samples\")\n            sd=math.sqrt(sum((z-sum(seq)/m)**2 for z in seq)/max(1,m-1))\n            bw=max(1e-9,1.06*sd*m**(-.2),(max(seq)-min(seq))/50)\n            pts=[]\n            for i in range(85):\n                z=min(seq)+(max(seq)-min(seq))*i/84 if max(seq)>min(seq) else min(seq)+(i-42)*bw/8\n                d=sum(math.exp(-.5*((z-v)/bw)**2) for v in seq)/(m*bw*math.sqrt(2*math.pi))\n                pts.append((z,d))\n            peak=max(z for _,z in pts) or 1\n            if kind==\"Density curve\":\n                for p,q in zip(pts,pts[1:]):\n                    line(L+p[1]/peak*(R-L),Y(p[0]),L+q[1]/peak*(R-L),Y(q[0]))\n            else:\n                x=(L+R)/2;poly([(x-90*d/peak,Y(z)) for z,d in pts]+\n                    [(x+90*d/peak,Y(z)) for z,d in reversed(pts)],\"#93c5fd\")\n    elif kind in (\"Bubble\",\"Heatmap\",\"Hexbin\",\"Radar\",\"Proportional-symbol map\",\"Choropleth map\"):\n        if kind==\"Choropleth map\":\n            geometry=next((f for f in names if f.lower() in (\"geometry\",\"geojson\",\"polygon\")),None)\n            if geometry is None:\n                raise ValueError(\"Choropleth requires a GeoJSON geometry column\")\n            import json\n            polygons=[]\n            for row in rows:\n                try:\n                    g=row[geometry]\n                    if isinstance(g,str):g=json.loads(g)\n                    if g.get(\"type\")==\"Feature\":g=g[\"geometry\"]\n                    if g.get(\"type\")==\"Polygon\": parts=[g[\"coordinates\"]]\n                    elif g.get(\"type\")==\"MultiPolygon\":parts=g[\"coordinates\"]\n                    else:raise ValueError(\"Expected Polygon or MultiPolygon\")\n                    polygons.append([[[(float(pt[0]),float(pt[1])) for pt in ring] for ring in rings] for rings in parts])\n                except (KeyError,TypeError,IndexError,ValueError) as exc:\n                    raise ValueError(\"Invalid GeoJSON geometry\") from exc\n            pts=[xy for regions in polygons for rings in regions for ring in rings for xy in ring]\n            if not pts:raise ValueError(\"GeoJSON polygons are empty\")\n            minx,maxx=min(x for x,y in pts),max(x for x,y in pts)\n            miny,maxy=min(y for x,y in pts),max(y for x,y in pts)\n            low,high=min(values),max(values)\n            for i,regions in enumerate(polygons):\n                q=(values[i]-low)/(high-low or 1)\n                color=f\"#{int(220-180*q):02x}{int(235-125*q):02x}{int(250-40*q):02x}\"\n                for rings in regions:\n                    if rings:\n                        poly([(L+(x-minx)/(maxx-minx or 1)*(R-L),\n                               B-(y-miny)/(maxy-miny or 1)*(B-T))\n                              for x,y in rings[0]],color)\n            txt((L+R)/2,B+12,\"User-provided GeoJSON geometry\",size=9)\n        elif kind==\"Proportional-symbol map\":\n            require(3)\n            # Latitude/longitude projection of site coordinates; no political boundaries implied.\n            lat=series(numeric_fields[0]);lon=series(numeric_fields[1]);mag=series(numeric_fields[2])\n            if any(abs(z)>90 for z in lat) or any(abs(z)>180 for z in lon) or any(z<0 for z in mag):\n                raise ValueError(\"Requires latitude [-90,90], longitude [-180,180], nonnegative sizes\")\n            for i,(y,x,z) in enumerate(zip(lat,lon,mag)):\n                dot(L+(x+180)/360*(R-L),T+(90-y)/180*(B-T),3+17*math.sqrt(z/(max(mag) or 1)),pal(i))\n        elif kind==\"Radar\":\n            vals=[series(f)[0] for f in numeric_fields]\n            if len(rows)!=1 or any(z<0 or z>100 for z in vals):\n                raise ValueError(\"Radar expects one row and normalized fields in 0–100\")\n            cx,cy=(L+R)/2,(T+B)/2;r=min(R-L,B-T)*.38\n            for step in range(1,5):\n                poly([(cx+r*step/4*math.sin(2*math.pi*i/len(vals)),\n                       cy-r*step/4*math.cos(2*math.pi*i/len(vals))) for i in range(len(vals))],\"#e2e8f0\")\n            poly([(cx+r*z/100*math.sin(2*math.pi*i/len(vals)),\n                   cy-r*z/100*math.cos(2*math.pi*i/len(vals))) for i,z in enumerate(vals)],\"#93c5fd\")\n        elif kind==\"Heatmap\":\n            fields=numeric_fields\n            cells=[[v(row,f) for f in fields] for row in rows]\n            lo=min(map(min,cells));hi=max(map(max,cells));dx=(R-L)/len(fields);dy=(B-T)/n\n            for i,row in enumerate(cells):\n                for j,z in enumerate(row):\n                    p=(z-lo)/(hi-lo or 1);color=f\"#{int(230-190*p):02x}{int(240-140*p):02x}{int(255-35*p):02x}\"\n                    rect(L+j*dx,T+i*dy,dx*.96,dy*.96,color)\n        elif kind==\"Hexbin\":\n            require(2);xx=series(numeric_fields[0]);yy=series(numeric_fields[1])\n            bins=defaultdict(int)\n            minx,maxx=min(xx),max(xx);miny,maxy=min(yy),max(yy)\n            for x,y in zip(xx,yy):\n                ix=min(15,int((x-minx)/(maxx-minx or 1)*16))\n                iy=min(9,int((y-miny)/(maxy-miny or 1)*10))\n                bins[ix,iy]+=1\n            for (ix,iy),count in bins.items():\n                cx=L+(ix+.5)*(R-L)/16;cy=T+(iy+.5)*(B-T)/10;r=min((R-L)/18,(B-T)/12)\n                poly([(cx+r*math.cos(math.pi*j/3),cy+r*math.sin(math.pi*j/3)) for j in range(6)],\n                     COLORS[min(7,int(count/max(bins.values())*7))])\n        else:\n            require(3);xx=series(numeric_fields[0]);yy=series(numeric_fields[1]);sz=series(numeric_fields[2])\n            if any(z<0 for z in sz):raise ValueError(\"Bubble sizes must be nonnegative\")\n            Y=axes(yy);lo,hi=min(xx),max(xx)\n            for i,(x,y,z) in enumerate(zip(xx,yy,sz)):\n                dot(L+(x-lo)/(hi-lo or 1)*(R-L),Y(y),2+16*math.sqrt(z/(max(sz) or 1)),pal(i))\n    elif kind in (\"Treemap\",\"Waffle\",\"Sunburst\"):\n        if any(z<0 for z in values) or sum(values)<=0:\n            raise ValueError(kind+\" requires nonnegative parts of a positive total\")\n        total=sum(values)\n        if kind==\"Waffle\":\n            allocated=[int(round(sum(values[:i+1])/total*100))-int(round(sum(values[:i])/total*100)) for i in range(n)]\n            cells=[j for j,k in enumerate(allocated) for _ in range(k)]\n            for i,j in enumerate(cells[:100]):\n                rect(L+(i%10)*(R-L)/10,T+(i//10)*(B-T)/10,(R-L)/10-2,(B-T)/10-2,pal(j))\n        elif kind==\"Treemap\":\n            pos=L\n            for i,z in enumerate(values):\n                w=(R-L)*z/total;rect(pos,T,w,B-T,pal(i))\n                if w>40:txt(pos+w/2,(T+B)/2,labels[i],color=\"white\")\n                pos+=w\n        else:\n            require(2)\n            # Parent totals form inner ring, leaf values outer ring.\n            angle=0;cx,cy=(L+R)/2,(T+B)/2;r=min(R-L,B-T)*.4\n            for i,z in enumerate(values):\n                sweep=360*z/total\n                if sweep>0:put(\"arc\",cx=cx,cy=cy,r=r,start=angle,sweep=sweep,fill=pal(i))\n                angle+=sweep\n            dot(cx,cy,r*.45,\"white\")\n    elif kind==\"Sankey\":\n        non=[f for f in names if f not in numeric_fields]\n        if len(non)<2:raise ValueError(\"Sankey requires source and target text columns\")\n        if any(z<0 for z in values):raise ValueError(\"Flow weights must be nonnegative\")\n        sources=list(dict.fromkeys(str(r[non[0]]) for r in rows))\n        targets=list(dict.fromkeys(str(r[non[1]]) for r in rows))\n        sy={v:T+(i+.5)*(B-T)/len(sources) for i,v in enumerate(sources)}\n        ty={v:T+(i+.5)*(B-T)/len(targets) for i,v in enumerate(targets)}\n        for i,(row,z) in enumerate(zip(rows,values)):\n            line(L+30,sy[str(row[non[0]])],R-30,ty[str(row[non[1]])],pal(i),\n                 max(1,8*z/(max(values) or 1)))\n        for k,y in sy.items():txt(L,y,k,anchor=\"start\")\n        for k,y in ty.items():txt(R,y,k,anchor=\"end\")\n    elif kind in (\"Gantt\",\"Calendar heatmap\"):\n        def dateval(t):\n            try:return datetime.date.fromisoformat(str(t)[:10]).toordinal()\n            except ValueError:return num(t)\n        if kind==\"Gantt\":\n            other=next((f for f in names if f!=x_name and f!=y_name),None)\n            if not other:raise ValueError(\"Gantt requires task, start and end columns\")\n            starts=[dateval(r[y_name]) for r in rows]\n            ends=[dateval(r[other]) for r in rows]\n            if any(v is None for v in starts+ends) or any(e<z for z,e in zip(starts,ends)):\n                raise ValueError(\"Gantt needs valid start and end values\")\n            lo,hi=min(starts),max(ends);span=hi-lo or 1\n            for i,(z,e) in enumerate(zip(starts,ends)):\n                rect(L+(z-lo)/span*(R-L),T+(i+.1)*(B-T)/n,\n                     max(2,(e-z)/span*(R-L)),.7*(B-T)/n,pal(i))\n        else:\n            dates=[]\n            for row in rows:\n                try: dates.append(datetime.date.fromisoformat(str(row[x_name])[:10]))\n                except ValueError: raise ValueError(\"Calendar heatmap requires ISO date column as X\")\n            start=min(dates)\n            for i,(d,z) in enumerate(zip(dates,values)):\n                week=(d-start).days//7;dow=d.weekday()\n                x=L+week*19;y=T+dow*35\n                if x>R:raise ValueError(\"Calendar range exceeds available preview width\")\n                rect(x,y,16,30,COLORS[min(7,int((z-min(values))/(max(values)-min(values) or 1)*7))])\n    else:\n        raise ValueError(\"Chart renderer not implemented: \"+kind)\n    txt((L+R)/2,height-32,x_name,size=11)\n    return a\n", globals())
+    _atlas_fallback = {}
+    exec("\"\"\"Offline, standard-library-only layouts for the complete SmartChart atlas.\n\nAll outputs use the host application's primitive shapes, shared between Tkinter\npreview and SVG export. Complex chart types demand suitable input columns;\ninvalid semantics raise ValueError rather than fabricating measurements.\n\"\"\"\nimport math\nimport datetime\nfrom collections import defaultdict\n\nKINDS = {\n\"line\":\"Line\",\"area\":\"Area\",\"stackedArea\":\"Stacked area\",\"step\":\"Step\",\n\"candlestick\":\"Candlestick\",\"spark\":\"Sparkline\",\"slope\":\"Slopegraph\",\n\"bump\":\"Bump chart\",\"bars\":\"Bar\",\"groupedBars\":\"Grouped bars\",\n\"stackedBars\":\"Stacked bars\",\"percentBars\":\"100% stacked bars\",\n\"lollipop\":\"Lollipop\",\"dumbbell\":\"Dumbbell\",\"bullet\":\"Bullet\",\n\"waterfall\":\"Waterfall\",\"pareto\":\"Pareto\",\"tornado\":\"Tornado\",\n\"histogram\":\"Histogram\",\"boxplot\":\"Box plot\",\"violin\":\"Violin\",\n\"dot\":\"Dot plot\",\"density\":\"Density curve\",\"scatter\":\"Scatter\",\n\"bubble\":\"Bubble\",\"heatmap\":\"Heatmap\",\"hexbin\":\"Hexbin\",\n\"donut\":\"Donut\",\"treemap\":\"Treemap\",\"waffle\":\"Waffle\",\n\"sunburst\":\"Sunburst\",\"sankey\":\"Sankey\",\"funnel\":\"Funnel\",\n\"gantt\":\"Gantt\",\"calendar\":\"Calendar heatmap\",\"control\":\"Control chart\",\n\"gauge\":\"Gauge\",\"radar\":\"Radar\",\"choropleth\":\"Choropleth map\",\n\"symbolMap\":\"Proportional-symbol map\"}\nCOLORS = (\"#2563eb\",\"#e97316\",\"#16a34a\",\"#b91c1c\",\"#9333ea\",\n          \"#0891b2\",\"#f59e0b\",\"#64748b\")\nBASE = {\"Line\",\"Area\",\"Bar\",\"Scatter\",\"Histogram\",\"Donut\"}\nALL = tuple(KINDS.values())\nTIME = {\"Line\",\"Area\",\"Stacked area\",\"Step\",\"Candlestick\",\"Sparkline\",\n        \"Slopegraph\",\"Bump chart\",\"Gantt\",\"Calendar heatmap\",\"Control chart\"}\nNEEDS = {\n\"Candlestick\":4,\"Dumbbell\":2,\"Bullet\":2,\"Tornado\":2,\n\"Bubble\":3,\"Control chart\":1,\"Radar\":3,\"Proportional-symbol map\":3,\n\"Gantt\":2,\"Sankey\":1,\"Heatmap\":1,\"Hexbin\":2,\"Grouped bars\":2,\n\"Stacked bars\":2,\"100% stacked bars\":2,\"Stacked area\":2,\"Bump chart\":2,\n\"Slopegraph\":2,\"Sunburst\":2,\"Choropleth map\":1,\n}\n\ndef advice(names, rows, number, numeric_columns):\n    nums = numeric_columns(names, rows)\n    nonnum = [n for n in names if n not in nums]\n    time = any(any(word in n.lower() for word in (\"year\",\"date\",\"time\",\"month\",\"day\")) for n in names)\n    count = len(rows)\n    entries = []\n    def add(kind, score, why, ok=True):\n        if ok:\n            entries.append((kind, score, why))\n    n = len(nums)\n    positive = bool(n and all((number(r.get(nums[0])) or 0) >= 0 for r in rows))\n    add(\"Bar\",90,\"Compare categories using a zero baseline.\",n>=1 and bool(nonnum))\n    add(\"Line\",96,\"Chronological measurements and changes.\",n>=1 and time)\n    add(\"Area\",76,\"Nonnegative magnitude over ordered samples.\",n>=1 and time and positive)\n    add(\"Scatter\",94,\"Two measured quantities; association is not causation.\",n>=2)\n    add(\"Histogram\",86 if count>=20 else 57,\"Count observations in numeric bins.\",n>=1)\n    add(\"Donut\",65,\"Parts must form an independently verified whole.\",n>=1 and positive and bool(nonnum) and count<=12)\n    add(\"Stacked area\",82,\"Components over common time points.\",time and n>=2 and positive)\n    add(\"Step\",90,\"Event-based discrete levels.\",time and n>=1)\n    add(\"Candlestick\",84,\"Requires ordered open/high/low/close measures.\",time and n>=4)\n    add(\"Sparkline\",73,\"Compact single-series trend.\",time and n>=1)\n    add(\"Slopegraph\",77,\"Compare two periods per category.\",bool(nonnum) and n>=2)\n    add(\"Bump chart\",69,\"Show changing ordinal ranks.\",time and n>=2)\n    add(\"Grouped bars\",87,\"Compare multiple measures by category.\",bool(nonnum) and n>=2)\n    add(\"Stacked bars\",75,\"Compare additive nonnegative components.\",bool(nonnum) and n>=2 and positive)\n    add(\"100% stacked bars\",70,\"Compare shares, not totals.\",bool(nonnum) and n>=2 and positive)\n    add(\"Lollipop\",72,\"Sparse categorical comparison.\",bool(nonnum) and n>=1)\n    add(\"Dumbbell\",78,\"Compare two measurements per category.\",bool(nonnum) and n>=2)\n    add(\"Bullet\",79,\"Actual vs target measures.\",bool(nonnum) and n>=2)\n    add(\"Waterfall\",70,\"Sequential additive changes.\",n>=1 and bool(nonnum))\n    add(\"Pareto\",79,\"Ranked contributions and cumulative share.\",n>=1 and positive and bool(nonnum))\n    add(\"Tornado\",75,\"Paired signed impact estimates.\",n>=2 and bool(nonnum))\n    add(\"Box plot\",85,\"Show quartiles, median, and range.\",n>=1 and count>=5)\n    add(\"Violin\",70,\"Estimate a distribution using smoothed density.\",n>=1 and count>=8)\n    add(\"Dot plot\",80,\"Individual observations.\",n>=1)\n    add(\"Density curve\",75,\"Smoothed numeric distribution.\",n>=1 and count>=8)\n    add(\"Bubble\",76,\"Two axes plus nonnegative size.\",n>=3)\n    add(\"Heatmap\",80,\"Numeric intensity by category or row.\",n>=1 and count>=2)\n    add(\"Hexbin\",79,\"Binned two-dimensional observations.\",n>=2 and count>=10)\n    add(\"Treemap\",76,\"Nonnegative composition.\",n>=1 and positive and bool(nonnum))\n    add(\"Waffle\",65,\"Discrete proportions from nonnegative parts.\",n>=1 and positive and bool(nonnum))\n    add(\"Sunburst\",62,\"Two-level category hierarchy and measures.\",n>=2 and bool(nonnum))\n    add(\"Sankey\",72,\"Source/target/weight flow records.\",len(nonnum)>=2 and n>=1)\n    add(\"Funnel\",76,\"Ordered nonincreasing process stages.\",n>=1 and bool(nonnum))\n    add(\"Gantt\",78,\"Tasks with numeric start/end or ISO dates.\",len(names)>=3)\n    add(\"Calendar heatmap\",75,\"Daily values by date.\",time and n>=1)\n    add(\"Control chart\",82,\"Monitored sequential measures; limits need assumptions.\",time and n>=1 and count>=5)\n    add(\"Gauge\",55,\"One bounded measurement with explicit scale.\",n>=1)\n    add(\"Radar\",60,\"Normalized measurements on common dimensions.\",n>=3)\n    add(\"Choropleth map\",60,\"Geographic regions require valid boundaries.\",n>=1 and bool(nonnum))\n    add(\"Proportional-symbol map\",76,\"Verified latitude, longitude and magnitude.\",n>=3)\n    return sorted(entries,key=lambda z:(-z[1],z[0]))\n\ndef render(rows, x_name, y_name, kind, num, s, width=920, height=550):\n    \"\"\"Return shapes; validation is intentionally strict about missing numeric data.\"\"\"\n    if kind not in ALL:\n        raise ValueError(\"Unknown chart: \"+str(kind))\n    if kind in BASE:\n        raise ValueError(\"Base renderer must handle \"+kind)\n    if not rows:\n        raise ValueError(\"No chart data\")\n    names = list(rows[0])\n    nums = [name for name in names if sum(num(r.get(name)) is not None for r in rows) >= max(1,math.ceil(.8*len(rows)))]\n    extra = [name for name in nums if name != y_name]\n    numeric_fields = [y_name]+extra if y_name in nums else nums\n    if not numeric_fields and kind not in (\"Gantt\",):\n        raise ValueError(kind+\" requires numeric values\")\n    def v(row, field):\n        x=num(row.get(field))\n        if x is None or not math.isfinite(x):\n            raise ValueError(kind+\" requires complete numeric field \"+field)\n        return x\n    def series(field):\n        return [v(row,field) for row in rows]\n    def require(k):\n        if len(numeric_fields)<k:\n            raise ValueError(kind+\" requires at least \"+str(k)+\" numeric fields\")\n    if kind not in (\"Gantt\",\"Calendar heatmap\",\"Choropleth map\"):\n        require(NEEDS.get(kind,1))\n    def pal(i): return COLORS[i%len(COLORS)]\n    a=[]\n    def put(t,**kw): a.append(s(t,**kw))\n    put(\"rect\",x=0,y=0,w=width,h=height,fill=\"white\")\n    put(\"text\",x=width/2,y=18,text=kind+\" — \"+str(y_name),size=15,\n        fill=\"#1f2937\",anchor=\"middle\")\n    L,T,R,B=78.,52.,width-46.,height-88.\n    def txt(x,y,t,color=\"#334155\",size=10,anchor=\"middle\"):\n        put(\"text\",x=x,y=y,text=str(t)[:35],fill=color,size=size,anchor=anchor)\n    def line(x,y,x2,y2,color=\"#2563eb\",w=2):\n        put(\"line\",x1=x,y1=y,x2=x2,y2=y2,fill=color,width=w)\n    def rect(x,y,w,h,color=\"#2563eb\"):\n        put(\"rect\",x=x,y=y,w=max(0,w),h=max(0,h),fill=color)\n    def dot(x,y,r=3,color=\"#2563eb\"):\n        put(\"circle\",cx=x,cy=y,r=max(.3,r),fill=color)\n    def poly(p,color): put(\"poly\",coords=p,fill=color)\n    def coord(values,lo=None,hi=None):\n        lo=min(values) if lo is None else lo\n        hi=max(values) if hi is None else hi\n        if lo==hi: hi=lo+1\n        return lambda v:B-(v-lo)/(hi-lo)*(B-T)\n    def axes(values,zero=False):\n        low=min(values+[0]) if zero else min(values)\n        high=max(values+[0]) if zero else max(values)\n        Y=coord(values,low,high)\n        line(L,T,L,B,\"#64748b\",1);line(L,B,R,B,\"#64748b\",1)\n        for k in range(5):\n            z=low+(high-low if high!=low else 1)*k/4\n            yy=Y(z);line(L,yy,R,yy,\"#e2e8f0\",1);txt(L-8,yy,f\"{z:.3g}\",anchor=\"end\")\n        return Y\n    def xpos(i,n):return L+(i+.5)*(R-L)/max(n,1)\n    values=series(numeric_fields[0]) if numeric_fields else [0.]*len(rows);n=len(rows)\n    labels=[str(row.get(x_name,i)) for i,row in enumerate(rows)]\n    if kind in (\"Step\",\"Sparkline\",\"Control chart\",\"Bump chart\",\"Stacked area\"):\n        if kind in (\"Stacked area\",\"Bump chart\"):\n            require(2)\n            fields=numeric_fields\n            sets=[series(f) for f in fields]\n            if kind==\"Stacked area\":\n                if any(q<0 for group in sets for q in group):raise ValueError(\"Stacked area requires nonnegative parts\")\n                totals=[sum(col) for col in zip(*sets)]\n                Y=axes(totals,True)\n                lower=[0.]*n\n                for j,group in enumerate(sets):\n                    upper=[x+y for x,y in zip(lower,group)]\n                    poly([(xpos(i,n),Y(v)) for i,v in enumerate(lower)]+\n                         [(xpos(i,n),Y(v)) for i,v in reversed(list(enumerate(upper)))],pal(j))\n                    lower=upper\n            else:\n                ranks=[[sorted([z[i] for z in sets],reverse=True).index(z[i])+1 for i in range(n)] for z in sets]\n                Y=coord(list(range(1,len(sets)+1)),len(sets)+.5,.5)\n                for j,group in enumerate(ranks):\n                    for i in range(n-1):line(xpos(i,n),Y(group[i]),xpos(i+1,n),Y(group[i+1]),pal(j))\n                    for i in range(n):dot(xpos(i,n),Y(group[i]),4,pal(j))\n        else:\n            if kind==\"Control chart\":\n                mean=sum(values)/n;sd=math.sqrt(sum((z-mean)**2 for z in values)/max(1,n-1))\n                Y=axes(values+[mean-3*sd,mean+3*sd])\n            else:Y=axes(values,kind==\"Step\")\n            for i in range(n-1):\n                x1,x2=xpos(i,n),xpos(i+1,n)\n                if kind==\"Step\":\n                    line(x1,Y(values[i]),x2,Y(values[i]),w=2)\n                    line(x2,Y(values[i]),x2,Y(values[i+1]),w=2)\n                else:line(x1,Y(values[i]),x2,Y(values[i+1]),w=2)\n            if kind==\"Control chart\":\n                mean=sum(values)/n;sd=math.sqrt(sum((z-mean)**2 for z in values)/max(1,n-1))\n                for threshold,c in ((mean,\"#16a34a\"),(mean+3*sd,\"#dc2626\"),(mean-3*sd,\"#dc2626\")):\n                    line(L,Y(threshold),R,Y(threshold),c,1)\n                txt(R-8,T+12,\"Illustrative ±3 SD limits; verify process stability\",size=9,anchor=\"end\")\n            if kind==\"Sparkline\":\n                for i,z in enumerate(values):dot(xpos(i,n),Y(z),2)\n    elif kind in (\"Grouped bars\",\"Stacked bars\",\"100% stacked bars\",\"Slopegraph\",\"Dumbbell\",\"Bullet\",\"Tornado\",\"Candlestick\"):\n        require(4 if kind==\"Candlestick\" else 2)\n        fields=numeric_fields[:4] if kind==\"Candlestick\" else numeric_fields\n        sets=[series(f) for f in fields]\n        if kind==\"Candlestick\":\n            # Expected order: open, high, low, close; no price values fabricated.\n            op,high,low,close=sets\n            if any(not (l<=min(o,c)<=max(o,c)<=h) for o,h,l,c in zip(op,high,low,close)):\n                raise ValueError(\"Candlestick fields must be ordered Open, High, Low, Close\")\n            Y=axes(low+high)\n            for i,(o,h,l,c) in enumerate(zip(op,high,low,close)):\n                x=xpos(i,n);line(x,Y(h),x,Y(l),\"#334155\")\n                rect(x-7,min(Y(o),Y(c)),14,max(1,abs(Y(o)-Y(c))),\"#16a34a\" if c>=o else \"#dc2626\")\n        elif kind==\"Slopegraph\":\n            require(2);Y=axes(sets[0]+sets[1])\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=L+(i+.5)*(R-L)/max(n,1)\n                line(x-12,Y(u),x+12,Y(w),pal(i),2)\n        elif kind==\"Dumbbell\":\n            Y=axes(sets[0]+sets[1])\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n)\n                line(x-12,Y(u),x+12,Y(w),\"#94a3b8\",2)\n                dot(x-12,Y(u),5,pal(0));dot(x+12,Y(w),5,pal(1))\n        elif kind==\"Tornado\":\n            Y=axes([z for group in sets[:2] for z in group]+[0],True)\n            for i,(u,w) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n);dx=(R-L)/n\n                for j,z in enumerate((u,w)):\n                    yy=Y(z);rect(x-dx*.36+j*dx*.34,min(yy,Y(0)),dx*.3,abs(yy-Y(0)),pal(j))\n        elif kind==\"Bullet\":\n            Y=axes(sets[0]+sets[1],True)\n            for i,(actual,target) in enumerate(zip(sets[0],sets[1])):\n                x=xpos(i,n);dx=(R-L)/n\n                rect(x-dx*.27,Y(max(0,actual)),dx*.54,abs(Y(actual)-Y(0)),pal(i))\n                line(x-dx*.3,Y(target),x+dx*.3,Y(target),\"#111827\",3)\n        else:\n            totals=[sum(z) for z in zip(*sets)]\n            if kind in (\"Stacked bars\",\"100% stacked bars\") and any(q<0 for group in sets for q in group):\n                raise ValueError(\"Stacks require nonnegative components\")\n            if kind==\"100% stacked bars\" and any(z<=0 for z in totals):\n                raise ValueError(\"Each percentage stack requires a positive total\")\n            chartmax=[100]*n if kind==\"100% stacked bars\" else totals if kind==\"Stacked bars\" else [z for group in sets for z in group]\n            Y=axes(chartmax,True);dx=(R-L)/n\n            for i in range(n):\n                base=0\n                for j,group in enumerate(sets):\n                    val=group[i]/totals[i]*100 if kind==\"100% stacked bars\" else group[i]\n                    if kind==\"Grouped bars\":\n                        x=L+i*dx+(j+.1)*dx/len(sets);w=dx*.8/len(sets)\n                        rect(x,min(Y(0),Y(val)),w,abs(Y(0)-Y(val)),pal(j))\n                    else:\n                        rect(L+(i+.2)*dx,Y(base+val),dx*.6,max(.5,Y(base)-Y(base+val)),pal(j))\n                        base+=val\n    elif kind in (\"Lollipop\",\"Waterfall\",\"Pareto\",\"Funnel\",\"Gauge\"):\n        if kind==\"Gauge\":\n            if n!=1:raise ValueError(\"Gauge needs exactly one measurement\")\n            bound=series(numeric_fields[1])[0] if len(numeric_fields)>1 else 100.\n            if bound<=0 or not 0<=values[0]<=bound:raise ValueError(\"Gauge requires 0 <= value <= positive maximum\")\n            frac=values[0]/bound\n            rect(L,B-70,(R-L),35,\"#e2e8f0\");rect(L,B-70,(R-L)*frac,35,pal(0))\n            txt((L+R)/2,B-90,f\"{values[0]:g} / {bound:g}\",size=18)\n        elif kind==\"Pareto\":\n            if any(z<0 for z in values) or sum(values)<=0:raise ValueError(\"Pareto requires nonnegative contributions\")\n            vv=sorted(values,reverse=True);Y=axes(vv,True);dx=(R-L)/n\n            acc=0\n            for i,z in enumerate(vv):\n                rect(L+(i+.2)*dx,Y(z),dx*.6,Y(0)-Y(z),pal(0))\n                acc+=z;dot(xpos(i,n),B-(acc/sum(vv))*(B-T),3,pal(1))\n        elif kind==\"Funnel\":\n            if any(z<0 for z in values) or any(a<b for a,b in zip(values,values[1:])):\n                raise ValueError(\"Funnel stages must be nonnegative and nonincreasing\")\n            m=max(values) or 1\n            for i,z in enumerate(values):\n                w=(R-L)*z/m;h=(B-T)/n*.7\n                rect((L+R-w)/2,T+i*(B-T)/n,w,h,pal(i))\n                txt((L+R)/2,T+i*(B-T)/n+12,labels[i]+\" \"+f\"{z:g}\",size=9)\n        else:\n            cumulative=[0]\n            for v0 in values:cumulative.append(cumulative[-1]+v0)\n            Y=axes(cumulative if kind==\"Waterfall\" else values,True);dx=(R-L)/n;current=0\n            for i,z in enumerate(values):\n                if kind==\"Waterfall\":\n                    new=current+z;y1,y2=Y(current),Y(new)\n                    rect(L+(i+.2)*dx,min(y1,y2),dx*.6,abs(y2-y1),pal(0) if z>=0 else pal(3))\n                    current=new\n                else:\n                    line(xpos(i,n),Y(0),xpos(i,n),Y(z),pal(0))\n                    dot(xpos(i,n),Y(z),5)\n    elif kind in (\"Box plot\",\"Violin\",\"Dot plot\",\"Density curve\"):\n        seq=sorted(values);m=len(seq)\n        def quant(p):\n            i=(m-1)*p;lo=math.floor(i);hi=math.ceil(i)\n            return seq[lo]*(hi-i)+seq[hi]*(i-lo) if hi!=lo else seq[lo]\n        Y=axes(values)\n        if kind==\"Box plot\":\n            q1,med,q3=quant(.25),quant(.5),quant(.75)\n            iqr=q3-q1\n            whisk=[v for v in seq if q1-1.5*iqr<=v<=q3+1.5*iqr]\n            l,h=(min(whisk),max(whisk)) if whisk else (q1,q3)\n            x=(L+R)/2;line(x,Y(l),x,Y(h))\n            rect(x-65,Y(q3),130,max(1,Y(q1)-Y(q3)),\"#bfdbfe\")\n            line(x-65,Y(med),x+65,Y(med),\"#1e3a8a\",3)\n            for z in seq:\n                if z<l or z>h:dot(x,Y(z),3,\"#dc2626\")\n        elif kind==\"Dot plot\":\n            for i,z in enumerate(values):\n                x=(L+R)/2+(((i*13)%11)-5)*min(6,(R-L)/25)\n                dot(x,Y(z),3,pal(i))\n        else:\n            if m<3:raise ValueError(kind+\" needs at least three samples\")\n            sd=math.sqrt(sum((z-sum(seq)/m)**2 for z in seq)/max(1,m-1))\n            bw=max(1e-9,1.06*sd*m**(-.2),(max(seq)-min(seq))/50)\n            pts=[]\n            for i in range(85):\n                z=min(seq)+(max(seq)-min(seq))*i/84 if max(seq)>min(seq) else min(seq)+(i-42)*bw/8\n                d=sum(math.exp(-.5*((z-v)/bw)**2) for v in seq)/(m*bw*math.sqrt(2*math.pi))\n                pts.append((z,d))\n            peak=max(z for _,z in pts) or 1\n            if kind==\"Density curve\":\n                for p,q in zip(pts,pts[1:]):\n                    line(L+p[1]/peak*(R-L),Y(p[0]),L+q[1]/peak*(R-L),Y(q[0]))\n            else:\n                x=(L+R)/2;poly([(x-90*d/peak,Y(z)) for z,d in pts]+\n                    [(x+90*d/peak,Y(z)) for z,d in reversed(pts)],\"#93c5fd\")\n    elif kind in (\"Bubble\",\"Heatmap\",\"Hexbin\",\"Radar\",\"Proportional-symbol map\",\"Choropleth map\"):\n        if kind==\"Choropleth map\":\n            geometry=next((f for f in names if f.lower() in (\"geometry\",\"geojson\",\"polygon\")),None)\n            if geometry is None:\n                raise ValueError(\"Choropleth requires a GeoJSON geometry column\")\n            import json\n            polygons=[]\n            for row in rows:\n                try:\n                    g=row[geometry]\n                    if isinstance(g,str):g=json.loads(g)\n                    if g.get(\"type\")==\"Feature\":g=g[\"geometry\"]\n                    if g.get(\"type\")==\"Polygon\": parts=[g[\"coordinates\"]]\n                    elif g.get(\"type\")==\"MultiPolygon\":parts=g[\"coordinates\"]\n                    else:raise ValueError(\"Expected Polygon or MultiPolygon\")\n                    polygons.append([[[(float(pt[0]),float(pt[1])) for pt in ring] for ring in rings] for rings in parts])\n                except (KeyError,TypeError,IndexError,ValueError) as exc:\n                    raise ValueError(\"Invalid GeoJSON geometry\") from exc\n            pts=[xy for regions in polygons for rings in regions for ring in rings for xy in ring]\n            if not pts:raise ValueError(\"GeoJSON polygons are empty\")\n            minx,maxx=min(x for x,y in pts),max(x for x,y in pts)\n            miny,maxy=min(y for x,y in pts),max(y for x,y in pts)\n            low,high=min(values),max(values)\n            for i,regions in enumerate(polygons):\n                q=(values[i]-low)/(high-low or 1)\n                color=f\"#{int(220-180*q):02x}{int(235-125*q):02x}{int(250-40*q):02x}\"\n                for rings in regions:\n                    if rings:\n                        poly([(L+(x-minx)/(maxx-minx or 1)*(R-L),\n                               B-(y-miny)/(maxy-miny or 1)*(B-T))\n                              for x,y in rings[0]],color)\n            txt((L+R)/2,B+12,\"User-provided GeoJSON geometry\",size=9)\n        elif kind==\"Proportional-symbol map\":\n            require(3)\n            # Latitude/longitude projection of site coordinates; no political boundaries implied.\n            lat=series(numeric_fields[0]);lon=series(numeric_fields[1]);mag=series(numeric_fields[2])\n            if any(abs(z)>90 for z in lat) or any(abs(z)>180 for z in lon) or any(z<0 for z in mag):\n                raise ValueError(\"Requires latitude [-90,90], longitude [-180,180], nonnegative sizes\")\n            for i,(y,x,z) in enumerate(zip(lat,lon,mag)):\n                dot(L+(x+180)/360*(R-L),T+(90-y)/180*(B-T),3+17*math.sqrt(z/(max(mag) or 1)),pal(i))\n        elif kind==\"Radar\":\n            vals=[series(f)[0] for f in numeric_fields]\n            if len(rows)!=1 or any(z<0 or z>100 for z in vals):\n                raise ValueError(\"Radar expects one row and normalized fields in 0–100\")\n            cx,cy=(L+R)/2,(T+B)/2;r=min(R-L,B-T)*.38\n            for step in range(1,5):\n                poly([(cx+r*step/4*math.sin(2*math.pi*i/len(vals)),\n                       cy-r*step/4*math.cos(2*math.pi*i/len(vals))) for i in range(len(vals))],\"#e2e8f0\")\n            poly([(cx+r*z/100*math.sin(2*math.pi*i/len(vals)),\n                   cy-r*z/100*math.cos(2*math.pi*i/len(vals))) for i,z in enumerate(vals)],\"#93c5fd\")\n        elif kind==\"Heatmap\":\n            fields=numeric_fields\n            cells=[[v(row,f) for f in fields] for row in rows]\n            lo=min(map(min,cells));hi=max(map(max,cells));dx=(R-L)/len(fields);dy=(B-T)/n\n            for i,row in enumerate(cells):\n                for j,z in enumerate(row):\n                    p=(z-lo)/(hi-lo or 1);color=f\"#{int(230-190*p):02x}{int(240-140*p):02x}{int(255-35*p):02x}\"\n                    rect(L+j*dx,T+i*dy,dx*.96,dy*.96,color)\n        elif kind==\"Hexbin\":\n            require(2);xx=series(numeric_fields[0]);yy=series(numeric_fields[1])\n            bins=defaultdict(int)\n            minx,maxx=min(xx),max(xx);miny,maxy=min(yy),max(yy)\n            for x,y in zip(xx,yy):\n                ix=min(15,int((x-minx)/(maxx-minx or 1)*16))\n                iy=min(9,int((y-miny)/(maxy-miny or 1)*10))\n                bins[ix,iy]+=1\n            for (ix,iy),count in bins.items():\n                cx=L+(ix+.5)*(R-L)/16;cy=T+(iy+.5)*(B-T)/10;r=min((R-L)/18,(B-T)/12)\n                poly([(cx+r*math.cos(math.pi*j/3),cy+r*math.sin(math.pi*j/3)) for j in range(6)],\n                     COLORS[min(7,int(count/max(bins.values())*7))])\n        else:\n            require(3);xx=series(numeric_fields[0]);yy=series(numeric_fields[1]);sz=series(numeric_fields[2])\n            if any(z<0 for z in sz):raise ValueError(\"Bubble sizes must be nonnegative\")\n            Y=axes(yy);lo,hi=min(xx),max(xx)\n            for i,(x,y,z) in enumerate(zip(xx,yy,sz)):\n                dot(L+(x-lo)/(hi-lo or 1)*(R-L),Y(y),2+16*math.sqrt(z/(max(sz) or 1)),pal(i))\n    elif kind in (\"Treemap\",\"Waffle\",\"Sunburst\"):\n        if any(z<0 for z in values) or sum(values)<=0:\n            raise ValueError(kind+\" requires nonnegative parts of a positive total\")\n        total=sum(values)\n        if kind==\"Waffle\":\n            allocated=[int(round(sum(values[:i+1])/total*100))-int(round(sum(values[:i])/total*100)) for i in range(n)]\n            cells=[j for j,k in enumerate(allocated) for _ in range(k)]\n            for i,j in enumerate(cells[:100]):\n                rect(L+(i%10)*(R-L)/10,T+(i//10)*(B-T)/10,(R-L)/10-2,(B-T)/10-2,pal(j))\n        elif kind==\"Treemap\":\n            pos=L\n            for i,z in enumerate(values):\n                w=(R-L)*z/total;rect(pos,T,w,B-T,pal(i))\n                if w>40:txt(pos+w/2,(T+B)/2,labels[i],color=\"white\")\n                pos+=w\n        else:\n            require(2)\n            # Parent totals form inner ring, leaf values outer ring.\n            angle=0;cx,cy=(L+R)/2,(T+B)/2;r=min(R-L,B-T)*.4\n            for i,z in enumerate(values):\n                sweep=360*z/total\n                if sweep>0:put(\"arc\",cx=cx,cy=cy,r=r,start=angle,sweep=sweep,fill=pal(i))\n                angle+=sweep\n            dot(cx,cy,r*.45,\"white\")\n    elif kind==\"Sankey\":\n        non=[f for f in names if f not in numeric_fields]\n        if len(non)<2:raise ValueError(\"Sankey requires source and target text columns\")\n        if any(z<0 for z in values):raise ValueError(\"Flow weights must be nonnegative\")\n        sources=list(dict.fromkeys(str(r[non[0]]) for r in rows))\n        targets=list(dict.fromkeys(str(r[non[1]]) for r in rows))\n        sy={v:T+(i+.5)*(B-T)/len(sources) for i,v in enumerate(sources)}\n        ty={v:T+(i+.5)*(B-T)/len(targets) for i,v in enumerate(targets)}\n        for i,(row,z) in enumerate(zip(rows,values)):\n            line(L+30,sy[str(row[non[0]])],R-30,ty[str(row[non[1]])],pal(i),\n                 max(1,8*z/(max(values) or 1)))\n        for k,y in sy.items():txt(L,y,k,anchor=\"start\")\n        for k,y in ty.items():txt(R,y,k,anchor=\"end\")\n    elif kind in (\"Gantt\",\"Calendar heatmap\"):\n        def dateval(t):\n            try:return datetime.date.fromisoformat(str(t)[:10]).toordinal()\n            except ValueError:return num(t)\n        if kind==\"Gantt\":\n            other=next((f for f in names if f!=x_name and f!=y_name),None)\n            if not other:raise ValueError(\"Gantt requires task, start and end columns\")\n            starts=[dateval(r[y_name]) for r in rows]\n            ends=[dateval(r[other]) for r in rows]\n            if any(v is None for v in starts+ends) or any(e<z for z,e in zip(starts,ends)):\n                raise ValueError(\"Gantt needs valid start and end values\")\n            lo,hi=min(starts),max(ends);span=hi-lo or 1\n            for i,(z,e) in enumerate(zip(starts,ends)):\n                rect(L+(z-lo)/span*(R-L),T+(i+.1)*(B-T)/n,\n                     max(2,(e-z)/span*(R-L)),.7*(B-T)/n,pal(i))\n        else:\n            dates=[]\n            for row in rows:\n                try: dates.append(datetime.date.fromisoformat(str(row[x_name])[:10]))\n                except ValueError: raise ValueError(\"Calendar heatmap requires ISO date column as X\")\n            start=min(dates)\n            for i,(d,z) in enumerate(zip(dates,values)):\n                week=(d-start).days//7;dow=d.weekday()\n                x=L+week*19;y=T+dow*35\n                if x>R:raise ValueError(\"Calendar range exceeds available preview width\")\n                rect(x,y,16,30,COLORS[min(7,int((z-min(values))/(max(values)-min(values) or 1)*7))])\n    else:\n        raise ValueError(\"Chart renderer not implemented: \"+kind)\n    txt((L+R)/2,height-32,x_name,size=11)\n    return a\n", _atlas_fallback)
+    ALL, BASE, KINDS, render, advice = (_atlas_fallback[name] for name in ("ALL", "BASE", "KINDS", "render", "advice"))
 
 # Advanced data-driven chart engine (41–80). Standard library only.
 # All renderers emit the existing Tkinter/SVG shape protocol.
@@ -1076,7 +1078,7 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
         g=groups("cluster");v=vals("silhouette")
         if any(not -1<=x<=1 for x in v):raise ValueError("Silhouette outside [-1,1]")
         X,Y=axes(v,[0,len(rows)+len(g)],"Silhouette coefficient","Samples",(-1,1),(0,len(rows)+len(g)))
-        line(X(0),T,X(0),B,grey,1);line(X(sum(v)/len(v)),T,X(sum(v)/len(v)),orange,1)
+        line(X(0),T,X(0),B,grey,1);line(X(sum(v)/len(v)),T,X(sum(v)/len(v)),B,orange,1)
         index=0
         for j,(c,rs) in enumerate(g.items()):
             start=index
@@ -1417,6 +1419,303 @@ def chart_advice(names,rows):
     return sorted(ranked,key=lambda z:(-z[1],z[0]))[:3]
 
 
+# Canonical synthetic fixture data for every supported renderer.
+_TEMPLATE_BASIC=[
+ {"Label":"A","Value":2,"Second":3,"Third":5,"Fourth":4},
+ {"Label":"B","Value":4,"Second":6,"Third":8,"Fourth":5},
+ {"Label":"C","Value":3,"Second":5,"Third":6,"Fourth":4},
+ {"Label":"D","Value":5,"Second":9,"Third":10,"Fourth":6},
+ {"Label":"E","Value":6,"Second":11,"Third":12,"Fourth":8},
+ {"Label":"F","Value":7,"Second":12,"Third":14,"Fourth":9},
+ {"Label":"G","Value":8,"Second":13,"Third":15,"Fourth":11},
+ {"Label":"H","Value":9,"Second":14,"Third":16,"Fourth":12},
+ {"Label":"I","Value":10,"Second":15,"Third":17,"Fourth":13},
+ {"Label":"J","Value":11,"Second":16,"Third":18,"Fourth":14},
+]
+def _original_fixture(kind):
+    if kind=="Candlestick":
+        return ([{"Date":f"2026-11-{i+1:02d}","Open":4+i,"High":7+i,"Low":2+i,"Close":5+i} for i in range(6)],"Date","Open")
+    if kind=="Scatter":
+        return (_TEMPLATE_BASIC,"Second","Value")
+    if kind=="Radar":
+        return ([{"Category":"Device","A":20,"B":40,"C":60,"D":80}],"Category","A")
+    if kind=="Gauge":
+        return ([{"Label":"Power","Value":60,"Maximum":100}],"Label","Value")
+    if kind=="Sankey":
+        return ([{"Source":"GPU","Target":"Compute","Value":10},
+                 {"Source":"Power","Target":"Compute","Value":15}],"Source","Value")
+    if kind=="Gantt":
+        return ([{"Task":"Rack A","Start":"2026-11-01","End":"2026-11-10"},
+                 {"Task":"Rack B","Start":"2026-11-05","End":"2026-11-16"}],"Task","Start")
+    if kind=="Calendar heatmap":
+        return ([{"Date":f"2026-11-{i+1:02d}","Value":i+1} for i in range(10)],"Date","Value")
+    if kind=="Choropleth map":
+        return ([{"State":"Region A","Value":10,"geometry":json.dumps({"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1],[0,0]]]})},
+                 {"State":"Region B","Value":20,"geometry":json.dumps({"type":"Polygon","coordinates":[[[1,0],[2,0],[2,1],[1,1],[1,0]]]})}],"State","Value")
+    if kind=="Proportional-symbol map":
+        return ([{"Location":"A","Latitude":47,"Longitude":-122,"MW":10},
+                 {"Location":"B","Latitude":35,"Longitude":-115,"MW":20}],"Location","Latitude")
+    if kind=="Funnel":
+        return ([{"Label":"All","Value":100},{"Label":"Qualified","Value":80},{"Label":"Accepted","Value":50}],"Label","Value")
+    if kind=="100% stacked bars":
+        return (_TEMPLATE_BASIC,"Label","Value")
+    if kind=="Bump chart":
+        return (_TEMPLATE_BASIC,"Label","Value")
+    return _TEMPLATE_BASIC,"Label","Value"
+
+def _fixture_records(fields, values):
+    return [dict(zip(fields.split(), row)) for row in values]
+
+def _advanced_fixture(key):
+    values = _fixture_records("value", [(2,), (4,), (3,), (8,), (6,), (5,), (9,), (7,)])
+    if key in ("qq", "pp", "ecdf", "acf", "pacf", "lag", "loadduration"):
+        return values
+    if key=="ridgeline":
+        return _fixture_records("group value",[("A",2),("A",3),("A",5),("B",4),("B",6),("B",7)])
+    if key=="forest":return _fixture_records("label estimate lower upper",[("A",2,1,3),("B",4,2,6)])
+    if key=="errorbar":return _fixture_records("x estimate lower upper",[(1,2,1,3),(2,4,2,6)])
+    if key=="residual":return _fixture_records("fitted observed",[(1,2),(2,1),(3,4)])
+    if key=="bode":return _fixture_records("frequency gain_db phase_deg",[(1,10,-5),(10,4,-45),(100,-8,-120)])
+    if key=="nyquist":return _fixture_records("real imag",[(1,0),(.2,-.6),(-.3,-.2)])
+    if key=="smith":return _fixture_records("real imag",[(.1,0),(.2,.3),(-.3,.2)])
+    if key=="nichols":return _fixture_records("phase_deg gain_db",[(-10,8),(-50,3),(-110,-9)])
+    if key=="rootlocus":return _fixture_records("gain real imag branch",[(0,-1,0,"A"),(1,-2,1,"A"),(0,-1,0,"B"),(1,-2,-1,"B")])
+    if key=="spectrogram":return _fixture_records("time frequency power",[(0,10,1),(0,20,2),(1,10,5),(1,20,3)])
+    if key=="psd":return _fixture_records("frequency psd",[(1,.1),(2,.5),(3,.2)])
+    if key=="quiver":return _fixture_records("x y u v",[(0,0,1,2),(1,1,-2,1),(2,1,0,1)])
+    if key=="streamline":return _fixture_records("path x y",[("A",0,0),("A",1,1),("A",2,1)])
+    if key=="contour":return _fixture_records("level path x y",[(10,"A",0,0),(10,"A",1,1),(20,"B",1,0),(20,"B",2,1)])
+    if key in ("scatter3d","surface3d"):return _fixture_records("x y z",[(0,0,1),(0,1,2),(1,0,3),(1,1,5)])
+    if key=="mesh3d":return _fixture_records("face x y z",[("A",0,0,0),("A",1,0,1),("A",0,1,2),("B",1,0,1),("B",1,1,3),("B",0,1,2)])
+    if key=="isosurface":return [dict(r,level=10) for r in _advanced_fixture("mesh3d")]
+    if key=="ternary":return _fixture_records("a b c",[(.2,.3,.5),(.5,.2,.3),(.1,.1,.8)])
+    if key in ("parallel","scattermatrix"):return _fixture_records("a b c",[(1,3,6),(2,2,4),(3,5,2)])
+    if key=="carpet":return _fixture_records("u v x y",[(0,0,0,0),(0,1,1,2),(1,0,2,1),(1,1,3,4)])
+    if key=="polar":return _fixture_records("angle_deg radius",[(0,1),(90,3),(180,2),(270,1)])
+    if key=="icicle":return _fixture_records("path value",[("A/one",4),("A/two",2),("B/three",3)])
+    if key=="ohlc":return _fixture_records("date open high low close",[("2026-01-01",4,8,3,7),("2026-01-02",7,9,5,6)])
+    if key=="fan":return _fixture_records("time median lower50 upper50 lower90 upper90",[(1,5,4,6,3,7),(2,6,4,8,2,10),(3,8,5,11,1,15)])
+    if key=="horizon":return _fixture_records("time value",[(1,-3),(2,2),(3,5),(4,-4)])
+    if key=="streamgraph":return _fixture_records("time a b c",[(1,3,2,4),(2,5,1,2),(3,2,5,3)])
+    if key=="drawdown":return _fixture_records("time value",[(1,100),(2,120),(3,90),(4,130)])
+    if key=="orderbook":return _fixture_records("side price quantity",[("bid",99,2),("bid",98,3),("ask",101,2),("ask",102,4)])
+    if key=="learning":return _fixture_records("cumulative value",[(1,100),(2,90),(4,80),(8,70)])
+    if key=="paretofrontier":return _fixture_records("x y",[(1,8),(2,6),(3,9),(4,3)])
+    if key=="network":return _fixture_records("source target",[("A","B"),("B","C"),("C","D"),("D","A")])
+    raise AssertionError(key)
+
+
+TEMPLATE_VERSION = 1
+TEMPLATE_SOURCE = "synthetic regression fixture; not measured data"
+
+
+def template_fixture(chart_id):
+    """Return fresh rows and the exact axis choices used in the renderer audit."""
+    if chart_id not in KINDS:
+        raise ValueError("Unknown chart ID: " + str(chart_id))
+    if chart_id in MORE_FIELDS:
+        rows = more_fixture(chart_id)
+    elif chart_id in EXTENDED_FIELDS:
+        rows = _advanced_fixture(chart_id)
+    else:
+        rows, x, y = _original_fixture(KINDS[chart_id])
+        return [dict(row) for row in rows], x, y
+    names = list(rows[0])
+    return rows, names[0], names[-1]
+
+
+def chart_template(chart_id):
+    """Versioned, editable recipe. Example rows are explicitly synthetic."""
+    rows, x, y = template_fixture(chart_id)
+    record = next(r for r in load_catalog() if r["id"] == chart_id)
+    required = MORE_FIELDS.get(chart_id, EXTENDED_FIELDS.get(chart_id))
+    input_mode = "named_fields" if required is not None else "axis_selected"
+    legacy_notes = {
+        "candlestick": "Choose Open for Y; remaining numeric columns must be High, Low, Close in that order.",
+        "gantt": "Use task/category for X and start for Y; the third column is end. Use ISO dates or consistent numeric offsets.",
+        "calendar": "Use ISO date for X, numeric value for Y.",
+        "choropleth": "Choose region/category for X and value for Y; include geometry, geojson or polygon as a GeoJSON Polygon/MultiPolygon.",
+        "symbolMap": "Choose latitude for Y; remaining numeric fields must be longitude and nonnegative magnitude in that order.",
+        "sankey": "Supply source and target as the first two nonnumeric columns; choose nonnegative flow weight for Y.",
+        "radar": "One row; at least three complete normalized numeric columns (0–100).",
+        "bubble": "Choose the first numeric coordinate for Y; second numeric coordinate and nonnegative size follow.",
+        "parallel": "Supply 3–8 complete numeric variables.",
+        "scattermatrix": "Supply 3–8 complete numeric variables.",
+        "streamgraph": "Named time field plus at least two complete numeric component columns.",
+    }
+    return {
+        "schema_version": TEMPLATE_VERSION,
+        "chart_id": chart_id,
+        "name": record["name"],
+        "number": record["number"],
+        "family": record["family"],
+        "input_mode": input_mode,
+        "input_notes": legacy_notes.get(chart_id, "Keep example column order for positional formats; choose X/Y explicitly." if required is None else "Use required named fields; the renderer enforces numerical and domain constraints."),
+        "required_named_fields": list(required or ()),
+        "example_columns": list(rows[0]),
+        "best_for": record.get("bestFor", ""),
+        "caution": record.get("caution", ""),
+        "x": x,
+        "y": y,
+        "metadata": {
+            "title": "",
+            "source": TEMPLATE_SOURCE,
+            "units": "",
+            "period": "",
+            "data_status": "synthetic",
+        },
+        "rows": rows,
+    }
+
+
+def template_json(template):
+    return json.dumps(template, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+
+
+def template_csv(rows):
+    names = list(dict.fromkeys(key for row in rows for key in row))
+    out = io.StringIO(newline="")
+    writer = csv.DictWriter(out, fieldnames=names)
+    writer.writeheader()
+    writer.writerows({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in row.items()} for row in rows)
+    return out.getvalue()
+
+
+def read_template(template, raw_data=None):
+    """Validate a recipe and optional CSV/TSV/JSON replacement using the native renderer.
+
+    Descriptive catalog fields are informative; the current native renderer is authoritative.
+    Named fields use case-insensitive matching. Axis labels must match the actual headers.
+    """
+    if not isinstance(template, dict) or type(template.get("schema_version")) is not int or template["schema_version"] != TEMPLATE_VERSION:
+        raise ValueError("Expected SmartChart template schema_version 1")
+    key = template.get("chart_id")
+    if not isinstance(key, str) or key not in KINDS:
+        raise ValueError("Unknown chart_id: " + str(key))
+    metadata = template.get("metadata", {})
+    if not isinstance(metadata, dict) or any(not isinstance(value, str) for value in metadata.values()):
+        raise ValueError("Template metadata values must be strings")
+    if metadata.get("data_status", "unspecified") not in {"synthetic", "observed", "reported", "estimated", "projected", "mixed", "unspecified"}:
+        raise ValueError("Unknown data_status")
+    if raw_data is None:
+        if not isinstance(template.get("rows"), list) or not all(isinstance(row, dict) for row in template["rows"]):
+            raise ValueError("Template rows must be JSON records")
+        raw_data = json.dumps(template["rows"], allow_nan=False)
+    names, rows = parse_data(raw_data)
+    if len({name.strip().lower() for name in names}) != len(names):
+        raise ValueError("Ambiguous case-insensitive column names")
+    axes = []
+    for field in ("x", "y"):
+        value = template.get(field)
+        if not isinstance(value, str):
+            raise ValueError("Template axis " + field + " must be a column name")
+        actual = next((name for name in names if name == value), None)
+        if actual is None and (key in MORE_FIELDS or key in EXTENDED_FIELDS):
+            actual = next((name for name in names if name.strip().lower() == value.strip().lower()), None)
+        if actual is None:
+            raise ValueError("Template axis " + field + " is not in the dataset: " + value)
+        axes.append(actual)
+    x, y = axes
+    shapes = build_shapes(rows, x, y, KINDS[key])
+    # Canvas and SVG share these primitives; reject nonnumeric coordinates,
+    # unsupported shapes and invalid colors before exporting or previewing.
+    coordinate_fields = {
+        "rect": ("x", "y", "w", "h"), "line": ("x1", "y1", "x2", "y2"),
+        "circle": ("cx", "cy", "r"), "poly": (),
+        "arc": ("cx", "cy", "r", "start", "sweep"), "text": ("x", "y"),
+    }
+    def finite(value):
+        return type(value) in (float, int) and math.isfinite(value)
+    if len(shapes) < 3:
+        raise ValueError("Renderer produced incomplete geometry")
+    for kind, props in shapes:
+        if kind not in coordinate_fields or any(not finite(props.get(field)) for field in coordinate_fields[kind]):
+            raise ValueError("Renderer produced invalid " + kind + " coordinates")
+        if kind == "poly" and any(len(point) != 2 or not all(finite(v) for v in point) for point in props["coords"]):
+            raise ValueError("Renderer produced invalid polygon coordinates")
+        if any(field in props and not finite(props[field]) for field in ("width", "size")):
+            raise ValueError("Renderer produced invalid width or font size")
+        if not isinstance(props.get("fill", "#000000"), str):
+            raise ValueError("Renderer produced invalid color")
+    return names, rows, x, y, shapes
+
+
+def template_svg(template, raw_data=None):
+    """Render recipe data (not an illustration) through the shared SVG engine.
+
+    The native theme and geometry are preserved; metadata is stored accessibly in SVG.
+    """
+    _, _, _, _, shapes = read_template(template, raw_data)
+    metadata = template.get("metadata", {})
+    title = metadata.get("title") or KINDS[template["chart_id"]]
+    description = "; ".join(f"{field}: {metadata[field]}" for field in ("source", "units", "period", "data_status") if metadata.get(field))
+    svg = svg_document(shapes)
+    first, rest = svg.split("\n", 1)
+    return first + "\n<title>" + escape(title) + "</title>\n<desc>" + escape(description) + "</desc>\n" + rest
+
+
+def export_templates(directory):
+    """Create versioned JSON recipes, editable CSVs, live SVG examples and a searchable index."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    index = []
+    for record in load_catalog():
+        key = record["id"]
+        recipe = chart_template(key)
+        stem = f'{record["number"]:03d}-{key}'
+        paths = {"template": stem + ".json", "data": stem + ".csv", "preview": stem + ".svg"}
+        (directory / paths["template"]).write_text(template_json(recipe), encoding="utf-8")
+        (directory / paths["data"]).write_bytes(template_csv(recipe["rows"]).encode("utf-8"))
+        (directory / paths["preview"]).write_text(template_svg(recipe), encoding="utf-8")
+        index.append({field: value for field, value in recipe.items() if field not in ("rows", "metadata")} | paths)
+    (directory / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return index
+
+
+def template_cli(argv):
+    """Offline authoring commands; do not open a Tk window."""
+    import argparse
+    parser = argparse.ArgumentParser(description="SmartChart template authoring (stable chart IDs)")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--list-templates", action="store_true", help="List all IDs, names and input columns as JSON")
+    mode.add_argument("--template", metavar="ID", help="Create an editable synthetic recipe")
+    mode.add_argument("--export-templates", metavar="DIR", type=Path, help="Generate the entire template library")
+    mode.add_argument("--validate-template", metavar="JSON", type=Path, help="Validate recipe/data")
+    mode.add_argument("--render-template", metavar="JSON", type=Path, help="Generate SVG")
+    parser.add_argument("--data", type=Path, help="Replacement CSV/TSV/JSON data for validate/render")
+    parser.add_argument("--output", type=Path, help="Output path for --template or --render-template")
+    args = parser.parse_args(argv)
+    if args.data and not (args.validate_template or args.render_template):
+        parser.error("--data requires --validate-template or --render-template")
+    if args.output and not (args.template or args.render_template):
+        parser.error("--output requires --template or --render-template")
+    try:
+        if args.list_templates:
+            catalog = [chart_template(r["id"]) for r in load_catalog()]
+            result = template_json([{k: v for k,v in recipe.items() if k not in ("rows", "metadata")} for recipe in catalog])
+        elif args.template:
+            result = template_json(chart_template(args.template))
+        elif args.export_templates:
+            count = len(export_templates(args.export_templates))
+            print(f"Exported {count} JSON templates, CSV datasets and SVG examples.")
+            return 0
+        else:
+            path = args.validate_template or args.render_template
+            recipe = json.loads(path.read_text(encoding="utf-8-sig"))
+            data = args.data.read_text(encoding="utf-8-sig") if args.data else None
+            if args.validate_template:
+                read_template(recipe, data)
+                print("Valid template: " + recipe["chart_id"])
+                return 0
+            result = template_svg(recipe, data)
+        if args.output:
+            args.output.write_text(result, encoding="utf-8")
+        else:
+            print(result, end="" if result.endswith("\n") else "\n")
+        return 0
+    except (OSError, ValueError, ArithmeticError, TypeError) as exc:
+        parser.exit(2, f"SmartChart: {exc}\n")
+
 class SmartChartApp(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -1424,6 +1723,7 @@ class SmartChartApp(tk.Tk):
         self.geometry("1220x840")
         self.minsize(940, 650)
         self.names, self.rows, self.shapes = [], [], []
+        self.active_template = None
         self.catalog = load_catalog()
         self.chart = tk.StringVar(value="Bar")
         self.xaxis, self.yaxis = tk.StringVar(), tk.StringVar()
@@ -1431,16 +1731,23 @@ class SmartChartApp(tk.Tk):
         top = ttk.Frame(self, padding=7)
         top.pack(fill="x")
         for label, action in (("Import CSV/TSV/JSON", self.open_file), ("Analyze pasted data", self.analyze),
-                              ("Export CSV", self.export_csv), ("Export SVG", self.export_svg)):
+                              ("Export CSV", self.export_csv), ("Export SVG", self.export_svg),
+                              ("Save chart recipe", self.save_current_template)):
             ttk.Button(top, text=label, command=action).pack(side="left", padx=4)
         ttk.Label(top, textvariable=self.status).pack(side="left", padx=14)
         tabs = ttk.Notebook(self)
+        self.tabs = tabs
         tabs.pack(fill="both", expand=True)
         studio = ttk.Frame(tabs, padding=6)
         atlas = ttk.Frame(tabs, padding=6)
         tabs.add(studio, text="Chart studio")
         tabs.add(atlas, text="120-chart atlas")
-        ttk.Button(atlas, text="Export selected example SVG", command=self.export_example).pack(side="bottom", pady=6)
+        atlas_actions = ttk.Frame(atlas)
+        atlas_actions.pack(side="bottom", fill="x", pady=6)
+        for label, action in (("Use editable template", self.use_selected_template),
+                              ("Save template JSON", self.save_selected_template),
+                              ("Export reference SVG", self.export_example)):
+            ttk.Button(atlas_actions, text=label, command=action).pack(side="left", padx=5)
         control = ttk.Frame(studio)
         control.pack(fill="x", pady=5)
         ttk.Label(control, text="Chart type").pack(side="left")
@@ -1500,7 +1807,72 @@ class SmartChartApp(tk.Tk):
         sections.extend(["", "Python renderer: " +
                         ("available" if record.get("id") in KINDS else "not implemented")])
         self.atlas_info.delete("1.0", "end")
+        recipe = chart_template(record["id"])
+        sections.extend(["", "Editable template columns: " + ", ".join(recipe["example_columns"]),
+                         "Template axes: " + recipe["x"] + " / " + recipe["y"],
+                         "Use editable template to load synthetic starter data into the studio."])
         self.atlas_info.insert("end", "\n".join(sections))
+
+    def apply_template(self, recipe):
+        names, rows, x, y, _ = read_template(recipe)
+        self.active_template = dict(recipe)
+        self.names, self.rows = names, rows
+        self.raw.delete("1.0", "end")
+        self.raw.insert("1.0", template_csv(rows))
+        self.x_combo["values"] = names
+        self.y_combo["values"] = names
+        self.xaxis.set(x)
+        self.yaxis.set(y)
+        self.chart.set(KINDS[recipe["chart_id"]])
+        self.advice.config(state="normal")
+        self.advice.delete("1.0", "end")
+        self.advice.insert("end", "Template loaded. Edit the data and select Analyze pasted data. "
+                           "The chosen renderer and axes are retained. Verify sources, units and status before publication.")
+        self.advice.config(state="disabled")
+        self.tabs.select(0)
+        self.draw()
+        self.status.set("Editable template — " + recipe.get("metadata", {}).get("data_status", "unspecified"))
+
+    def use_selected_template(self):
+        selected = self.atlas_list.curselection()
+        if selected:
+            try:
+                self.apply_template(chart_template(self.catalog[selected[0]]["id"]))
+            except (ValueError, ArithmeticError) as exc:
+                messagebox.showerror("Template error", str(exc))
+
+    def save_current_template(self):
+        if not self.shapes:
+            messagebox.showwarning("No chart", "Analyze a valid dataset and chart first.")
+            return
+        key = next(k for k, name in KINDS.items() if name == self.chart.get())
+        recipe = chart_template(key)
+        recipe.update(x=self.xaxis.get(), y=self.yaxis.get(), rows=self.rows)
+        if self.active_template is not None:
+            recipe["metadata"] = dict(self.active_template.get("metadata", recipe["metadata"]))
+        else:
+            recipe["metadata"].update(source="", data_status="unspecified")
+        path = filedialog.asksaveasfilename(defaultextension=".json",
+            initialfile=key + "-recipe.json", filetypes=[("SmartChart template", "*.json")])
+        if path:
+            try:
+                read_template(recipe)
+                Path(path).write_text(template_json(recipe), encoding="utf-8")
+            except (OSError, ValueError, ArithmeticError) as exc:
+                messagebox.showerror("Template export failed", str(exc))
+
+    def save_selected_template(self):
+        selected = self.atlas_list.curselection()
+        if not selected:
+            return
+        key = self.catalog[selected[0]]["id"]
+        path = filedialog.asksaveasfilename(defaultextension=".json",
+            initialfile=key + "-template.json", filetypes=[("SmartChart template", "*.json")])
+        if path:
+            try:
+                Path(path).write_text(template_json(chart_template(key)), encoding="utf-8")
+            except OSError as exc:
+                messagebox.showerror("Template export failed", str(exc))
 
     def export_example(self):
         selected = self.atlas_list.curselection()
@@ -1525,6 +1897,12 @@ class SmartChartApp(tk.Tk):
             if Path(path).stat().st_size > 1_200_000:
                 raise ValueError("Files are limited to 1.2 MB")
             data = Path(path).read_text(encoding="utf-8-sig")
+            if data.lstrip().startswith("{"):
+                parsed = json.loads(data)
+                if isinstance(parsed, dict) and "schema_version" in parsed and "chart_id" in parsed:
+                    self.apply_template(parsed)
+                    return
+            self.active_template = None
             self.raw.delete("1.0", "end")
             self.raw.insert("1.0", data)
             self.analyze()
@@ -1533,10 +1911,24 @@ class SmartChartApp(tk.Tk):
 
     def analyze(self):
         try:
-            names, rows = parse_data(self.raw.get("1.0", "end"))
+            raw = self.raw.get("1.0", "end")
+            if self.active_template is not None:
+                key = next(k for k, name in KINDS.items() if name == self.chart.get())
+                recipe = dict(self.active_template, chart_id=key, x=self.xaxis.get(), y=self.yaxis.get())
+                names, rows, x, y, _ = read_template(recipe, raw)
+                self.active_template = recipe
+                self.names, self.rows = names, rows
+                self.x_combo["values"] = names
+                self.y_combo["values"] = names
+                self.xaxis.set(x)
+                self.yaxis.set(y)
+                self.draw()
+                self.status.set(f"{len(rows)} rows — template renderer: {self.chart.get()}")
+                return
+            names, rows = parse_data(raw)
             nums = numeric_columns(names, rows)
-            if not nums and not any(required <= {n.strip().lower() for n in names} for required in ({"source", "target"}, {"actual", "predicted"})):
-                raise ValueError("At least one numeric column, network source/target, or confusion actual/predicted is required.")
+            if not nums and not any(required <= {n.strip().lower() for n in names} for required in ({"source", "target"}, {"actual", "predicted"}, {"task", "start", "end"})):
+                raise ValueError("At least one numeric column, network source/target, confusion actual/predicted, or task/start/end is required.")
             self.names, self.rows = names, rows
             self.x_combo["values"] = names
             self.y_combo["values"] = nums or names
@@ -1544,7 +1936,12 @@ class SmartChartApp(tk.Tk):
             self.xaxis.set(x_choice)
             self.yaxis.set(next((n for n in nums if n != x_choice), (nums or names)[0]))
             ranking = chart_advice(names, rows)
-            self.chart.set(ranking[0][0] if ranking else "Bar")
+            if not nums and {"task", "start", "end"} <= {n.strip().lower() for n in names}:
+                self.chart.set("Gantt")
+                self.xaxis.set(next(n for n in names if n.strip().lower() == "task"))
+                self.yaxis.set(next(n for n in names if n.strip().lower() == "start"))
+            else:
+                self.chart.set(ranking[0][0] if ranking else "Bar")
             self.advice.config(state="normal")
             self.advice.delete("1.0", "end")
             self.advice.insert("end", "Top three compatible desktop chart types:\n\n" +
@@ -1611,9 +2008,16 @@ class SmartChartApp(tk.Tk):
                      initialfile="smartchart.svg", filetypes=[("SVG", "*.svg")])
         if path:
             try:
-                Path(path).write_text(svg_document(self.shapes), encoding="utf-8")
+                if self.active_template is not None:
+                    key = next(k for k, name in KINDS.items() if name == self.chart.get())
+                    recipe = dict(self.active_template, chart_id=key, x=self.xaxis.get(),
+                                  y=self.yaxis.get(), rows=self.rows)
+                    svg = template_svg(recipe)
+                else:
+                    svg = svg_document(self.shapes)
+                Path(path).write_text(svg, encoding="utf-8")
                 self.status.set(f"SVG exported to {path}")
-            except OSError as exc:
+            except (OSError, ValueError, ArithmeticError) as exc:
                 messagebox.showerror("Export failed", str(exc))
 
     def export_csv(self):
@@ -1680,6 +2084,14 @@ def run_gui_smoke():
                 app.export_svg()
             assert ElementTree.parse(svg_path).getroot().tag.endswith("}svg")
             assert svg_path.read_text(encoding="utf-8") == svg_document(app.shapes)
+        for record in load_catalog():
+            app.apply_template(chart_template(record["id"]))
+            app.update_idletasks()
+            assert app.shapes and app.canvas.find_all(), "Template preview failed: " + record["id"]
+            assert app.chart.get() == KINDS[record["id"]], "Template renderer changed"
+            app.analyze()
+            assert app.shapes and app.chart.get() == KINDS[record["id"]], "Edited template failed"
+        app.active_template = None
         # A failed render must clear the previously displayed/exportable chart.
         app.rows = [{"Label": "A", "Value": -1}, {"Label": "B", "Value": 2}]
         app.xaxis.set("Label")
@@ -1703,6 +2115,8 @@ def run_gui_smoke():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] != "--self-test":
+        raise SystemExit(template_cli(sys.argv[1:]))
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         report = Path(sys.argv[2])
         try:

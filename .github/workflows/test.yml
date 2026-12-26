@@ -25,6 +25,14 @@ jobs:
         run: python -m compileall -q desktop tests scripts
       - name: Export all 120 data-driven chart images
         run: python scripts/export_data_renderings.py build/data-renderings
+      - name: Generate the 120-chart template library
+        run: python desktop/smartchart.py --export-templates build/templates
+      - name: Upload reusable chart templates
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartChart-120-templates
+          path: build/templates/
+          if-no-files-found: error
       - name: Rasterize and validate all 120 SVGs
         run: |
           python -m pip install cairosvg Pillow
