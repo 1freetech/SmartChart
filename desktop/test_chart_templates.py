@@ -81,6 +81,16 @@ class TemplateTests(unittest.TestCase):
                             break
                 self.assertTrue(hit, "No tested valid data edit changed the renderer")
 
+    def test_silhouette_mean_line_has_valid_canvas_coordinates(self):
+        _, _, _, _, shapes = read_template(chart_template("silhouette"))
+        line = next(p for kind, p in shapes if kind == "line" and p.get("fill") == "#ff941f")
+        self.assertEqual(line["x1"], line["x2"])
+        self.assertGreater(line["y2"], line["y1"])
+        from unittest.mock import patch
+        with patch("smartchart.build_shapes", return_value=[("line", {"x1": 0, "y1": 0, "x2": 2, "y2": "#ff941f", "fill": 1})]*3):
+            with self.assertRaisesRegex(ValueError, "invalid line coordinates"):
+                read_template(chart_template("silhouette"))
+
     def test_invalid_recipes_and_escaped_metadata(self):
         recipe = chart_template("line")
         for update in ({"schema_version": 2}, {"chart_id": "nope"}, {"x": "missing"}, {"rows": []},

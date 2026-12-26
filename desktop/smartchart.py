@@ -1078,7 +1078,7 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
         g=groups("cluster");v=vals("silhouette")
         if any(not -1<=x<=1 for x in v):raise ValueError("Silhouette outside [-1,1]")
         X,Y=axes(v,[0,len(rows)+len(g)],"Silhouette coefficient","Samples",(-1,1),(0,len(rows)+len(g)))
-        line(X(0),T,X(0),B,grey,1);line(X(sum(v)/len(v)),T,X(sum(v)/len(v)),orange,1)
+        line(X(0),T,X(0),B,grey,1);line(X(sum(v)/len(v)),T,X(sum(v)/len(v)),B,orange,1)
         index=0
         for j,(c,rs) in enumerate(g.items()):
             start=index
@@ -1617,13 +1617,26 @@ def read_template(template, raw_data=None):
         axes.append(actual)
     x, y = axes
     shapes = build_shapes(rows, x, y, KINDS[key])
-    # Geometry must be finite, including nested polygon coordinates.
+    # Canvas and SVG share these primitives; reject nonnumeric coordinates,
+    # unsupported shapes and invalid colors before exporting or previewing.
+    coordinate_fields = {
+        "rect": ("x", "y", "w", "h"), "line": ("x1", "y1", "x2", "y2"),
+        "circle": ("cx", "cy", "r"), "poly": (),
+        "arc": ("cx", "cy", "r", "start", "sweep"), "text": ("x", "y"),
+    }
     def finite(value):
-        if isinstance(value, (list, tuple)):
-            return all(finite(item) for item in value)
-        return not isinstance(value, (float, int)) or math.isfinite(value)
-    if len(shapes) < 3 or any(not finite(value) for _, props in shapes for value in props.values()):
-        raise ValueError("Renderer produced incomplete or non-finite geometry")
+        return type(value) in (float, int) and math.isfinite(value)
+    if len(shapes) < 3:
+        raise ValueError("Renderer produced incomplete geometry")
+    for kind, props in shapes:
+        if kind not in coordinate_fields or any(not finite(props.get(field)) for field in coordinate_fields[kind]):
+            raise ValueError("Renderer produced invalid " + kind + " coordinates")
+        if kind == "poly" and any(len(point) != 2 or not all(finite(v) for v in point) for point in props["coords"]):
+            raise ValueError("Renderer produced invalid polygon coordinates")
+        if any(field in props and not finite(props[field]) for field in ("width", "size")):
+            raise ValueError("Renderer produced invalid width or font size")
+        if not isinstance(props.get("fill", "#000000"), str):
+            raise ValueError("Renderer produced invalid color")
     return names, rows, x, y, shapes
 
 

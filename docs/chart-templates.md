@@ -111,7 +111,13 @@ The isolated template audit exposed a fallback namespace bug: the embedded
 atlas engine overwrote the base palette when loaded without its companion
 module. Isolating the embedded engine's globals restores byte-for-byte parity
 between repository and standalone template libraries on the same interpreter.
-The baseline repository-mode data-rendered SVG/CSV output is unchanged.
+The expanded Tk smoke test additionally caught a pre-existing silhouette mean-line
+bug: a color had been passed as the Y endpoint, breaking the native canvas and
+generating an invalid SVG coordinate. The mean reference line now uses the
+plot bottom as its endpoint. Only the silhouette live SVG changes materially;
+the historical 100-chart snapshot remains intact. Strict primitive validation
+rejects nonnumeric geometry before export. The 120-chart snapshot is regenerated
+by the PR CI workflow.
 
 Regression tests require every chart ID to produce a valid editable recipe,
 CSV re-import parity, a nontrivial native render, a valid data edit that changes
