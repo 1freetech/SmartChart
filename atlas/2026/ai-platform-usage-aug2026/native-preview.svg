@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<title>AI Platform Usage: Mobile App vs Web</title>
+<desc>source: Similarweb App Intelligence / Similarweb, Digital 2027 Global Overview, pp. 196–197, https://wearesocial.com/wp-content/uploads/2026/10/Digital-2027-Global-Overview.pdf#page=196; units: Relative index, ChatGPT=100 separately within each channel; period: August 2026; data_status: reported</desc>
+<rect x="0" y="0" width="920" height="550" fill="white"/>
+<text x="460.0" y="22" fill="#1f2937" font-family="sans-serif" font-size="15" text-anchor="middle">Grouped bars — Mobile app MAU index</text>
+<line x1="78.0" y1="52.0" x2="78.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#64748b" stroke-width="1"/>
+<line x1="78.0" y1="462.0" x2="874.0" y2="462.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="466.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">0</text>
+<line x1="78.0" y1="359.5" x2="874.0" y2="359.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="363.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">25</text>
+<line x1="78.0" y1="257.0" x2="874.0" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="261.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">50</text>
+<line x1="78.0" y1="154.5" x2="874.0" y2="154.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="158.5" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">75</text>
+<line x1="78.0" y1="52.0" x2="874.0" y2="52.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="56.0" fill="#334155" font-family="sans-serif" font-size="10" text-anchor="end">100</text>
+<rect x="83.68571428571428" y="52.0" width="45.48571428571429" height="410.0" fill="#2563eb"/>
+<rect x="140.54285714285714" y="52.0" width="45.48571428571429" height="410.0" fill="#e97316"/>
+<rect x="197.4" y="330.39" width="45.48571428571429" height="131.61" fill="#2563eb"/>
+<rect x="254.25714285714287" y="203.82299999999998" width="45.48571428571429" height="258.177" fill="#e97316"/>
+<rect x="311.11428571428576" y="393.694" width="45.48571428571429" height="68.30599999999998" fill="#2563eb"/>
+<rect x="367.9714285714286" y="449.249" width="45.48571428571429" height="12.750999999999976" fill="#e97316"/>
+<rect x="424.8285714285714" y="401.361" width="45.48571428571429" height="60.63900000000001" fill="#2563eb"/>
+<rect x="481.68571428571425" y="367.536" width="45.48571428571429" height="94.464" fill="#e97316"/>
+<rect x="538.5428571428572" y="416.859" width="45.48571428571429" height="45.14100000000002" fill="#2563eb"/>
+<rect x="595.4000000000001" y="428.585" width="45.48571428571429" height="33.41500000000002" fill="#e97316"/>
+<rect x="652.2571428571429" y="426.617" width="45.48571428571429" height="35.38299999999998" fill="#2563eb"/>
+<rect x="709.1142857142856" y="435.637" width="45.48571428571429" height="26.363" fill="#e97316"/>
+<rect x="765.9714285714285" y="429.938" width="45.48571428571429" height="32.06200000000001" fill="#2563eb"/>
+<rect x="822.8285714285714" y="452.119" width="45.48571428571429" height="9.880999999999972" fill="#e97316"/>
+<text x="476.0" y="522" fill="#334155" font-family="sans-serif" font-size="11" text-anchor="middle">Platform</text>
+</svg>

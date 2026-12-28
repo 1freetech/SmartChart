@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "chart_id": "groupedBars",
+  "name": "Grouped bars",
+  "number": 91,
+  "family": "Comparisons",
+  "input_mode": "axis_selected",
+  "input_notes": "Two separately normalized audience indexes per platform. Keep numeric column order; never sum index values.",
+  "required_named_fields": [],
+  "example_columns": [
+    "Platform",
+    "Mobile app MAU index",
+    "Web user index"
+  ],
+  "best_for": "Comparison of separately normalized mobile app and web audience indexes",
+  "caution": "These are not market shares, raw audience counts, or deduplicated users.",
+  "x": "Platform",
+  "y": "Mobile app MAU index",
+  "metadata": {
+    "title": "AI Platform Usage: Mobile App vs Web",
+    "source": "Similarweb App Intelligence / Similarweb, Digital 2027 Global Overview, pp. 196–197, https://wearesocial.com/wp-content/uploads/2026/10/Digital-2027-Global-Overview.pdf#page=196",
+    "units": "Relative index, ChatGPT=100 separately within each channel",
+    "period": "August 2026",
+    "data_status": "reported"
+  },
+  "rows": [
+    {
+      "Platform": "ChatGPT",
+      "Mobile app MAU index": 100,
+      "Web user index": 100
+    },
+    {
+      "Platform": "Gemini",
+      "Mobile app MAU index": 32.1,
+      "Web user index": 62.97
+    },
+    {
+      "Platform": "Copilot",
+      "Mobile app MAU index": 16.66,
+      "Web user index": 3.11
+    },
+    {
+      "Platform": "Claude",
+      "Mobile app MAU index": 14.79,
+      "Web user index": 23.04
+    },
+    {
+      "Platform": "DeepSeek",
+      "Mobile app MAU index": 11.01,
+      "Web user index": 8.15
+    },
+    {
+      "Platform": "Grok",
+      "Mobile app MAU index": 8.63,
+      "Web user index": 6.43
+    },
+    {
+      "Platform": "Meta AI",
+      "Mobile app MAU index": 7.82,
+      "Web user index": 2.41
+    }
+  ]
+}
