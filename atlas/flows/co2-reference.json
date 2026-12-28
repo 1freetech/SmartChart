@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "chart_id": "rankedRibbon",
+  "name": "Ranked ribbon chart",
+  "number": 121,
+  "family": "Flows",
+  "input_mode": "named_fields",
+  "input_notes": "Two periods in first-seen order, up to ten categories each. Omit unavailable rows. Zero is a measurement.",
+  "required_named_fields": [
+    "category",
+    "period",
+    "value"
+  ],
+  "example_columns": [
+    "category",
+    "period",
+    "value"
+  ],
+  "best_for": "Rank and magnitude across two periods, with alluvial-style connections",
+  "caution": "Use the same units. An unpaired category has no ribbon. Connections track identity, not transfers.",
+  "x": "category",
+  "y": "value",
+  "metadata": {
+    "layout": "portrait",
+    "title": "CO₂ emissions by country",
+    "units": "Billion tonnes per year",
+    "period": "Top 10 in 1990 and 2024",
+    "source": "Graphic citing Global Carbon Project via OWID",
+    "data_status": "reported",
+    "note": "Screenshot values, unverified. Grey marks show countries in only one top ten."
+  },
+  "rows": [
+    {
+      "category": "US",
+      "period": "1990",
+      "value": 5.1
+    },
+    {
+      "category": "Russia",
+      "period": "1990",
+      "value": 2.5
+    },
+    {
+      "category": "China",
+      "period": "1990",
+      "value": 2.5
+    },
+    {
+      "category": "Japan",
+      "period": "1990",
+      "value": 1.2
+    },
+    {
+      "category": "Germany",
+      "period": "1990",
+      "value": 1.1
+    },
+    {
+      "category": "Ukraine",
+      "period": "1990",
+      "value": 0.7
+    },
+    {
+      "category": "UK",
+      "period": "1990",
+      "value": 0.6
+    },
+    {
+      "category": "India",
+      "period": "1990",
+      "value": 0.6
+    },
+    {
+      "category": "Canada",
+      "period": "1990",
+      "value": 0.5
+    },
+    {
+      "category": "Italy",
+      "period": "1990",
+      "value": 0.4
+    },
+    {
+      "category": "China",
+      "period": "2024",
+      "value": 12.4
+    },
+    {
+      "category": "US",
+      "period": "2024",
+      "value": 4.9
+    },
+    {
+      "category": "India",
+      "period": "2024",
+      "value": 3.2
+    },
+    {
+      "category": "Russia",
+      "period": "2024",
+      "value": 1.8
+    },
+    {
+      "category": "Japan",
+      "period": "2024",
+      "value": 1.0
+    },
+    {
+      "category": "Iran",
+      "period": "2024",
+      "value": 0.8
+    },
+    {
+      "category": "Indonesia",
+      "period": "2024",
+      "value": 0.8
+    },
+    {
+      "category": "Saudi Arabia",
+      "period": "2024",
+      "value": 0.6
+    },
+    {
+      "category": "South Korea",
+      "period": "2024",
+      "value": 0.6
+    },
+    {
+      "category": "Germany",
+      "period": "2024",
+      "value": 0.6
+    }
+  ]
+}

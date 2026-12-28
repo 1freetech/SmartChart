@@ -9,15 +9,15 @@ from smartchart import (load_catalog, KINDS, SUPPORTED, MORE_FIELDS, more_fixtur
 class ExpandedAtlasTests(unittest.TestCase):
     def test_reversed_existing_order_and_new_numbers(self):
         records=load_catalog()
-        self.assertEqual([r["number"] for r in records],list(range(1,121)))
+        self.assertEqual([r["number"] for r in records],list(range(1,123)))
         self.assertEqual([r["legacy_number"] for r in records[:100]],list(range(100,0,-1)))
         self.assertEqual([r["id"] for r in records[:100]],list(reversed(list(KINDS)[:100])))
         self.assertEqual(records[0]["id"],"dendrogram")
         self.assertEqual(records[99]["id"],"line")
         self.assertEqual(records[100]["id"],"rangebar")
-        self.assertEqual(records[-1]["id"],"renko")
+        self.assertEqual([r["id"] for r in records[119:]], ["renko", "rankedRibbon", "verticalSankey"])
         self.assertEqual(tuple(KINDS[r["id"]] for r in records),SUPPORTED)
-        self.assertEqual(len({r["id"] for r in records}),120)
+        self.assertEqual(len({r["id"] for r in records}),122)
 
     def test_new_formats_use_data_not_static_artwork(self):
         for key in list(MORE_FIELDS)[20:]:

@@ -1,10 +1,10 @@
 # BitcoinVersus.Tech Data Visualization Atlas
 
-The **Python/Tkinter SmartChart application** includes a browsable reference to **40 chart types** across eight families. Each entry has historical methodology, textbook notes, citations, reporting cautions, and illustrative SVG artwork.
+The **Python/Tkinter SmartChart application** has 122 chart types. See the [ranked ribbon and vertical Sankey fan-out gallery](flows/README.md) for entries 121–122. The historical guide below covers the original **40 chart types** across eight families using their original numbers. Each entry has historical methodology, textbook notes, citations, reporting cautions, and illustrative SVG artwork.
 
 ## Open in the Python desktop app
 
-Download the complete SmartChart repository and run `python desktop/smartchart.py`. Select the **40-chart atlas** tab to browse the catalog. No browser, JavaScript, or web server is needed. A historical HTML edition is available in the [original chart-atlas project](https://github.com/1freetech/Bitcoinversus.tech/tree/main/editorial/chart-atlas) but is not part of the Python-only SmartChart runtime.
+Download the complete SmartChart repository and run `python desktop/smartchart.py`. Select the **122-chart atlas** tab to browse the catalog. No browser, JavaScript, or web server is needed. A historical HTML edition is available in the [original chart-atlas project](https://github.com/1freetech/Bitcoinversus.tech/tree/main/editorial/chart-atlas) but is not part of the Python-only SmartChart runtime.
 
 ## Illustrated guide
 

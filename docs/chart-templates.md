@@ -1,6 +1,6 @@
 # SmartChart templates — human and AI authoring
 
-Every stable renderer ID in the current 120-format atlas has a versioned JSON recipe,
+Every stable renderer ID in the current 122-format atlas has a versioned JSON recipe,
 editable CSV fixture, data-generated SVG preview, and searchable index. These use the
 same renderer as the desktop studio and are included in the standalone `smartchart.py`.
 No test modules, browser, Node.js, network, or extra charting package is needed.
@@ -17,8 +17,8 @@ python desktop/smartchart.py --render-template my-chart.json --output my-chart.s
 python desktop/smartchart.py --export-templates build/templates
 ```
 
-The last command produces 120 numbered JSON recipes, 120 matching CSV files,
-120 live SVG examples, and `index.json`. Use the stable `chart_id`, not the
+The last command produces 122 numbered JSON recipes, 122 matching CSV files,
+122 live SVG examples, and `index.json`. Use the stable `chart_id`, not the
 display number, in persistent automation. The index contains names, categories,
 recommended input columns, selected axes and methodological notes.
 
@@ -66,7 +66,7 @@ and the current validation logic are authoritative. For named-field renderers,
 retain required named columns; for older positional renderers, retain numeric
 and category field order and the correct X/Y choices. See
 [advanced schemas](advanced-chart-inputs.md), [81–100 schemas](more-chart-inputs.md),
-and [101–120 schemas](expanded-chart-inputs.md).
+[101–120 schemas](expanded-chart-inputs.md) and [121–122 flow schemas](../atlas/flows/README.md).
 
 `data_status` accepts synthetic, observed, reported, estimated, projected, mixed
 or unspecified. All generated templates begin synthetic. Replace all example
@@ -78,6 +78,10 @@ automatically replace all visible native renderer labels or implement the
 editorial theme. For publishing, inspect the figure, add the appropriate
 visible metric title/source/units and apply the editorial GODLAWS (including
 exactly one approved watermark). Do not treat a synthetic preview as evidence.
+
+## Flow chart templates
+
+Use `rankedRibbon` for two ranked periods and `verticalSankey` for one set of weighted branches. Both include a black background and a single neon-green wordmark. They show metadata in the figure and support `metadata.layout` set to `portrait` or `landscape`. See the [flow examples](../atlas/flows/README.md) for the data contracts and downloadable files.
 
 ## For Python automation
 
@@ -93,7 +97,7 @@ image = template_svg(recipe)
 ```
 
 Import `smartchart` from the downloaded standalone script or the repository's
-`desktop` folder. All 120 use the same template interface, including advanced
+`desktop` folder. All 122 use the same template interface, including advanced
 engineering, finance, statistics, maps and network plots.
 
 ## Renderer audit and parity

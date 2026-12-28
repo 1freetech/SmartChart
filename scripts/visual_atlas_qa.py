@@ -15,14 +15,17 @@ def main():
     args=p.parse_args()
     root=args.folder
     manifest=json.loads((root/"manifest.json").read_text())
-    assert [r["number"] for r in manifest]==list(range(1,121))
-    assert len({r["id"] for r in manifest})==120
-    assert len(list(root.glob("*.svg")))==len(list(root.glob("*.csv")))==120
+    count = len(manifest)
+    assert count in (120, 122), "Expected the v120 archive or the current atlas"
+    assert [r["number"] for r in manifest]==list(range(1,count+1))
+    assert len({r["id"] for r in manifest})==count
+    assert len(list(root.glob("*.svg")))==len(list(root.glob("*.csv")))==count
     out=root/"visual-qa"
     out.mkdir(exist_ok=True)
     font=ImageFont.truetype("DejaVuSans.ttf",18)
     checks=[]
-    for offset in range(0,120,12):
+    for offset in range(0,count,12):
+        last = min(count, offset+12)
         sheet=Image.new("RGB",(1380,4*305),"#242424")
         draw=ImageDraw.Draw(sheet)
         for j,r in enumerate(manifest[offset:offset+12]):
@@ -40,10 +43,10 @@ def main():
             draw.text((x+8,y+4),f'{r["number"]:03d} {r["name"]}'[:43],font=font,fill="white")
             checks.append({"number":r["number"],"id":r["id"],"svg_sha256":hashlib.sha256(svg).hexdigest(),
                            "csv_sha256":hashlib.sha256(data).hexdigest(),"raster_size":[920,550],
-                           "nonblank_raster":True,"contact_sheet":f"sheet-{offset+1:03d}-{offset+12:03d}.jpg"})
-        sheet.save(out/f"sheet-{offset+1:03d}-{offset+12:03d}.jpg",quality=88,optimize=True)
+                           "nonblank_raster":True,"contact_sheet":f"sheet-{offset+1:03d}-{last:03d}.jpg"})
+        sheet.save(out/f"sheet-{offset+1:03d}-{last:03d}.jpg",quality=88,optimize=True)
     (out/"raster-report.json").write_text(json.dumps(checks,indent=2)+"\n")
-    print("120 SVGs rasterized and checked nonblank; 10 numbered contact sheets generated.")
+    print(f"Checked {count} SVGs and generated {(count+11)//12} contact sheets.")
     print("Automated raster checks do not replace visual review.")
 
 if __name__=="__main__":

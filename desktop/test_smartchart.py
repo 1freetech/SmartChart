@@ -81,11 +81,11 @@ class SmartChartTests(unittest.TestCase):
         import subprocess
         import tempfile
         self.assertEqual(len(json.loads(EMBEDDED_CATALOG_JSON)["charts"]), 80)
-        self.assertEqual(len(load_catalog()), 120)
+        self.assertEqual(len(load_catalog()), 122)
         from xml.etree import ElementTree
         catalog = load_catalog()
         examples = load_examples()
-        self.assertEqual(len(examples), 120)
+        self.assertEqual(len(examples), 122)
         self.assertEqual(set(examples), {c["id"] for c in catalog})
         root = Path(__file__).resolve().parent.parent
         for chart in catalog:
@@ -121,7 +121,7 @@ class SmartChartTests(unittest.TestCase):
             result = subprocess.run([sys.executable, "-c", snippet],
                                     cwd=directory, env=environment,
                                     capture_output=True, text=True, check=True)
-            self.assertEqual(result.stdout.strip(), "120 120 120")
+            self.assertEqual(result.stdout.strip(), "122 122 122")
 
 
 

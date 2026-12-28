@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "chart_id": "verticalSankey",
+  "name": "Vertical Sankey fan-out",
+  "number": 122,
+  "family": "Flows",
+  "input_mode": "named_fields",
+  "input_notes": "Use 2–10 unique branches. Optional qualifier is blank, + (lower bound) or est. (estimate).",
+  "required_named_fields": [
+    "branch",
+    "value"
+  ],
+  "example_columns": [
+    "branch",
+    "qualifier",
+    "value"
+  ],
+  "best_for": "Compare single-stage branches by proportional width",
+  "caution": "Use positive values on one scale. Overlapping audiences cannot be summed as unique people.",
+  "x": "branch",
+  "y": "value",
+  "metadata": {
+    "title": "",
+    "source": "synthetic regression fixture; not measured data",
+    "units": "",
+    "period": "",
+    "data_status": "synthetic",
+    "layout": "landscape",
+    "note": ""
+  },
+  "rows": [
+    {
+      "branch": "Compute",
+      "qualifier": "",
+      "value": 420
+    },
+    {
+      "branch": "Storage",
+      "qualifier": "",
+      "value": 270
+    },
+    {
+      "branch": "Network",
+      "qualifier": "",
+      "value": 190
+    },
+    {
+      "branch": "Cooling",
+      "qualifier": "est.",
+      "value": 85
+    },
+    {
+      "branch": "Security",
+      "qualifier": "",
+      "value": 56
+    },
+    {
+      "branch": "Lighting",
+      "qualifier": "",
+      "value": 45
+    },
+    {
+      "branch": "Controls",
+      "qualifier": "+",
+      "value": 34
+    }
+  ]
+}

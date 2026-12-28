@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "chart_id": "rankedRibbon",
+  "name": "Ranked ribbon chart",
+  "number": 121,
+  "family": "Flows",
+  "input_mode": "named_fields",
+  "input_notes": "Two periods in first-seen order, up to ten categories each. Omit unavailable rows. Zero is a measurement.",
+  "required_named_fields": [
+    "category",
+    "period",
+    "value"
+  ],
+  "example_columns": [
+    "category",
+    "period",
+    "value"
+  ],
+  "best_for": "Rank and magnitude across two periods, with alluvial-style connections",
+  "caution": "Use the same units. An unpaired category has no ribbon. Connections track identity, not transfers.",
+  "x": "category",
+  "y": "value",
+  "metadata": {
+    "title": "",
+    "source": "synthetic regression fixture; not measured data",
+    "units": "",
+    "period": "",
+    "data_status": "synthetic",
+    "layout": "landscape",
+    "note": ""
+  },
+  "rows": [
+    {
+      "category": "North",
+      "period": "2022",
+      "value": 48
+    },
+    {
+      "category": "West",
+      "period": "2022",
+      "value": 35
+    },
+    {
+      "category": "Central",
+      "period": "2022",
+      "value": 24
+    },
+    {
+      "category": "South",
+      "period": "2022",
+      "value": 20
+    },
+    {
+      "category": "East",
+      "period": "2022",
+      "value": 14
+    },
+    {
+      "category": "Coastal",
+      "period": "2022",
+      "value": 8
+    },
+    {
+      "category": "South",
+      "period": "2026",
+      "value": 74
+    },
+    {
+      "category": "North",
+      "period": "2026",
+      "value": 45
+    },
+    {
+      "category": "East",
+      "period": "2026",
+      "value": 30
+    },
+    {
+      "category": "Central",
+      "period": "2026",
+      "value": 21
+    },
+    {
+      "category": "West",
+      "period": "2026",
+      "value": 12
+    },
+    {
+      "category": "Valley",
+      "period": "2026",
+      "value": 8
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """SmartChart Python desktop studio — Tkinter/standard library, no cloud service.
 
 Chart previews use the same shape definitions as exported SVG files. The
-120 chart formats have data-driven renderers and self-contained synthetic examples.
+122 chart formats have data-driven renderers and self-contained synthetic examples.
 """
 from __future__ import annotations
 
@@ -262,7 +262,10 @@ def svg_document(shapes, width=WIDTH, height=HEIGHT):
             chunks.append(f'<polygon points="{coords}" fill="{color}"/>')
         elif kind == "text":
             align = {"start":"start", "middle":"middle", "end":"end"}[v.get("anchor", "start")]
-            chunks.append(f'<text x="{v["x"]}" y="{v["y"]+4}" fill="{color}" font-family="sans-serif" font-size="{v.get("size",11)}" text-anchor="{align}">{escape(str(v["text"]))}</text>')
+            font = "Arial, Helvetica, sans-serif" if v.get("font") else "sans-serif"
+            offset = round(v["size"]*.34, 2) if v.get("font") else 4
+            weight = ' font-weight="bold"' if v.get("bold") else ""
+            chunks.append(f'<text x="{v["x"]}" y="{v["y"]+offset}" fill="{color}" font-family="{font}" font-size="{v.get("size",11)}"{weight} text-anchor="{align}">{escape(str(v["text"]))}</text>')
         elif kind == "arc":
             start, sweep = v["start"], v["sweep"]
             cx, cy, r = v["cx"], v["cy"], v["r"]
@@ -846,6 +849,12 @@ MORE_SPECS = (
 ("proportionfunnel","Proportion funnel plot","Statistics","sample_size proportion benchmark","Observed proportions versus sample sizes with normal-approximation limits","Benchmark fixed, independent observations; approximate limits."),
 ("hovmoller","Hovmöller diagram","Climate and energy","time position intensity","Time-position grid of supplied intensities","Requires regular complete grid; no interpolation."),
 ("renko","Renko chart","Finance","sequence close brick_size","Fixed-size price bricks from ordered closes","Close-only construction; intraperiod moves are not represented."),
+("rankedRibbon", "Ranked ribbon chart", "Flows", "category period value",
+ "Rank and magnitude across two periods, with alluvial-style connections",
+ "Use the same units. An unpaired category has no ribbon. Connections track identity, not transfers."),
+("verticalSankey", "Vertical Sankey fan-out", "Flows", "branch value",
+ "Compare single-stage branches by proportional width",
+ "Use positive values on one scale. Overlapping audiences cannot be summed as unique people."),
 )
 MORE_FIELDS = {k:tuple(fields.split()) for k,_,_,fields,_,_ in MORE_SPECS}
 _MORE_NAMES = {k:name for k,name,*_ in MORE_SPECS}
@@ -900,6 +909,17 @@ def more_fixture(key):
     if key=="proportionfunnel": return r("sample_size proportion benchmark",[(30,.43,.5),(60,.6,.5),(100,.49,.5),(200,.58,.5),(400,.51,.5)])
     if key=="hovmoller": return r("time position intensity",[(t,p,math.sin(t/2+p/3)) for t in range(8) for p in range(6)])
     if key=="renko": return r("sequence close brick_size",[(i,v,2) for i,v in enumerate([100,103,106,104,99,96,100,105],1)])
+    if key == "rankedRibbon":
+        return r("category period value", [
+            ("North", "2022", 48), ("West", "2022", 35), ("Central", "2022", 24),
+            ("South", "2022", 20), ("East", "2022", 14), ("Coastal", "2022", 8),
+            ("South", "2026", 74), ("North", "2026", 45), ("East", "2026", 30),
+            ("Central", "2026", 21), ("West", "2026", 12), ("Valley", "2026", 8)])
+    if key == "verticalSankey":
+        return r("branch qualifier value", [
+            ("Compute", "", 420), ("Storage", "", 270), ("Network", "", 190),
+            ("Cooling", "est.", 85), ("Security", "", 56), ("Lighting", "", 45),
+            ("Controls", "+", 34)])
     raise ValueError("Unknown fixture: "+key)
 
 
@@ -971,7 +991,254 @@ def _more_humidity(t,rh,p):
     return 1000*.621945*vapor/(p-vapor)
 
 
-def render_more(rows,key,width=WIDTH,height=HEIGHT):
+# Ranked comparisons and single-stage fan-outs use the same filled bands in
+# Tk and SVG. The two layout algorithms deliberately encode different things.
+_FLOW_COLORS = ("#39FF14", "#57A6FF", "#FF9B32", "#C695FF", "#43E4DF",
+                "#FF659E", "#FFDA60", "#B3C8F5", "#FC7764", "#88E8B2")
+
+
+def _flow_label(value):
+    if value is None or isinstance(value, (bool, dict, list)) or not str(value).strip():
+        raise ValueError("Each flow label must be nonempty")
+    return str(value).strip()
+
+
+def _flow_number(value):
+    for unit, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+        if value >= unit:
+            return f"{value / unit:,.5g}{suffix}"
+    return f"{value:,.6g}" if value else "0"
+
+
+def _flow_band(shapes, color, section, lanes, vertical=False):
+    """Sample a cross section (position, lower edge, thickness) along a band."""
+    def point(t, fraction):
+        position, edge, span = section(t)
+        p = round(position, 4), round(edge + fraction * span, 4)
+        return p[::-1] if vertical else p
+
+    def strip(times, lo, hi, fill):
+        coords = [point(t, lo) for t in times] + [point(t, hi) for t in reversed(times)]
+        shapes.append(shape("poly", coords=coords, fill=fill))
+
+    def tint(factor):
+        return "#" + "".join(f"{round(int(color[i:i+2], 16)*factor):02x}" for i in (1, 3, 5))
+
+    strip([i/64 for i in range(65)], 0, 1, tint(.55))
+    # Short inset strokes follow the band and taper with it, even at zero.
+    accent = tint(.86)
+    for lane in range(lanes):
+        middle = (lane + .5) / lanes
+        for i in range(8):
+            start = (i + .07 + (lane * 7 + i * 3) % 11 / 22) / 8
+            strip([start + j * .011 for j in range(5)],
+                  middle - .094/lanes, middle + .094/lanes, accent)
+
+
+def _ranked_ribbons(rows, width, top, bottom, shapes, label):
+    periods = {}
+    for row in rows:
+        name = _flow_label(row["category"])
+        column = periods.setdefault(_flow_label(row["period"]), {})
+        if name in column:
+            raise ValueError("Duplicate category in a period: " + name)
+        column[name] = row["value"]
+    if len(periods) != 2 or any(len(col) > 10 for col in periods.values()):
+        raise ValueError("Use two periods with at most ten categories in each")
+    before, after = periods.values()
+    if not before.keys() & after.keys():
+        raise ValueError("At least one category must appear in both periods")
+    if any(max(col.values()) == 0 for col in periods.values()):
+        raise ValueError("Each period requires a positive value")
+
+    # Share one absolute scale. Leave blank space above the smaller total.
+    # Normalize first to keep finite inputs near the float limit renderable.
+    peak = max(max(col.values()) for col in periods.values())
+    tall = bottom - top > 600
+    gap = 9 if tall else 5
+    available = [bottom - top - gap * (len(col) - 1) for col in periods.values()]
+    totals = [sum(v / peak for v in col.values()) for col in periods.values()]
+    unit = min(room / total for room, total in zip(available, totals) if total)
+    left, right = .235 * width, .765 * width
+    columns = []
+    for col in periods.values():
+        y = bottom
+        positions = {}
+        for name in reversed(sorted(col, key=col.get, reverse=True)):
+            span = col[name] / peak * unit
+            positions[name] = (y - span, span)
+            y -= span + gap
+        columns.append(positions)
+    start, end = columns
+    colors = {name: _FLOW_COLORS[i] for i, name in enumerate(reversed(end))}
+    for name in reversed(end):
+        if name not in start:
+            continue
+        y0, h0 = start[name]
+        y1, h1 = end[name]
+        if not h0 and not h1:
+            continue
+
+        def section(t):
+            mix = t * t * (3 - 2*t)
+            return left + t*(right-left), y0 + (y1-y0)*mix, h0 + (h1-h0)*mix
+
+        _flow_band(shapes, colors[name], section, min(7, 1 + int(min(h0, h1)/18)))
+
+    # Spread closely spaced labels independently of the scale. Isolated
+    # endpoints mean that the other period has no record for this category.
+    size = 18 if tall else 15
+    for side, (period, values) in enumerate(periods.items()):
+        x, sign = (right, 1) if side else (left, -1)
+        align = "start" if side else "end"
+        column_top = min(y for y, _ in columns[side].values())
+        last = bottom + size + 3
+        for name, (y, span) in columns[side].items():
+            color = colors[name] if name in start and name in end else "#A5AFBD"
+            cy = y + span/2
+            text_y = min(cy, last - size - 4)
+            last = text_y
+            shapes.append(shape("rect", x=x if side else x-9, y=y, w=9, h=span, fill=color))
+            if abs(text_y - cy) > 1 or not span:
+                shapes.append(shape("line", x1=x+9*sign, y1=cy, x2=x+20*sign,
+                                    y2=text_y, fill=color, width=1))
+            number = _flow_number(values[name])
+            reserved = min(width*.073, len(number)*size*.61)
+            label(x+sign*24, text_y, number, size, align, color, width*.073)
+            label(width-22 if side else 22, text_y, name, size, "end" if side else "start",
+                  "#F4F6F8", left-53-reserved)
+        label(x + sign*16, min(column_top, last) - 25, period, 22, align, "#F4F6F8", width*.19)
+
+
+def _vertical_sankey(rows, width, top, bottom, shapes, label):
+    if len(rows) > 10:
+        raise ValueError("Use at most ten branches")
+    ranked = sorted(rows, key=lambda row: row["value"], reverse=True)
+    names = [_flow_label(row["branch"]) for row in ranked]
+    if len(set(names)) != len(names):
+        raise ValueError("Use unique branch labels")
+    peak = ranked[0]["value"]
+    if any(row["value"] <= 0 for row in ranked):
+        raise ValueError("Every branch needs a positive value")
+    ratios = [r["value"]/peak for r in ranked]
+    count = len(rows)
+    tall = bottom - top > 600
+    gutters = count >= (9 if tall else 7)
+    gap = 5
+    bundle = width*(.46 if gutters else .62)
+    unit = min(width*(.2 if gutters else .30), (bundle - gap*(count-1)) / sum(ratios))
+    spans = [v*unit for v in ratios]
+    # Peel off the outside ribbons first. Alternation leaves the smallest
+    # odd branch in the centre. No two branches cross or share a label.
+    order = list(range(1, count, 2)) + list(reversed(range(0, count, 2)))
+    cursor = (width - sum(spans) - (count-1)*gap) / 2
+    starts = {}
+    for i in order:
+        starts[i] = cursor
+        cursor += spans[i] + gap
+    size = 21 if tall else 15 if gutters else 16
+    margin = width*.19 if gutters else 26
+    label_height = 40 if gutters else size*3 + 18
+    usable = bottom - top - label_height
+    step = usable / (count + 1)
+    for i, row in enumerate(ranked):
+        qualifier = str(row.get("qualifier", "")).strip()
+        if qualifier not in ("", "+", "est."):
+            raise ValueError("Optional qualifier must be blank, + or est.")
+        mid = count % 2 and i == count-1
+        span = spans[i]
+        color = _FLOW_COLORS[i]
+        x0 = starts[i]
+        if mid:
+            x1, anchor, tx = (width-span)/2, "middle", width/2
+        elif i % 2:
+            x1, anchor, tx = margin, "start", 23
+        else:
+            x1, anchor, tx = width-margin-span, "end", width-23
+        end = top + step*(i+2)
+        bend = max(top, end - (2 if gutters else 1.75 if tall else 1.32)*step)
+
+        def section(t):
+            y = top + (end-top)*t
+            f = max(0., (y-bend)/(end-bend))
+            return y, x0+(x1-x0)*f*f*(3-2*f), span
+
+        _flow_band(shapes, color, section, min(9, 1+int(span/14)), vertical=True)
+        for x, y in ((x0, top-9), (x1, end)):
+            shapes.append(shape("rect", x=x, y=y, w=span, h=9, fill=color))
+        value = _flow_number(row["value"]) + (" est." if qualifier == "est." else qualifier)
+        if gutters and not mid:
+            tx, anchor = (margin-16, "end") if i % 2 else (width-margin+16, "start")
+            label(tx, end-size*.7, value, round(size*1.35), anchor, color, margin-32)
+            label(tx, end+size*.85, names[i], size, anchor, "#F4F6F8", margin-32)
+        elif gutters:
+            label(tx, end+25, names[i] + "   " + value, size+1, anchor, color, width*.42)
+        else:
+            label(tx, end+size+9, value, round(size*1.55), anchor, color, width*.18)
+            label(tx, end+size*2.45+8, names[i], size, anchor, "#F4F6F8", width*.18)
+
+
+def _render_flow(rows, key, width, height, metadata):
+    for row in rows:
+        amount = numeric(row["value"])
+        if amount is None or amount < 0:
+            raise ValueError("Use finite nonnegative values in one common unit")
+        row["value"] = amount
+    out = [shape("rect", x=0, y=0, w=width, h=height, fill="#000000")]
+    green, muted = "#39FF14", "#C3CCD3"
+    tall = height > 800
+    def label(x, y, text, size, align, color, space):
+        # A conservative width estimate works offline without a Tk display.
+        text = str(text)
+        if any(ord(c) < 32 for c in text):
+            raise ValueError("Use single-line chart labels without control characters")
+        ems = sum(.35 if c in " .,:iIl|!'" else 1.0 if c in "MW@" or ord(c) >= 0x2e80
+                  else .66 for c in text)
+        size = min(size, int(space / max(.1, ems)))
+        if size < 10:
+            raise ValueError("Shorten the label to fit: " + text)
+        out.append(shape("text", x=x, y=y, text=text, size=size, anchor=align,
+                         fill=color, font="Arial", bold=True))
+
+    title = metadata.get("title") or _MORE_NAMES[key]
+    label(24, 40 if tall else 29, title, 36 if tall else 28, "start", green, width-48)
+    ranked = key == "rankedRibbon"
+    guide = "Two periods  ·  Same scale on both sides" if ranked else "Branch widths show relative values"
+    subtitle = "  ·  ".join(filter(None, [metadata.get("units"), metadata.get("period")]))
+    label(25, 81 if tall else 59, subtitle or guide, 19 if tall else 16, "start", muted, width-50)
+    bottom = height - (98 if tall else 72)
+    if ranked:
+        _ranked_ribbons(rows, width, 158 if tall else 117, bottom, out, label)
+    else:
+        _vertical_sankey(rows, width, 132 if tall else 94, bottom, out, label)
+    note = metadata.get("note")
+    if not note:
+        note = ("Grey endpoints appear in one period only." if ranked else
+                "Compare branches individually. Categories may overlap.")
+    label(24, bottom + (39 if tall else 28), note, 16 if tall else 13, "start", muted, width-48)
+    label(24, height-21, "BitcoinVersus.tech", 19 if tall else 17, "start", green, 200)
+    status = metadata.get("data_status", "unspecified")
+    source = metadata.get("source", "")
+    if source == TEMPLATE_SOURCE:
+        source = ""
+    elif len(source) > 64:
+        source = source[:61].rstrip() + "…"
+    footer = "  ·  ".join(filter(None, [source, status.capitalize() + " data"]))
+    label(width-24, height-21, footer, 14 if tall else 12, "end", muted, width-235)
+    return out
+
+
+def _template_size(recipe):
+    if recipe.get("chart_id") in ("rankedRibbon", "verticalSankey"):
+        layout = recipe.get("metadata", {}).get("layout", "landscape")
+        if layout == "portrait":
+            return 850, 1100
+        if layout != "landscape":
+            raise ValueError("Flow layout must be portrait or landscape")
+    return WIDTH, HEIGHT
+
+
+def render_more(rows,key,width=WIDTH,height=HEIGHT,metadata=None):
     """Render supplied data or calculated statistics, not an illustration lookup."""
     if not rows or len(rows)>5000:raise ValueError("Require 1–5000 rows")
     rows=[{str(k).strip().lower():v for k,v in row.items()} for row in rows]
@@ -979,6 +1246,9 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT):
         raise ValueError("Required columns: "+", ".join(MORE_FIELDS[key]))
     if len(rows)<2 and key not in ("confusion","psychrometric","moody","constellation","lorenz"):
         raise ValueError("At least two rows required")
+    if key in ("rankedRibbon", "verticalSankey"):
+        return _render_flow(rows, key, width, height, metadata or {})
+
     def n(r,k):
         v=numeric(r.get(k))
         if v is None or not math.isfinite(v):raise ValueError("Complete finite numeric field required: "+k)
@@ -1389,7 +1659,10 @@ SUPPORTED=tuple(reversed(tuple(KINDS.values())[:100]))+tuple(KINDS.values())[100
 MORE_CATALOG=[
     {"number":i,"id":k,"name":name,"family":family,"bestFor":purpose,
      "caution":caution,"definition":purpose,"rendererStatus":"data-driven","autoRenderable":True,
-     "illustration":(("atlas/data-rendered/%02d-%s.svg" if i<=100 else "atlas/data-rendered-v120/%02d-%s.svg")%(i,k)),"inputFields":list(MORE_FIELDS[k])}
+     "illustration": (f"atlas/data-rendered/{i:02d}-{k}.svg" if i <= 100 else
+                      f"atlas/data-rendered-v120/{i}-{k}.svg" if i <= 120 else
+                      f"atlas/flows/{i}-{k}.svg"),
+     "inputFields":list(MORE_FIELDS[k])}
     for i,(k,name,family,fields,purpose,caution) in enumerate(MORE_SPECS,81)
 ]
 def load_catalog():
@@ -1404,8 +1677,8 @@ def example_svg(chart_id):
     if chart_id in MORE_FIELDS:return svg_document(render_more(more_fixture(chart_id),chart_id))
     try:return _ORIGINAL_EXAMPLE_LOADER()[chart_id]
     except KeyError as exc:raise ValueError("Unknown example: "+str(chart_id)) from exc
-def build_shapes(rows,x_name,y_name,kind,width=WIDTH,height=HEIGHT):
-    if kind in _MORE_IDS:return render_more(rows,_MORE_IDS[kind],width,height)
+def build_shapes(rows,x_name,y_name,kind,width=WIDTH,height=HEIGHT,metadata=None):
+    if kind in _MORE_IDS:return render_more(rows,_MORE_IDS[kind],width,height,metadata)
     return _PRE100_RENDER(rows,x_name,y_name,kind,width,height)
 def chart_advice(names,rows):
     ranked=list(_PRE100_ADVICE(names,rows))
@@ -1542,6 +1815,8 @@ def chart_template(chart_id):
         "parallel": "Supply 3–8 complete numeric variables.",
         "scattermatrix": "Supply 3–8 complete numeric variables.",
         "streamgraph": "Named time field plus at least two complete numeric component columns.",
+        "rankedRibbon": "Two periods in first-seen order, up to ten categories each. Omit unavailable rows. Zero is a measurement.",
+        "verticalSankey": "Use 2–10 unique branches. Optional qualifier is blank, + (lower bound) or est. (estimate).",
     }
     return {
         "schema_version": TEMPLATE_VERSION,
@@ -1563,6 +1838,7 @@ def chart_template(chart_id):
             "units": "",
             "period": "",
             "data_status": "synthetic",
+            **({"layout": "landscape", "note": ""} if chart_id in ("rankedRibbon", "verticalSankey") else {}),
         },
         "rows": rows,
     }
@@ -1616,7 +1892,7 @@ def read_template(template, raw_data=None):
             raise ValueError("Template axis " + field + " is not in the dataset: " + value)
         axes.append(actual)
     x, y = axes
-    shapes = build_shapes(rows, x, y, KINDS[key])
+    shapes = build_shapes(rows, x, y, KINDS[key], *_template_size(template), metadata=metadata)
     # Canvas and SVG share these primitives; reject nonnumeric coordinates,
     # unsupported shapes and invalid colors before exporting or previewing.
     coordinate_fields = {
@@ -1648,8 +1924,8 @@ def template_svg(template, raw_data=None):
     _, _, _, _, shapes = read_template(template, raw_data)
     metadata = template.get("metadata", {})
     title = metadata.get("title") or KINDS[template["chart_id"]]
-    description = "; ".join(f"{field}: {metadata[field]}" for field in ("source", "units", "period", "data_status") if metadata.get(field))
-    svg = svg_document(shapes)
+    description = "; ".join(f"{field}: {metadata[field]}" for field in ("source", "units", "period", "data_status", "note") if metadata.get(field))
+    svg = svg_document(shapes, *_template_size(template))
     first, rest = svg.split("\n", 1)
     return first + "\n<title>" + escape(title) + "</title>\n<desc>" + escape(description) + "</desc>\n" + rest
 
@@ -1741,7 +2017,7 @@ class SmartChartApp(tk.Tk):
         studio = ttk.Frame(tabs, padding=6)
         atlas = ttk.Frame(tabs, padding=6)
         tabs.add(studio, text="Chart studio")
-        tabs.add(atlas, text="120-chart atlas")
+        tabs.add(atlas, text=f"{len(self.catalog)}-chart atlas")
         atlas_actions = ttk.Frame(atlas)
         atlas_actions.pack(side="bottom", fill="x", pady=6)
         for label, action in (("Use editable template", self.use_selected_template),
@@ -1809,6 +2085,7 @@ class SmartChartApp(tk.Tk):
         self.atlas_info.delete("1.0", "end")
         recipe = chart_template(record["id"])
         sections.extend(["", "Editable template columns: " + ", ".join(recipe["example_columns"]),
+                         recipe["input_notes"],
                          "Template axes: " + recipe["x"] + " / " + recipe["y"],
                          "Use editable template to load synthetic starter data into the studio."])
         self.atlas_info.insert("end", "\n".join(sections))
@@ -1946,7 +2223,7 @@ class SmartChartApp(tk.Tk):
             self.advice.delete("1.0", "end")
             self.advice.insert("end", "Top three compatible desktop chart types:\n\n" +
                                "\n".join(f"{n} ({score}): {why}" for n, score, why in ranking) +
-                               "\n\nAll 120 data-driven chart formats are evaluated; all 120 synthetic examples are in the atlas tab.")
+                               f"\n\nAll {len(self.catalog)} chart formats are evaluated. See the atlas for synthetic examples.")
             self.advice.config(state="disabled")
             self.status.set(f"{len(rows)} rows, {len(names)} columns — data processed locally.")
             self.draw()
@@ -1967,11 +2244,16 @@ class SmartChartApp(tk.Tk):
         if not self.rows:
             return
         try:
+            recipe = self.active_template or {}
+            width, height = _template_size(dict(recipe, chart_id=_MORE_IDS.get(self.chart.get())))
             self.shapes = build_shapes(self.rows, self.xaxis.get(), self.yaxis.get(),
-                                       self.chart.get())
+                                       self.chart.get(), width, height, recipe.get("metadata"))
             self.canvas.delete("all")
-            sx = max(self.canvas.winfo_width(), 1) / WIDTH
-            sy = max(self.canvas.winfo_height(), 1) / HEIGHT
+            sx = max(self.canvas.winfo_width(), 1) / width
+            sy = max(self.canvas.winfo_height(), 1) / height
+            portrait = height > width
+            if portrait:
+                sx = sy = min(sx, sy)
             for kind, p in self.shapes:
                 color = p.get("fill", "#000000")
                 if kind == "rect":
@@ -1992,9 +2274,14 @@ class SmartChartApp(tk.Tk):
                         extent=p["sweep"], fill=color, outline="")
                 elif kind == "text":
                     align = {"start":"w", "middle":"center", "end":"e"}.get(p.get("anchor"), "w")
+                    font = ("Arial", p.get("size", 11))
+                    if p.get("font"):
+                        font = (p["font"], -max(1, round(p["size"]*min(sx, sy))),
+                                "bold" if p.get("bold") else "normal")
                     self.canvas.create_text(p["x"]*sx, p["y"]*sy, text=p["text"],
-                                            fill=color, anchor=align,
-                                            font=("Arial", p.get("size", 11)))
+                                            fill=color, anchor=align, font=font)
+            if portrait:
+                self.canvas.move("all", (self.canvas.winfo_width()-width*sx)/2, 0)
         except (ValueError, ArithmeticError) as exc:
             self.shapes = []
             self.canvas.delete("all")
@@ -2070,7 +2357,7 @@ def run_gui_smoke():
         app.draw()
         app.update()
         assert any(name == "arc" for name, _ in app.shapes), "Donut not rendered"
-        assert len(app.atlas_list.get(0, "end")) == 120, "Chart atlas not loaded"
+        assert len(app.atlas_list.get(0, "end")) == len(KINDS), "Chart atlas not loaded"
         with TemporaryDirectory() as directory:
             csv_path = Path(directory) / "data.csv"
             svg_path = Path(directory) / "chart.svg"
@@ -2091,6 +2378,18 @@ def run_gui_smoke():
             assert app.chart.get() == KINDS[record["id"]], "Template renderer changed"
             app.analyze()
             assert app.shapes and app.chart.get() == KINDS[record["id"]], "Edited template failed"
+        for key in ("rankedRibbon", "verticalSankey"):
+            recipe = chart_template(key)
+            recipe["metadata"]["layout"] = "portrait"
+            app.apply_template(recipe)
+            app.update_idletasks()
+            assert app.shapes == read_template(recipe)[-1], "Portrait geometry mismatch"
+            assert app.canvas.find_all(), "Empty portrait preview"
+            with TemporaryDirectory() as directory:
+                path = Path(directory) / "portrait.svg"
+                with patch.object(filedialog, "asksaveasfilename", return_value=str(path)):
+                    app.export_svg()
+                assert path.read_text(encoding="utf-8") == template_svg(recipe), "Portrait export mismatch"
         app.active_template = None
         # A failed render must clear the previously displayed/exportable chart.
         app.rows = [{"Label": "A", "Value": -1}, {"Label": "B", "Value": 2}]

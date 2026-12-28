@@ -18,7 +18,7 @@ from smartchart import (KINDS, load_catalog, chart_template, template_fixture,
 class TemplateTests(unittest.TestCase):
     def test_all_templates_match_native_render_and_csv(self):
         catalog = load_catalog()
-        self.assertEqual(len(catalog), 120)
+        self.assertEqual(len(catalog), 122)
         self.assertEqual(set(KINDS), {r["id"] for r in catalog})
         for record in catalog:
             key = record["id"]
@@ -112,9 +112,9 @@ class TemplateTests(unittest.TestCase):
             index = export_templates(expected)
             cmd = [sys.executable, str(standalone)]
             subprocess.run(cmd + ["--export-templates", str(target)], cwd=root, check=True, capture_output=True)
-            self.assertEqual(len(index), 120)
-            self.assertEqual(len(list(target.glob("*.csv"))), 120)
-            self.assertEqual(len(list(target.glob("*.svg"))), 120)
+            self.assertEqual(len(index), 122)
+            self.assertEqual(len(list(target.glob("*.csv"))), 122)
+            self.assertEqual(len(list(target.glob("*.svg"))), 122)
             for entry in index:
                 for key in ("template", "data", "preview"):
                     self.assertEqual((target / entry[key]).read_bytes(), (expected / entry[key]).read_bytes())

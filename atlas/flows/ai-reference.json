@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "chart_id": "verticalSankey",
+  "name": "Vertical Sankey fan-out",
+  "number": 122,
+  "family": "Flows",
+  "input_mode": "named_fields",
+  "input_notes": "Use 2–10 unique branches. Optional qualifier is blank, + (lower bound) or est. (estimate).",
+  "required_named_fields": [
+    "branch",
+    "value"
+  ],
+  "example_columns": [
+    "branch",
+    "qualifier",
+    "value"
+  ],
+  "best_for": "Compare single-stage branches by proportional width",
+  "caution": "Use positive values on one scale. Overlapping audiences cannot be summed as unique people.",
+  "x": "branch",
+  "y": "value",
+  "metadata": {
+    "layout": "portrait",
+    "title": "Monthly users by AI platform",
+    "units": "Users",
+    "period": "Reporting dates unspecified",
+    "source": "@asht_talks graphic",
+    "data_status": "mixed",
+    "note": "Screenshot values, unverified. Audiences may overlap. + marks a lower bound."
+  },
+  "rows": [
+    {
+      "branch": "ChatGPT",
+      "qualifier": "est.",
+      "value": 1400000000
+    },
+    {
+      "branch": "Gemini",
+      "qualifier": "+",
+      "value": 1000000000
+    },
+    {
+      "branch": "Meta AI",
+      "qualifier": "+",
+      "value": 1000000000
+    },
+    {
+      "branch": "Claude",
+      "qualifier": "est.",
+      "value": 245000000
+    },
+    {
+      "branch": "Copilot",
+      "qualifier": "+",
+      "value": 150000000
+    },
+    {
+      "branch": "DeepSeek",
+      "qualifier": "est.",
+      "value": 140000000
+    },
+    {
+      "branch": "Grok",
+      "qualifier": "",
+      "value": 117000000
+    }
+  ]
+}
