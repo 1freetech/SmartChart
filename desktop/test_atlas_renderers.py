@@ -53,8 +53,8 @@ def fixture(kind):
 
 class AtlasRegressionTests(unittest.TestCase):
     def test_all_forty_have_unique_id_and_output(self):
-        self.assertEqual(len(KINDS),122)
-        self.assertEqual(len(set(KINDS.values())),122)
+        self.assertEqual(len(KINDS),125)
+        self.assertEqual(len(set(KINDS.values())),125)
         for key, kind in KINDS.items():
             if key in EXTENDED_FIELDS or key in MORE_FIELDS:
                 continue

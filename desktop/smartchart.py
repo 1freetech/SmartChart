@@ -1,7 +1,7 @@
 """SmartChart Python desktop studio — Tkinter/standard library, no cloud service.
 
 Chart previews use the same shape definitions as exported SVG files. The
-122 chart formats have data-driven renderers and self-contained synthetic examples.
+125 chart formats have data-driven renderers and self-contained synthetic examples.
 """
 from __future__ import annotations
 
@@ -857,6 +857,9 @@ MORE_SPECS = (
 ("verticalSankey", "Vertical Sankey fan-out", "Flows", "branch value",
  "Compare single-stage branches by proportional width",
  "Use positive values on one scale. Overlapping audiences cannot be summed as unique people."),
+("benchmarkGap","Benchmark gap (%)","Comparison","label actual benchmark","Signed percentage difference from a reference","Use positive benchmarks in the same units as actuals."),
+("powerHeadroom","Available power (MW)","Energy","label capacity_mw load_mw","Compare spare power across facilities","Use simultaneous loads and available capacity, not announced future capacity."),
+("miningPowerCost","Daily electricity cost (USD per PH/s)","Energy","label j_th cents_kwh","Compare electricity cost at a sustained 1 PH/s","Assumes 24 hours at stated efficiency, excluding facility overhead."),
 )
 MORE_FIELDS = {k:tuple(fields.split()) for k,_,_,fields,_,_ in MORE_SPECS}
 _MORE_NAMES = {k:name for k,name,*_ in MORE_SPECS}
@@ -891,6 +894,12 @@ def more_fixture(key):
     if key=="lorenz": return r("amount",[(v,) for v in (1,2,3,4,6,9,15,25,40)])
     if key=="efficientfrontier": return r("risk expected_return",[(.05,.025),(.1,.06),(.15,.08),(.2,.09),(.3,.10),(.13,.04),(.22,.07),(.35,.085)])
     if key=="dendrogram": return r("label x y",[("A",0,0),("B",.1,.2),("C",3,3),("D",3.1,3),("E",6,1),("F",6.2,1.1)])
+    if key=="benchmarkGap":
+        return r("label actual benchmark",[("North",84,100),("South",108,100),("East",96,100),("West",112,100)])
+    if key=="powerHeadroom":
+        return r("label capacity_mw load_mw",[("Site A",100,85),("Site B",80,50),("Site C",150,130),("Site D",60,55)])
+    if key=="miningPowerCost":
+        return r("label j_th cents_kwh",[("5 J/TH",5,7),("10 J/TH",10,7),("15 J/TH",15,7),("20 J/TH",20,7)])
     if key=="rangebar": return r("category low high",[("A",2,6),("B",4,9),("C",-1,5),("D",3,8)])
     if key=="populationpyramid": return r("age_group male female",[("0–19",22,21),("20–39",28,29),("40–59",24,26),("60+",15,20)])
     if key=="marimekko": return r("category segment amount",[("Solar","A",20),("Solar","B",12),("Wind","A",15),("Wind","B",22),("Hydro","A",10),("Hydro","B",8)])
@@ -1480,6 +1489,44 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT,metadata=None):
             ux,uy=pos[u];vx,vy=pos[v];y=Y(h)
             line(ux,uy,ux,y);line(vx,vy,vx,y);line(ux,y,vx,y);pos[i]=((ux+vx)/2,y)
         note("Average linkage; raw feature units")
+    elif key in ("benchmarkGap", "powerHeadroom", "miningPowerCost"):
+        labels = [str(row["label"]).strip() for row in rows]
+        if len(set(labels)) != len(rows) or any(not x or len(x)>12 for x in labels):
+            raise ValueError("Use distinct labels of 1–12 characters")
+        if len(rows)>min(16, int((B-T)/20)):
+            raise ValueError("Reduce rows or increase chart height")
+        _, first, second = MORE_FIELDS[key]
+        values = []
+        for row in rows:
+            u, v = n(row, first), n(row, second)
+            if key == "benchmarkGap":
+                if v <= 0: raise ValueError("Benchmark must be positive")
+                value = (u-v)/v*100
+            elif key == "powerHeadroom":
+                if not 0 <= v <= u: raise ValueError("Require 0 <= load <= capacity")
+                value = u-v
+            else:
+                if u <= 0 or v < 0: raise ValueError("Require positive J/TH and nonnegative cents/kWh")
+                value = u*24*v/100
+            if not math.isfinite(value): raise ValueError("Result out of range")
+            values.append(value)
+        peak = max(map(abs,values)) or 1
+        signed = key == "benchmarkGap"
+        left, right = L+10, R-45
+        origin = (left+right)/2 if signed else left
+        pitch = (B-T)/len(rows)
+        thickness = min(10, pitch*.28)
+        line(origin,T,origin,B,grey,1)
+        txt(origin,B+15,"0",grey)
+        for i,(label,value) in enumerate(zip(labels,values)):
+            y = T+(i+.5)*pitch
+            end = origin+value/peak*(right-origin)
+            color = orange if value<0 else green
+            txt(left-12,y+4,label,anchor="end")
+            rect(min(origin,end),y-thickness/2,abs(end-origin),thickness,color)
+            amount = ("%+.1f%%"%value if signed else
+                      "%.4g MW"%value if key=="powerHeadroom" else "$%.2f"%value)
+            txt(end+(-7 if value<0 else 7),y+4,amount,color,11,"end" if value<0 else "start")
     elif key=="rangebar":
         cats=[str(r["category"]) for r in rows];lo,hi=vals("low"),vals("high")
         if len(set(cats))!=len(cats) or any(x>y for x,y in zip(lo,hi)) or len(cats)>20:raise ValueError("Unique categories, low <= high, max 20")
@@ -1664,7 +1711,7 @@ MORE_CATALOG=[
      "caution":caution,"definition":purpose,"rendererStatus":"data-driven","autoRenderable":True,
      "illustration": (f"atlas/data-rendered/{i:02d}-{k}.svg" if i <= 100 else
                       f"atlas/data-rendered-v120/{i}-{k}.svg" if i <= 120 else
-                      f"atlas/flows/{i}-{k}.svg"),
+                      f"atlas/flows/{i}-{k}.svg" if i<=122 else f"atlas/newsroom/{i}-{k}.svg"),
      "inputFields":list(MORE_FIELDS[k])}
     for i,(k,name,family,fields,purpose,caution) in enumerate(MORE_SPECS,81)
 ]

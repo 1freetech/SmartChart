@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "chart_id": "miningPowerCost",
+  "name": "Daily electricity cost (USD per PH/s)",
+  "number": 125,
+  "family": "Energy",
+  "input_mode": "named_fields",
+  "input_notes": "Use required named fields; the renderer enforces numerical and domain constraints.",
+  "required_named_fields": [
+    "label",
+    "j_th",
+    "cents_kwh"
+  ],
+  "example_columns": [
+    "label",
+    "j_th",
+    "cents_kwh"
+  ],
+  "best_for": "Compare electricity cost at a sustained 1 PH/s",
+  "caution": "Assumes 24 hours at stated efficiency, excluding facility overhead.",
+  "x": "label",
+  "y": "cents_kwh",
+  "metadata": {
+    "title": "",
+    "source": "synthetic regression fixture; not measured data",
+    "units": "",
+    "period": "",
+    "data_status": "synthetic"
+  },
+  "rows": [
+    {
+      "label": "5 J/TH",
+      "j_th": 5,
+      "cents_kwh": 7
+    },
+    {
+      "label": "10 J/TH",
+      "j_th": 10,
+      "cents_kwh": 7
+    },
+    {
+      "label": "15 J/TH",
+      "j_th": 15,
+      "cents_kwh": 7
+    },
+    {
+      "label": "20 J/TH",
+      "j_th": 20,
+      "cents_kwh": 7
+    }
+  ]
+}
