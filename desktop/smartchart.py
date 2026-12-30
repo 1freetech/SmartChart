@@ -857,9 +857,9 @@ MORE_SPECS = (
 ("verticalSankey", "Vertical Sankey fan-out", "Flows", "branch value",
  "Compare single-stage branches by proportional width",
  "Use positive values on one scale. Overlapping audiences cannot be summed as unique people."),
-("benchmarkGap","Benchmark gap (%)","Comparison","label actual benchmark","Signed percentage difference from a reference","Use positive benchmarks in the same units as actuals."),
-("powerHeadroom","Available power (MW)","Energy","label capacity_mw load_mw","Compare spare power across facilities","Use simultaneous loads and available capacity, not announced future capacity."),
-("miningPowerCost","Daily electricity cost (USD per PH/s)","Energy","label j_th cents_kwh","Compare electricity cost at a sustained 1 PH/s","Assumes 24 hours at stated efficiency, excluding facility overhead."),
+("eventRaster","Event raster","Time","lane minute","Spot simultaneous events across systems","Use minutes from one common start. Repeated events at the same instant overlap."),
+("circlePack","Packed circles","Composition","item amount","Compare magnitudes by circle area","Positive quantities in one unit. Position carries no meaning."),
+("stemLeaf","Stem-and-leaf plot","Distribution","reading","Show a distribution while retaining every integer observation","Use nonnegative integer readings in a common unit."),
 )
 MORE_FIELDS = {k:tuple(fields.split()) for k,_,_,fields,_,_ in MORE_SPECS}
 _MORE_NAMES = {k:name for k,name,*_ in MORE_SPECS}
@@ -894,12 +894,16 @@ def more_fixture(key):
     if key=="lorenz": return r("amount",[(v,) for v in (1,2,3,4,6,9,15,25,40)])
     if key=="efficientfrontier": return r("risk expected_return",[(.05,.025),(.1,.06),(.15,.08),(.2,.09),(.3,.10),(.13,.04),(.22,.07),(.35,.085)])
     if key=="dendrogram": return r("label x y",[("A",0,0),("B",.1,.2),("C",3,3),("D",3.1,3),("E",6,1),("F",6.2,1.1)])
-    if key=="benchmarkGap":
-        return r("label actual benchmark",[("North",84,100),("South",108,100),("East",96,100),("West",112,100)])
-    if key=="powerHeadroom":
-        return r("label capacity_mw load_mw",[("Site A",100,85),("Site B",80,50),("Site C",150,130),("Site D",60,55)])
-    if key=="miningPowerCost":
-        return r("label j_th cents_kwh",[("5 J/TH",5,7),("10 J/TH",10,7),("15 J/TH",15,7),("20 J/TH",20,7)])
+    if key=="eventRaster":
+        return r("lane minute", [(lane,t) for lane,times in [
+            ("Rack A",[3,9,20,21,22,37,49]), ("Rack B",[6,20,22,25,40,41]),
+            ("Rack C",[12,19,20,21,33,47]), ("Rack D",[4,20,28,39,40,51]),
+            ("Rack E",[10,20,21,36,40,54,60])] for t in times])
+    if key=="circlePack":
+        return r("item amount",[("Solar",180),("Wind",120),("Hydro",80),("Gas",60),
+                                ("Nuclear",100),("Biomass",22),("Other",12)])
+    if key=="stemLeaf":
+        return r("reading",[(v,) for v in (18,21,23,24,25,25,27,30,31,31,32,33,34,34,35,38,42,43,49,53,68)])
     if key=="rangebar": return r("category low high",[("A",2,6),("B",4,9),("C",-1,5),("D",3,8)])
     if key=="populationpyramid": return r("age_group male female",[("0–19",22,21),("20–39",28,29),("40–59",24,26),("60+",15,20)])
     if key=="marimekko": return r("category segment amount",[("Solar","A",20),("Solar","B",12),("Wind","A",15),("Wind","B",22),("Hydro","A",10),("Hydro","B",8)])
@@ -1489,44 +1493,90 @@ def render_more(rows,key,width=WIDTH,height=HEIGHT,metadata=None):
             ux,uy=pos[u];vx,vy=pos[v];y=Y(h)
             line(ux,uy,ux,y);line(vx,vy,vx,y);line(ux,y,vx,y);pos[i]=((ux+vx)/2,y)
         note("Average linkage; raw feature units")
-    elif key in ("benchmarkGap", "powerHeadroom", "miningPowerCost"):
-        labels = [str(row["label"]).strip() for row in rows]
-        if len(set(labels)) != len(rows) or any(not x or len(x)>12 for x in labels):
-            raise ValueError("Use distinct labels of 1–12 characters")
-        if len(rows)>min(16, int((B-T)/20)):
-            raise ValueError("Reduce rows or increase chart height")
-        _, first, second = MORE_FIELDS[key]
-        values = []
-        for row in rows:
-            u, v = n(row, first), n(row, second)
-            if key == "benchmarkGap":
-                if v <= 0: raise ValueError("Benchmark must be positive")
-                value = (u-v)/v*100
-            elif key == "powerHeadroom":
-                if not 0 <= v <= u: raise ValueError("Require 0 <= load <= capacity")
-                value = u-v
-            else:
-                if u <= 0 or v < 0: raise ValueError("Require positive J/TH and nonnegative cents/kWh")
-                value = u*24*v/100
-            if not math.isfinite(value): raise ValueError("Result out of range")
-            values.append(value)
-        peak = max(map(abs,values)) or 1
-        signed = key == "benchmarkGap"
-        left, right = L+10, R-45
-        origin = (left+right)/2 if signed else left
-        pitch = (B-T)/len(rows)
-        thickness = min(10, pitch*.28)
-        line(origin,T,origin,B,grey,1)
-        txt(origin,B+15,"0",grey)
-        for i,(label,value) in enumerate(zip(labels,values)):
+    elif key == "eventRaster":
+        lanes = groups("lane")
+        times = vals("minute")
+        if min(times)<0 or max(times)==0 or len(lanes)>min(16,int((B-T)/20)):
+            raise ValueError("Use nonnegative minutes, a positive time span and at most 16 lanes")
+        if any(len(label)>12 for label in lanes):
+            raise ValueError("Limit lane names to 12 characters")
+        last = max(times)
+        pitch = (B-T)/len(lanes)
+        for i in range(6):
+            x = L+(R-L)*i/5
+            line(x,T,x,B,"#303630",1)
+            txt(x,B+18,"%.4g"%(max(times)*(i/5)))
+        txt((L+R)/2,B+40,"Minutes from start")
+        for i,(label,events) in enumerate(lanes.items()):
             y = T+(i+.5)*pitch
-            end = origin+value/peak*(right-origin)
-            color = orange if value<0 else green
-            txt(left-12,y+4,label,anchor="end")
-            rect(min(origin,end),y-thickness/2,abs(end-origin),thickness,color)
-            amount = ("%+.1f%%"%value if signed else
-                      "%.4g MW"%value if key=="powerHeadroom" else "$%.2f"%value)
-            txt(end+(-7 if value<0 else 7),y+4,amount,color,11,"end" if value<0 else "start")
+            txt(L-10,y+4,label,white,12,"end")
+            line(L,y,R,y,"#394039",1)
+            half = min(17,pitch*.32)
+            for event in events:
+                x = L+n(event,"minute")/last*(R-L)
+                line(x,y-half,x,y+half,green,2)
+    elif key == "circlePack":
+        items = groups("item")
+        if len(items)!=len(rows) or len(items)>10 or any(len(k)>12 for k in items):
+            raise ValueError("Use 2–10 unique item names of at most 12 characters")
+        values = sorted(((n(rs[0],"amount"),k) for k,rs in items.items()),reverse=True)
+        if values[-1][0]<=0:
+            raise ValueError("Circle areas require positive amounts")
+        # Sample tangent positions around placed circles and minimize distance to center.
+        circles = []
+        for value,label in values:
+            radius = math.sqrt(value/values[0][0])
+            if radius<.05:
+                raise ValueError("Amounts span too wide a range for legible circles")
+            candidates = []
+            for x,y,r0 in circles:
+                for j in range(72):
+                    angle = math.pi*j/36
+                    u = x+(radius+r0+.035)*math.cos(angle)
+                    v = y+(radius+r0+.035)*math.sin(angle)
+                    if all(math.hypot(u-a,v-b)>=radius+r+.03 for a,b,r in circles):
+                        candidates.append((round(u*u+v*v,8),u,v))
+            _,u,v = min(candidates) if circles else (0,0,0)
+            circles.append((u,v,radius))
+        x0 = min(x-r for x,y,r in circles)
+        x1 = max(x+r for x,y,r in circles)
+        y0 = min(y-r for x,y,r in circles)
+        y1 = max(y+r for x,y,r in circles)
+        edge = R-190
+        factor = min((edge-25)/(x1-x0),(B-T)/(y1-y0))
+        if factor*circles[-1][2]<10 or (B-T)/len(items)<20:
+            raise ValueError("Increase chart dimensions or reduce the range of amounts")
+        for i,((x,y,r),(value,label)) in enumerate(zip(circles,values)):
+            cx = (25+edge)/2+(x-(x0+x1)/2)*factor
+            cy = (B+T)/2+(y-(y0+y1)/2)*factor
+            color = (green,"#77e9bf","#90caff","#ffb75b")[i%4]
+            dot(cx,cy,color,r*factor)
+            txt(cx,cy+4,str(i+1),"#080808",12)
+            row = T+(i+.5)*(B-T)/len(items)
+            txt(edge+16,row,str(i+1)+"  "+label,color,12,"start")
+            txt(R+20,row,"%.5g"%value,white,12,"end")
+        txt(width/2,B+31,"Circle area represents amount")
+    elif key == "stemLeaf":
+        readings = vals("reading")
+        if any(v<0 or v>999999 or not float(v).is_integer() for v in readings):
+            raise ValueError("Use whole numbers from 0 to 999999")
+        stems = {}
+        for value in sorted(readings):
+            stem,leaf = divmod(int(value),10)
+            stems.setdefault(stem,[]).append(leaf)
+        count = max(stems)-min(stems)+1
+        divider = L+60
+        if count>min(16,int((B-T)/20)) or max(map(len,stems.values()))*21>R-divider:
+            raise ValueError("Too many stems or leaves. Reduce sample size or change units")
+        line(divider,T,divider,B,grey,1)
+        txt(divider-18,T-12,"Stem",white,12,"end")
+        txt(divider+21,T-12,"Leaves",white,12,"start")
+        for i,stem in enumerate(range(min(stems),max(stems)+1)):
+            y = T+(i+.5)*(B-T)/count+5
+            txt(divider-18,y,stem,white,15,"end")
+            for j,leaf in enumerate(stems.get(stem,[])):
+                txt(divider+(j+1)*21,y,leaf,green,15)
+        txt(width/2,B+32,"Key   2 | 7 = 27     •     n = %d"%len(rows))
     elif key=="rangebar":
         cats=[str(r["category"]) for r in rows];lo,hi=vals("low"),vals("high")
         if len(set(cats))!=len(cats) or any(x>y for x,y in zip(lo,hi)) or len(cats)>20:raise ValueError("Unique categories, low <= high, max 20")

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<title>Packed circles</title>
+<desc>source: synthetic regression fixture; not measured data; data_status: synthetic</desc>
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Packed circles</text>
+<text x="12" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="start">bitcoinversus.tech</text>
+<circle cx="430.77252414332855" cy="261.56806930070877" r="96.84994637925055" fill="#39ff14"/>
+<text x="430.77252414332855" y="269.56806930070877" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="691.0" y="95.5" fill="#39ff14" font-family="sans-serif" font-size="12" text-anchor="start">1  Solar</text>
+<text x="885.0" y="95.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">180</text>
+<circle cx="251.45517955911254" cy="261.56806930070877" r="79.07765008169167" fill="#77e9bf"/>
+<text x="251.45517955911254" y="269.56806930070877" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">2</text>
+<text x="691.0" y="154.5" fill="#77e9bf" font-family="sans-serif" font-size="12" text-anchor="start">2  Wind</text>
+<text x="885.0" y="154.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">120</text>
+<circle cx="331.8722406114937" cy="402.8123120929287" r="72.1876879070713" fill="#90caff"/>
+<text x="331.8722406114937" y="410.8123120929287" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">3</text>
+<text x="691.0" y="213.5" fill="#90caff" font-family="sans-serif" font-size="12" text-anchor="start">3  Nuclear</text>
+<text x="885.0" y="213.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">100</text>
+<circle cx="336.24349931965287" cy="126.56663091950037" r="64.56663091950037" fill="#ffb75b"/>
+<text x="336.24349931965287" y="134.56663091950037" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">4</text>
+<text x="691.0" y="272.5" fill="#ffb75b" font-family="sans-serif" font-size="12" text-anchor="start">4  Hydro</text>
+<text x="885.0" y="272.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">80</text>
+<circle cx="462.8656457281045" cy="414.27275003729096" r="55.916342613061126" fill="#39ff14"/>
+<text x="462.8656457281045" y="422.27275003729096" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">5</text>
+<text x="691.0" y="331.5" fill="#39ff14" font-family="sans-serif" font-size="12" text-anchor="start">5  Gas</text>
+<text x="885.0" y="331.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">60</text>
+<circle cx="442.4599978088907" cy="127.97963401618708" r="33.85902690245423" fill="#77e9bf"/>
+<text x="442.4599978088907" y="135.97963401618708" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">6</text>
+<text x="691.0" y="390.5" fill="#77e9bf" font-family="sans-serif" font-size="12" text-anchor="start">6  Biomass</text>
+<text x="885.0" y="390.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">22</text>
+<circle cx="502.6108179440294" cy="158.97235320148343" r="25.00654862719458" fill="#90caff"/>
+<text x="502.6108179440294" y="166.97235320148343" fill="#080808" font-family="sans-serif" font-size="12" text-anchor="middle">7</text>
+<text x="691.0" y="449.5" fill="#90caff" font-family="sans-serif" font-size="12" text-anchor="start">7  Other</text>
+<text x="885.0" y="449.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">12</text>
+<text x="460.0" y="510.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">Circle area represents amount</text>
+</svg>

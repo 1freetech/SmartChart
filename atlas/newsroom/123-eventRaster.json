@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "chart_id": "eventRaster",
+  "name": "Event raster",
+  "number": 123,
+  "family": "Time",
+  "input_mode": "named_fields",
+  "input_notes": "Use required named fields; the renderer enforces numerical and domain constraints.",
+  "required_named_fields": [
+    "lane",
+    "minute"
+  ],
+  "example_columns": [
+    "lane",
+    "minute"
+  ],
+  "best_for": "Spot simultaneous events across systems",
+  "caution": "Use minutes from one common start. Repeated events at the same instant overlap.",
+  "x": "lane",
+  "y": "minute",
+  "metadata": {
+    "title": "",
+    "source": "synthetic regression fixture; not measured data",
+    "units": "",
+    "period": "",
+    "data_status": "synthetic"
+  },
+  "rows": [
+    {
+      "lane": "Rack A",
+      "minute": 3
+    },
+    {
+      "lane": "Rack A",
+      "minute": 9
+    },
+    {
+      "lane": "Rack A",
+      "minute": 20
+    },
+    {
+      "lane": "Rack A",
+      "minute": 21
+    },
+    {
+      "lane": "Rack A",
+      "minute": 22
+    },
+    {
+      "lane": "Rack A",
+      "minute": 37
+    },
+    {
+      "lane": "Rack A",
+      "minute": 49
+    },
+    {
+      "lane": "Rack B",
+      "minute": 6
+    },
+    {
+      "lane": "Rack B",
+      "minute": 20
+    },
+    {
+      "lane": "Rack B",
+      "minute": 22
+    },
+    {
+      "lane": "Rack B",
+      "minute": 25
+    },
+    {
+      "lane": "Rack B",
+      "minute": 40
+    },
+    {
+      "lane": "Rack B",
+      "minute": 41
+    },
+    {
+      "lane": "Rack C",
+      "minute": 12
+    },
+    {
+      "lane": "Rack C",
+      "minute": 19
+    },
+    {
+      "lane": "Rack C",
+      "minute": 20
+    },
+    {
+      "lane": "Rack C",
+      "minute": 21
+    },
+    {
+      "lane": "Rack C",
+      "minute": 33
+    },
+    {
+      "lane": "Rack C",
+      "minute": 47
+    },
+    {
+      "lane": "Rack D",
+      "minute": 4
+    },
+    {
+      "lane": "Rack D",
+      "minute": 20
+    },
+    {
+      "lane": "Rack D",
+      "minute": 28
+    },
+    {
+      "lane": "Rack D",
+      "minute": 39
+    },
+    {
+      "lane": "Rack D",
+      "minute": 40
+    },
+    {
+      "lane": "Rack D",
+      "minute": 51
+    },
+    {
+      "lane": "Rack E",
+      "minute": 10
+    },
+    {
+      "lane": "Rack E",
+      "minute": 20
+    },
+    {
+      "lane": "Rack E",
+      "minute": 21
+    },
+    {
+      "lane": "Rack E",
+      "minute": 36
+    },
+    {
+      "lane": "Rack E",
+      "minute": 40
+    },
+    {
+      "lane": "Rack E",
+      "minute": 54
+    },
+    {
+      "lane": "Rack E",
+      "minute": 60
+    }
+  ]
+}

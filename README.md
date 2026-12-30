@@ -10,7 +10,7 @@ The canonical executable source is [`desktop/smartchart.py`](desktop/smartchart.
 - Legacy charts 41–80: advanced statistical, engineering, scientific, financial and network visualization code, using the same Tkinter preview and SVG export pipeline.
 - Legacy charts 81–100: machine learning, reliability, process control, communications, thermal/fluid engineering, economics and finance. Definitions, fixture datasets and rendering code are in the same Python file; the 20 example SVGs are generated directly from their fixtures at runtime.
 - Charts 101–120: twenty additional data-driven comparison, set, financial, engineering and quality-control formats; see [expanded catalog](docs/expanded-chart-inputs.md).
-- Charts 123–125 add [benchmark gaps, available power and daily mining electricity costs](atlas/newsroom). Replace the synthetic CSV rows with your own observations. Use short, unique labels (12 characters or fewer).
+- Templates 123–125 include [event raster, packed circles and stem-and-leaf](atlas/newsroom). These replace the retired horizontal bar presets. Use the new IDs and schemas.
 - Charts 121–122 add the [ranked ribbon and vertical Sankey fan-out](atlas/flows/README.md). The gallery includes portrait previews, editable CSV data and JSON recipes.
 - Existing charts are displayed in reverse order: old 100 is new 1, old 1 is new 100. Stable IDs and historical example paths are preserved. New charts are appended at 101–125.
 - Select a chart in the Atlas tab to see its required input columns or export its original synthetic SVG.

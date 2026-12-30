@@ -84,5 +84,35 @@ class AtlasRegressionTests(unittest.TestCase):
             build_shapes([{"Stage":"A","Value":2},{"Stage":"B","Value":5}],
                          "Stage","Value","Funnel")
 
+class NewsroomTests(unittest.TestCase):
+    def test_event_alignment(self):
+        from smartchart import render_more
+        rows = [{"lane":lane, "minute":10} for lane in ("A","B")]
+        ticks = [s for k,s in render_more(rows,"eventRaster") if k=="line" and s["width"]==2]
+        self.assertEqual(len(ticks),2)
+        self.assertEqual(ticks[0]["x1"],ticks[1]["x1"])
+        self.assertNotEqual(ticks[0]["y1"],ticks[1]["y1"])
+
+    def test_area_and_separation(self):
+        from smartchart import render_more
+        from math import hypot
+        rows = [{"item":str(i),"amount":i} for i in range(10,0,-1)]
+        circles = [s for k,s in render_more(rows,"circlePack") if k=="circle"]
+        self.assertEqual(len(circles),10)
+        for i,c in enumerate(circles):
+            self.assertAlmostEqual((c["r"]/circles[-1]["r"])**2,10-i)
+            for d in circles[:i]:
+                self.assertGreater(hypot(c["cx"]-d["cx"],c["cy"]-d["cy"]),c["r"]+d["r"])
+
+    def test_repeated_leaves(self):
+        from smartchart import render_more
+        rows = [{"reading":v} for v in (27,22,27,45)]
+        leaves = [s["text"] for k,s in render_more(rows,"stemLeaf")
+                  if k=="text" and s["size"]==15 and s["anchor"]=="middle"]
+        self.assertEqual(leaves,["2","7","7","5"])
+        with self.assertRaises(ValueError):
+            render_more(rows+[{"reading":2.5}],"stemLeaf")
+
+
 if __name__=="__main__":
     unittest.main()

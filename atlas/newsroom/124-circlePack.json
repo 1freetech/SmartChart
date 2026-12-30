@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "chart_id": "circlePack",
+  "name": "Packed circles",
+  "number": 124,
+  "family": "Composition",
+  "input_mode": "named_fields",
+  "input_notes": "Use required named fields; the renderer enforces numerical and domain constraints.",
+  "required_named_fields": [
+    "item",
+    "amount"
+  ],
+  "example_columns": [
+    "item",
+    "amount"
+  ],
+  "best_for": "Compare magnitudes by circle area",
+  "caution": "Positive quantities in one unit. Position carries no meaning.",
+  "x": "item",
+  "y": "amount",
+  "metadata": {
+    "title": "",
+    "source": "synthetic regression fixture; not measured data",
+    "units": "",
+    "period": "",
+    "data_status": "synthetic"
+  },
+  "rows": [
+    {
+      "item": "Solar",
+      "amount": 180
+    },
+    {
+      "item": "Wind",
+      "amount": 120
+    },
+    {
+      "item": "Hydro",
+      "amount": 80
+    },
+    {
+      "item": "Gas",
+      "amount": 60
+    },
+    {
+      "item": "Nuclear",
+      "amount": 100
+    },
+    {
+      "item": "Biomass",
+      "amount": 22
+    },
+    {
+      "item": "Other",
+      "amount": 12
+    }
+  ]
+}

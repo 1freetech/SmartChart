@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="550" viewBox="0 0 920 550">
+<title>Event raster</title>
+<desc>source: synthetic regression fixture; not measured data; data_status: synthetic</desc>
+<rect x="0" y="0" width="920" height="550" fill="#080808"/>
+<text x="460.0" y="26" fill="#e6e6e6" font-family="sans-serif" font-size="17" text-anchor="middle">Event raster</text>
+<text x="12" y="541" fill="#39ff14" font-family="sans-serif" font-size="10" text-anchor="start">bitcoinversus.tech</text>
+<line x1="100.0" y1="62.0" x2="100.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="100.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">0</text>
+<line x1="253.0" y1="62.0" x2="253.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="253.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">12</text>
+<line x1="406.0" y1="62.0" x2="406.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="406.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">24</text>
+<line x1="559.0" y1="62.0" x2="559.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="559.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">36</text>
+<line x1="712.0" y1="62.0" x2="712.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="712.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">48</text>
+<line x1="865.0" y1="62.0" x2="865.0" y2="475.0" stroke="#303630" stroke-width="1"/>
+<text x="865.0" y="497.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">60</text>
+<text x="482.5" y="519.0" fill="#e6e6e6" font-family="sans-serif" font-size="11" text-anchor="middle">Minutes from start</text>
+<text x="90.0" y="111.3" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">Rack A</text>
+<line x1="100.0" y1="103.3" x2="865.0" y2="103.3" stroke="#394039" stroke-width="1"/>
+<line x1="138.25" y1="86.3" x2="138.25" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="214.75" y1="86.3" x2="214.75" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="86.3" x2="355.0" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="367.75" y1="86.3" x2="367.75" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="380.5" y1="86.3" x2="380.5" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="571.75" y1="86.3" x2="571.75" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<line x1="724.75" y1="86.3" x2="724.75" y2="120.3" stroke="#39ff14" stroke-width="2"/>
+<text x="90.0" y="193.89999999999998" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">Rack B</text>
+<line x1="100.0" y1="185.89999999999998" x2="865.0" y2="185.89999999999998" stroke="#394039" stroke-width="1"/>
+<line x1="176.5" y1="168.89999999999998" x2="176.5" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="168.89999999999998" x2="355.0" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<line x1="380.5" y1="168.89999999999998" x2="380.5" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<line x1="418.75" y1="168.89999999999998" x2="418.75" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<line x1="610.0" y1="168.89999999999998" x2="610.0" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<line x1="622.75" y1="168.89999999999998" x2="622.75" y2="202.89999999999998" stroke="#39ff14" stroke-width="2"/>
+<text x="90.0" y="276.5" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">Rack C</text>
+<line x1="100.0" y1="268.5" x2="865.0" y2="268.5" stroke="#394039" stroke-width="1"/>
+<line x1="253.0" y1="251.5" x2="253.0" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<line x1="342.25" y1="251.5" x2="342.25" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="251.5" x2="355.0" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<line x1="367.75" y1="251.5" x2="367.75" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<line x1="520.75" y1="251.5" x2="520.75" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<line x1="699.25" y1="251.5" x2="699.25" y2="285.5" stroke="#39ff14" stroke-width="2"/>
+<text x="90.0" y="359.09999999999997" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">Rack D</text>
+<line x1="100.0" y1="351.09999999999997" x2="865.0" y2="351.09999999999997" stroke="#394039" stroke-width="1"/>
+<line x1="151.0" y1="334.09999999999997" x2="151.0" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="334.09999999999997" x2="355.0" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<line x1="457.0" y1="334.09999999999997" x2="457.0" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<line x1="597.25" y1="334.09999999999997" x2="597.25" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<line x1="610.0" y1="334.09999999999997" x2="610.0" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<line x1="750.25" y1="334.09999999999997" x2="750.25" y2="368.09999999999997" stroke="#39ff14" stroke-width="2"/>
+<text x="90.0" y="441.7" fill="#e6e6e6" font-family="sans-serif" font-size="12" text-anchor="end">Rack E</text>
+<line x1="100.0" y1="433.7" x2="865.0" y2="433.7" stroke="#394039" stroke-width="1"/>
+<line x1="227.5" y1="416.7" x2="227.5" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="355.0" y1="416.7" x2="355.0" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="367.75" y1="416.7" x2="367.75" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="559.0" y1="416.7" x2="559.0" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="610.0" y1="416.7" x2="610.0" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="788.5" y1="416.7" x2="788.5" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+<line x1="865.0" y1="416.7" x2="865.0" y2="450.7" stroke="#39ff14" stroke-width="2"/>
+</svg>
